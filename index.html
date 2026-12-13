@@ -511,7 +511,7 @@
     <header class="site-header">
         <a class="brand" href="#" aria-label="WaqoFPS ana sayfa" data-tr-aria-label="WaqoFPS ana sayfa" data-en-aria-label="WaqoFPS home">
             <span class="brand-mark" aria-hidden="true">W</span>
-            <span>WAQOFPS<small>GAMING PERFORMANCE</small></span>
+            <span>WAQOFPS<small id="brand-tagline" data-tr="FPS HESAPLAYICI" data-en="FPS CALCULATOR">FPS HESAPLAYICI</small></span>
         </a>
         <nav class="site-nav" aria-label="Ana gezinme" data-tr-aria-label="Ana gezinme" data-en-aria-label="Main navigation">
             <a id="txt-nav-calc" href="#calculator">FPS Hesapla</a>
@@ -1576,6 +1576,7 @@ function dilDegistir() {
         ? "WaqoFPS ile donanımını seç, oyunlardaki tahmini FPS değerini hesapla."
         : "Choose your hardware and estimate your FPS in popular games with WaqoFPS.");
     document.getElementById("lang-toggle").innerText = (aktifDil === "tr") ? "EN" : "TR";
+    document.getElementById("brand-tagline").innerText = aktifDil === "tr" ? "FPS HESAPLAYICI" : "FPS CALCULATOR";
     
     document.getElementById("txt-baslik").innerHTML = metinler[aktifDil].baslik;
     document.getElementById("txt-nav-calc").innerText = metinler[aktifDil].navCalc;
