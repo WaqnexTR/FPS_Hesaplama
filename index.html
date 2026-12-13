@@ -7,8 +7,8 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> FPS Hesaplayıcı - FPS Hesaplama ve Oyun Performans Testi</title>
-    <meta name="description" content="WaqoFPS ile ekran kartı, işlemci ve RAM seçerek oyunlarda alacağınız tahmini FPS değerlerini hesaplayın.">
+    <title>WaqoFPS | FPS Hesaplayıcı</title>
+    <meta name="description" content="WaqoFPS ile donanımını seç, oyunlardaki tahmini FPS değerini hesapla.">
     <style>
         html {
             scroll-behavior: smooth;
@@ -303,59 +303,247 @@
         body.light-mode .fps-table td {
             border-color: #d0d7de;
         }
+
+        /* WaqoFPS modern oyun arayüzü */
+        :root { color-scheme: dark; --page:#080b12; --panel:#101722; --panel-soft:#0c121b; --line:#202d3c; --muted:#94a3b8; --text:#edf4fc; --accent:#55e6c1; --blue:#68a8ff; }
+        html { background:var(--page); }
+        body { min-height:100vh; padding:0 24px 64px; color:var(--text); background:radial-gradient(ellipse at 50% -18%,rgba(38,118,157,.26),transparent 55%),var(--page); font-family:Inter,"Segoe UI",sans-serif; }
+        .site-header { width:min(100%,1120px); min-height:82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(148,163,184,.14); margin-bottom:30px; }
+        .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-size:19px; font-weight:850; letter-spacing:.04em; }
+        .brand-mark { display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(85,230,193,.36); border-radius:12px; color:var(--accent); background:linear-gradient(145deg,rgba(85,230,193,.16),rgba(104,168,255,.08)); font-size:20px; }
+        .brand small { display:block; margin-top:2px; color:var(--muted); font-size:10px; font-weight:650; letter-spacing:.18em; }
+        .top-controls { position:static; gap:9px; }
+        .top-btn { min-width:42px; padding:10px 13px; color:#dce8f5; background:#111a25; border-color:var(--line); border-radius:10px; }
+        .top-btn:hover { border-color:var(--blue); background:#172433; }
+        .content-section { width:100%; max-width:920px; padding:18px 22px; margin-top:18px; background:rgba(16,23,34,.88); border-color:var(--line); border-radius:16px; box-shadow:0 14px 38px rgba(0,0,0,.2); }
+        .content-section:first-of-type { margin-top:0; }
+        .accordion-header { color:#d8e5f3; font-size:15px; }
+        .accordion-header span:last-child { color:var(--accent); }
+        .main-wrapper { width:100%; max-width:920px; gap:18px; }
+        .container { width:100%; max-width:none; padding:clamp(22px,4vw,38px); background:linear-gradient(145deg,rgba(17,27,40,.98),rgba(12,18,27,.98)); border:1px solid #26394a; border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.035); }
+        h2 { margin:0 0 8px; color:var(--text); text-align:left; text-transform:none; font-size:clamp(24px,4vw,34px); letter-spacing:-.035em; }
+        h2::after { content:"  /  FPS CALCULATOR"; color:var(--accent); font-size:.36em; letter-spacing:.16em; vertical-align:middle; white-space:nowrap; }
+        .container::before { content:"DONANIMINI SEÇ · OYUN PERFORMANSINI ÖĞREN"; display:block; margin-bottom:18px; color:var(--muted); font-size:11px; font-weight:750; letter-spacing:.16em; }
+        label { margin-top:17px; color:#a9b8c9; font-size:11px; letter-spacing:.075em; }
+        select { min-height:48px; margin-top:7px; padding:12px 14px; color:#eef5fc; background:#0a111a; border:1px solid #263648; border-radius:10px; font:inherit; outline:none; transition:border-color .2s,box-shadow .2s; }
+        select:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(104,168,255,.14); }
+        button.hesapla-btn { min-height:52px; margin-top:24px; color:#06120f; background:linear-gradient(100deg,#55e6c1,#8af0cd); border-radius:11px; font-size:14px; letter-spacing:.045em; box-shadow:0 8px 24px rgba(85,230,193,.17); transition:transform .2s,filter .2s; }
+        button.hesapla-btn:hover { background:linear-gradient(100deg,#75edd0,#a5f5da); transform:translateY(-1px); }
+        .result-box { min-height:118px; margin-top:18px; background:linear-gradient(120deg,rgba(85,230,193,.075),rgba(104,168,255,.07)); border:1px solid rgba(85,230,193,.24); border-radius:14px; }
+        #fps { color:var(--accent); font-size:clamp(40px,7vw,54px); letter-spacing:-.04em; text-shadow:0 0 28px rgba(85,230,193,.2); }
+        .content-section p,.content-section ul { color:#bdc9d7; line-height:1.75; }
+        .faq-item { background:var(--panel-soft); border-color:var(--line); border-radius:10px; }
+        .faq-question { color:#e4edf6; }
+        .faq-question:hover { background:rgba(85,230,193,.045); }
+        .faq-question span { color:var(--accent); }
+        .fps-table th { color:var(--accent); background:#0b131d; }
+        .fps-table th,.fps-table td { border-color:var(--line); }
+        body.light-mode { color:#172334; background:radial-gradient(ellipse at 50% -18%,rgba(85,230,193,.15),transparent 55%),#f2f6fa; }
+        body.light-mode .site-header { border-color:#d9e2ec; }
+        body.light-mode .brand { color:#172334; }
+        body.light-mode .container,body.light-mode .content-section { background:#fff; border-color:#d9e2ec; box-shadow:0 16px 45px rgba(28,47,69,.08); }
+        body.light-mode h2 { color:#172334; }
+        body.light-mode select { color:#172334; background:#f7f9fc; border-color:#d6e0eb; }
+        body.light-mode .top-btn { color:#172334; background:#fff; border-color:#d6e0eb; }
+        body.light-mode .accordion-header,body.light-mode .content-section a { color:#176c82; }
+        body.light-mode .content-section p,body.light-mode .content-section li { color:#46566a; }
+        body.light-mode .faq-item { background:#f7f9fc; border-color:#d9e2ec; }
+        body.light-mode .faq-question { color:#172334; }
+        body.light-mode .faq-answer { color:#526276; }
+        body.light-mode .fps-table th { color:#176c82; background:#f2f6fa; }
+        body.light-mode .fps-table th,body.light-mode .fps-table td { border-color:#d9e2ec; }
+        @media (max-width:600px) {
+            body { padding:0 15px 42px; }
+            .site-header { min-height:70px; margin-bottom:22px; }
+            .brand { font-size:16px; }
+            .brand-mark { width:34px; height:34px; }
+            .top-controls { gap:6px; }
+            .top-btn { padding:8px 10px; }
+            .content-section { padding:15px 16px; }
+            .container { padding:22px 18px; border-radius:17px; }
+            h2::after { display:block; margin-top:7px; font-size:10px; }
+        }
+        /* Sayfa iskeleti: tanıtım alanı ve iki panelli hesaplayıcı */
+        main { width:min(100%,1120px); }
+        .site-nav { display:flex; gap:28px; margin-left:auto; margin-right:30px; }
+        .site-nav a { color:#aab8c8; text-decoration:none; font-size:13px; font-weight:650; transition:color .2s; }
+        .site-nav a:hover { color:var(--accent); }
+        .hero { min-height:300px; display:flex; align-items:center; justify-content:space-between; gap:34px; padding:34px 42px 46px; margin:0 0 8px; overflow:hidden; position:relative; }
+        .hero::before { content:""; position:absolute; width:460px; height:460px; right:7%; top:-300px; border:1px solid rgba(104,168,255,.1); border-radius:50%; box-shadow:0 0 0 50px rgba(104,168,255,.025),0 0 0 100px rgba(104,168,255,.02); pointer-events:none; }
+        .hero-copy { max-width:650px; position:relative; z-index:1; }
+        .eyebrow,.section-kicker { color:var(--accent); font-size:10px; font-weight:800; letter-spacing:.17em; }
+        .eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:17px; }
+        .eyebrow i,.live-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px rgba(85,230,193,.65); }
+        .hero h1 { margin:0; color:#eff6ff; font-size:clamp(38px,6vw,64px); line-height:1.04; letter-spacing:-.055em; }
+        .hero h1 em { color:var(--accent); font-style:normal; }
+        .hero-copy>p { max-width:520px; margin:19px 0; color:#9cacc0; font-size:16px; line-height:1.7; }
+        .hero-proof { color:#a9b8c9; font-size:12px; }
+        .hero-proof span:first-child { padding-right:7px; color:var(--accent); }
+        .hero-visual { width:220px; height:220px; flex:0 0 220px; display:grid; place-items:center; position:relative; margin-right:50px; }
+        .visual-orbit { position:absolute; border:1px solid rgba(85,230,193,.18); border-radius:50%; transform:rotate(-28deg); }
+        .orbit-one { width:210px; height:96px; }
+        .orbit-two { width:190px; height:170px; transform:rotate(55deg); border-color:rgba(104,168,255,.23); }
+        .visual-core { width:104px; height:104px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid rgba(85,230,193,.35); border-radius:28px; color:var(--accent); background:linear-gradient(145deg,#172c35,#111a28); box-shadow:0 0 55px rgba(85,230,193,.12),inset 0 1px rgba(255,255,255,.08); transform:rotate(-8deg); }
+        .visual-core span { font-size:26px; font-weight:900; letter-spacing:-.06em; }
+        .visual-core strong { color:#7eaaff; font-size:17px; }
+        .visual-chip { position:absolute; padding:9px 12px; color:#aebed0; background:#131d29; border:1px solid #293a4b; border-radius:9px; font-size:10px; letter-spacing:.1em; box-shadow:0 8px 24px #080b12; }
+        .visual-chip b { padding-left:7px; color:var(--accent); }
+        .chip-top { top:26px; right:-4px; }.chip-bottom { bottom:23px; left:-8px; }
+        .main-wrapper { display:flex; flex-direction:column; align-items:stretch; gap:25px; max-width:none; scroll-margin-top:20px; }
+        .calculator-card { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr); gap:34px; padding:34px; }
+        .calc-form { min-width:0; }
+        .container::before { display:none; }
+        .section-kicker { display:flex; align-items:center; gap:12px; color:#678096; }
+        .section-kicker span { color:var(--accent); }
+        .calc-title { margin:12px 0 0; font-size:25px; }
+        .calc-title::after { content:none; }
+        .calc-description { margin:7px 0 20px; color:#8fa0b3; font-size:13px; }
+        .hardware-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px 16px; }
+        .field { min-width:0; }
+        .field-wide { grid-column:1/-1; }
+        .field select { display:block; }
+        .calculator-card label { margin-top:14px; }
+        .calculator-card select { width:100%; }
+        .calculator-card .hesapla-btn { display:flex; align-items:center; justify-content:center; gap:14px; }
+        .calculator-card .hesapla-btn span { font-size:20px; }
+        .privacy-note { margin-top:13px; color:#77899c; font-size:11px; }
+        .privacy-note span { padding-right:5px; color:#7a9db4; }
+        .result-panel { min-width:0; display:flex; flex-direction:column; padding:24px; position:relative; overflow:hidden; border:1px solid #273b4b; border-radius:17px; background:radial-gradient(ellipse at 50% 38%,rgba(57,153,141,.15),transparent 60%),#0a111a; }
+        .result-orbit { width:160px; height:80px; position:absolute; top:105px; left:50%; border:1px solid rgba(85,230,193,.13); border-radius:50%; transform:translateX(-50%) rotate(-22deg); }
+        .result-orbit i { width:5px; height:5px; position:absolute; top:9px; right:16px; background:var(--accent); border-radius:50%; box-shadow:0 0 10px var(--accent); }
+        .result-orbit i:nth-child(2) { top:auto; right:auto; bottom:8px; left:18px; background:#75aaff; box-shadow:0 0 10px #75aaff; }
+        .result-orbit i:nth-child(3) { top:35px; right:-3px; }
+        .result-box { min-height:185px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:36px; padding:20px 10px; position:relative; background:transparent; border:0; }
+        .result-caption { margin-bottom:8px; color:#7e94a7; font-size:9px; font-weight:800; letter-spacing:.18em; }
+        #fps { color:var(--accent); font-size:clamp(42px,5vw,56px); }
+        #txt-fps-etiket { margin:4px 0 0; color:#a5b5c6; font-size:13px; }
+        .result-foot { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid rgba(148,163,184,.12); color:#8fa0b3; font-size:11px; }
+        .live-dot { width:6px; height:6px; }
+        .result-tip { display:flex; flex-direction:column; gap:5px; margin-top:18px; padding:12px; border:1px solid rgba(104,168,255,.16); border-radius:10px; background:rgba(104,168,255,.045); }
+        .result-tip b { color:#83adf4; font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
+        .result-tip span { color:#91a1b4; font-size:11px; line-height:1.55; }
+        .guide-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .guide-grid .content-section { max-width:none; margin:0; }
+        .guide-grid #sik-sorulan-sorular { grid-column:1/-1; }
+        .guide-grid .accordion-header { padding:4px 0; }
+        .guide-grid .accordion-header span:first-child::before { content:"＋ "; color:var(--accent); font-size:12px; }
+        .guide-highlight { min-width:0; padding:24px; overflow:hidden; position:relative; border:1px solid rgba(85,230,193,.2); border-radius:16px; background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),linear-gradient(145deg,#101b25,#0c121a); }
+        .guide-highlight .highlight-toggle { padding:0; color:#edf4fc; font-size:15px; }
+        .guide-highlight .highlight-toggle span:last-child { color:var(--accent); }
+        .guide-highlight .accordion-body { max-height:0; overflow:hidden; transition:max-height .35s ease,padding .35s ease; padding:0; }
+        .guide-highlight.active .accordion-body { max-height:500px; padding-top:15px; }
+        .guide-highlight::after { content:"FPS"; position:absolute; right:-8px; bottom:-25px; color:rgba(85,230,193,.035); font-size:120px; font-weight:950; letter-spacing:-.1em; pointer-events:none; }
+        .highlight-kicker { color:var(--accent); font-size:9px; font-weight:850; letter-spacing:.18em; }
+        .guide-highlight h3 { position:relative; z-index:1; margin:13px 0 7px; color:#edf4fc; font-size:20px; letter-spacing:-.03em; }
+        .highlight-intro { position:relative; z-index:1; margin:0 0 18px; color:#93a4b7; font-size:12px; line-height:1.65; }
+        .accuracy-list { display:grid; gap:11px; position:relative; z-index:1; }
+        .accuracy-item { display:grid; grid-template-columns:29px 1fr; align-items:start; gap:10px; }
+        .accuracy-item>span { display:grid; place-items:center; width:27px; height:27px; border:1px solid rgba(85,230,193,.23); border-radius:8px; color:var(--accent); background:rgba(85,230,193,.07); font-size:9px; font-weight:800; }
+        .accuracy-item b { color:#dce7f2; font-size:11px; }
+        .accuracy-item p { margin:3px 0 0; color:#8fa0b3; font-size:10px; line-height:1.5; }
+        body.light-mode .guide-highlight { background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),#fff; border-color:#cde9e2; }
+        body.light-mode .guide-highlight h3,body.light-mode .accuracy-item b { color:#172334; }
+        body.light-mode .guide-highlight .highlight-toggle { color:#172334; }
+        body.light-mode .highlight-intro,body.light-mode .accuracy-item p { color:#596b7e; }
+        body.light-mode .hero h1 { color:#172334; }
+        body.light-mode .hero-copy>p,body.light-mode .hero-proof { color:#58697c; }
+        body.light-mode .site-nav a { color:#58697c; }
+        body.light-mode .calc-description,body.light-mode .privacy-note { color:#617286; }
+        body.light-mode .result-panel { background:radial-gradient(ellipse at 50% 38%,rgba(85,230,193,.12),transparent 60%),#f7fafc; border-color:#d9e4ed; }
+        body.light-mode .result-caption,body.light-mode .result-foot,body.light-mode .result-tip span { color:#5c6e82; }
+        body.light-mode #txt-fps-etiket { color:#526276; }
+        body.light-mode .result-box { background:transparent !important; border:0; }
+        body.light-mode .section-kicker { color:#60778b; }
+        body.light-mode .result-tip { background:#f5f9fc; border-color:#d9e5ef; }
+        body.light-mode .visual-core,body.light-mode .visual-chip { background:#fff; }
+        @media(max-width:760px) {
+            .site-nav { gap:15px; margin-right:16px; }
+            .site-nav a { font-size:11px; }
+            .hero { min-height:250px; padding:30px 14px; }
+            .hero-visual { width:150px; height:170px; flex-basis:150px; margin:0 8px 0 0; transform:scale(.82); }
+            .calculator-card { grid-template-columns:1fr; gap:22px; padding:24px; }
+            .result-panel { min-height:300px; }
+            .result-orbit { top:92px; }
+            .result-box { min-height:150px; margin-top:28px; }
+        }
+        @media(max-width:540px) {
+            .site-header { flex-wrap:wrap; gap:12px; padding:13px 0; }
+            .site-nav { order:3; width:100%; justify-content:space-between; margin:0; padding:9px 0 0; border-top:1px solid rgba(148,163,184,.12); }
+            .hero { min-height:unset; padding:25px 2px 34px; }
+            .hero-visual { width:88px; height:115px; flex-basis:88px; margin-right:0; transform:scale(.62); transform-origin:center right; }
+            .hero h1 { font-size:37px; }
+            .hero-copy>p { font-size:14px; }
+            .eyebrow { font-size:8px; letter-spacing:.12em; }
+            .calculator-card { padding:21px 17px; }
+            .hardware-grid,.guide-grid { grid-template-columns:1fr; }
+            .field-wide,.guide-grid #sik-sorulan-sorular { grid-column:auto; }
+            .guide-grid { gap:12px; }
+        }
     </style>
 </head>
 <body>
-     <!-- İçindekiler Kutusu (Artık Diğerleriyle Aynı Akordiyon Yapısında) -->
-        <div class="content-section">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-                <span id="txt-toc-title">İçindekiler</span> <span>+</span>
-            </button>
-            <div class="accordion-body">
-                <ul>
-                    <li><a onclick="tocGit('fps-nedir')" id="txt-toc-1">1. FPS Nedir?</a></li>
-                    <li><a onclick="tocGit('fps-hesaplama')" id="txt-toc-2">2. Oyun FPS Hesaplama Nasıl Yapılır?</a></li>
-                    <li><a onclick="tocGit('fps-arttirma')" id="txt-toc-3">3. FPS Arttırma Yöntemleri</a></li>
-                    <li><a onclick="tocGit('sik-sorulan-sorular')" id="txt-toc-4">4. Sık Sorulan Sorular</a></li>
-                </ul>
-            </div>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="WaqoFPS ana sayfa" data-tr-aria-label="WaqoFPS ana sayfa" data-en-aria-label="WaqoFPS home">
+            <span class="brand-mark" aria-hidden="true">W</span>
+            <span>WAQOFPS<small>GAMING PERFORMANCE</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Ana gezinme" data-tr-aria-label="Ana gezinme" data-en-aria-label="Main navigation">
+            <a id="txt-nav-calc" href="#calculator">FPS Hesapla</a>
+            <a id="txt-nav-guide" href="#fps-nedir">FPS Rehberi</a>
+            <a id="txt-nav-faq" href="#sik-sorulan-sorular">SSS</a>
+        </nav>
+        <div class="top-controls">
+            <button id="lang-toggle" class="top-btn" onclick="dilDegistir()">EN</button>
+            <button id="theme-toggle" class="top-btn" onclick="temaDegistir()">🌙</button>
         </div>
-
-    
-    <!-- Sağ üst köşe butonları (Dil ve Tema) -->
-    <div class="top-controls">
-        <button id="lang-toggle" class="top-btn" onclick="dilDegistir()">EN</button>
-        <button id="theme-toggle" class="top-btn" onclick="temaDegistir()">🌙</button>
-    </div>
-
-    <div class="main-wrapper">
-        <div class="container">
-            <h2 id="txt-baslik">FPS ANALİZ MERKEZİ</h2>
-            
-            <label id="txt-lbl-gpu">EKRAN KARTI (GPU)</label>
-            <select id="gpu"></select>
-            
-            <label id="txt-lbl-cpu">İŞLEMCİ (CPU)</label>
-            <select id="cpu"></select>
-            
-            <label id="txt-lbl-ram">RAM (BELLEK)</label>
-            <select id="ram"></select>
-            
-            <label id="txt-lbl-coz">Ekran Çözünürlüğü (GÖRÜNTÜ KALİTESİ)</label>
-            <select id="cozunurluk"></select>
-            
-            <label id="txt-lbl-oyun">OYUN VE AYAR SEÇİMİ</label>
-            <select id="oyun"></select>
-            
-            <button type="button" class="hesapla-btn" id="txt-btn-hesapla" onclick="hesapla()">PERFORMANSI TEST ET</button>
-            
-            <div class="result-box">
-                <span id="fps">0 - 0</span>
-              <p id="txt-fps-etiket" style="margin:0; font-size:14px; color:#8b949e;">Tahmini FPS Aralığı</p>
+    </header>
+    <main>
+        <section class="hero" aria-label="WaqoFPS FPS hesaplayıcı" data-tr-aria-label="WaqoFPS FPS hesaplayıcı" data-en-aria-label="WaqoFPS FPS calculator">
+            <div class="hero-copy">
+                <div class="eyebrow"><i></i><span data-tr="ÜCRETSİZ DONANIM PERFORMANS ARACI" data-en="FREE HARDWARE PERFORMANCE TOOL">ÜCRETSİZ DONANIM PERFORMANS ARACI</span></div>
+                <h1 id="txt-baslik">Sistemin oyuna <em>hazır mı?</em></h1>
+                <p data-tr="Donanımını seç, favori oyunlarında alabileceğin tahmini FPS aralığını saniyeler içinde keşfet." data-en="Choose your hardware and discover your estimated FPS in your favorite games in seconds.">Donanımını seç, favori oyunlarında alabileceğin tahmini FPS aralığını saniyeler içinde keşfet.</p>
+                <div class="hero-proof"><span>●</span><span data-tr="GPU + CPU analizini birlikte yapar" data-en="Analyzes your GPU and CPU together">GPU + CPU analizini birlikte yapar</span></div>
             </div>
-        </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+                <div class="visual-core"><span>FPS</span><strong>+</strong></div>
+                <div class="visual-chip chip-top">GPU <b>↗</b></div>
+                <div class="visual-chip chip-bottom">CPU <b>⚡</b></div>
+            </div>
+        </section>
+
+        <div class="main-wrapper" id="calculator">
+            <section class="container calculator-card" aria-label="FPS hesaplama aracı" data-tr-aria-label="FPS hesaplama aracı" data-en-aria-label="FPS calculator">
+                <div class="calc-form">
+                    <div class="section-kicker">01 <span data-tr="SİSTEMİNİ OLUŞTUR" data-en="BUILD YOUR SETUP">SİSTEMİNİ OLUŞTUR</span></div>
+                    <h2 class="calc-title" data-tr="Donanım ve oyun" data-en="Hardware and game">Donanım ve oyun</h2>
+                    <p class="calc-description" data-tr="Bileşenlerini seçerek tahmini performansını hesapla." data-en="Select your components to estimate your gaming performance.">Bileşenlerini seçerek tahmini performansını hesapla.</p>
+                    <div class="hardware-grid">
+                        <div class="field"><label for="gpu" id="txt-lbl-gpu">EKRAN KARTI (GPU)</label><select id="gpu"></select></div>
+                        <div class="field"><label for="cpu" id="txt-lbl-cpu">İŞLEMCİ (CPU)</label><select id="cpu"></select></div>
+                        <div class="field"><label for="ram" id="txt-lbl-ram">RAM (BELLEK)</label><select id="ram"></select></div>
+                        <div class="field"><label for="cozunurluk" id="txt-lbl-coz">Ekran Çözünürlüğü (GÖRÜNTÜ KALİTESİ)</label><select id="cozunurluk"></select></div>
+                        <div class="field field-wide"><label for="oyun" id="txt-lbl-oyun">OYUN VE AYAR SEÇİMİ</label><select id="oyun"></select></div>
+                    </div>
+                    <button type="button" class="hesapla-btn" id="txt-btn-hesapla" onclick="hesapla()">PERFORMANSI TEST ET <span>→</span></button>
+                    <div class="privacy-note"><span>◈</span><span data-tr="Kurulum bilgilerin tarayıcında kalır." data-en="Your setup stays in your browser.">Kurulum bilgilerin tarayıcında kalır.</span></div>
+                </div>
+                <aside class="result-panel">
+                    <div class="section-kicker">02 <span data-tr="TAHMİNİ SONUÇ" data-en="ESTIMATED RESULT">TAHMİNİ SONUÇ</span></div>
+                    <div class="result-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="result-box">
+                        <span class="result-caption" data-tr="ORTALAMA PERFORMANS" data-en="AVERAGE PERFORMANCE">ORTALAMA PERFORMANS</span>
+                        <span id="fps">0 - 0</span>
+                        <p id="txt-fps-etiket">Tahmini FPS Aralığı</p>
+                    </div>
+                    <div class="result-foot"><span class="live-dot"></span><span data-tr="Donanımına göre anlık tahmin" data-en="Instant estimate based on your hardware">Donanımına göre anlık tahmin</span></div>
+                    <div class="result-tip"><b data-tr="İPUCU" data-en="TIP">İPUCU</b><span data-tr="Çözünürlük yükseldikçe ekran kartı üzerindeki yük artar." data-en="Higher resolutions increase the load on your graphics card.">Çözünürlük yükseldikçe ekran kartı üzerindeki yük artar.</span></div>
+                </aside>
+            </section>
 
         <!-- Bölüm 1: FPS Nedir? (Akordiyon) -->
+        <div class="guide-grid">
         <div id="fps-nedir" class="content-section">
             <button class="accordion-header" onclick="toggleAccordion(this)">
                 <span id="txt-sec1-title">FPS Nedir?</span> <span>+</span>
@@ -425,6 +613,22 @@
             </div>
         </div>
 
+        <aside class="guide-highlight" aria-label="Daha doğru FPS tahmini için ipuçları" data-tr-aria-label="Daha doğru FPS tahmini için ipuçları" data-en-aria-label="Tips for a more accurate FPS estimate">
+            <button class="accordion-header highlight-toggle" onclick="toggleAccordion(this)">
+                <span data-tr="Daha doğru FPS tahmini için" data-en="For a more accurate FPS estimate">Daha doğru FPS tahmini için</span><span>+</span>
+            </button>
+            <div class="accordion-body">
+                <div class="highlight-kicker" data-tr="DAHA DOĞRU TAHMİN" data-en="GET A BETTER ESTIMATE">DAHA DOĞRU TAHMİN</div>
+                <h3 data-tr="Sonucu etkileyen detaylar" data-en="Details that shape your result">Sonucu etkileyen detaylar</h3>
+                <p class="highlight-intro" data-tr="Hesaplamanın oyun sistemine daha yakın olması için bu ayarları göz önünde bulundur." data-en="Keep these settings in mind to make the estimate closer to your in-game setup.">Hesaplamanın oyun sistemine daha yakın olması için bu ayarları göz önünde bulundur.</p>
+                <div class="accuracy-list">
+                    <div class="accuracy-item"><span>01</span><div><b data-tr="Çözünürlüğü eşleştir" data-en="Match the resolution">Çözünürlüğü eşleştir</b><p data-tr="Oyunda kullandığın çözünürlüğü seç." data-en="Choose the resolution you use in game.">Oyunda kullandığın çözünürlüğü seç.</p></div></div>
+                    <div class="accuracy-item"><span>02</span><div><b data-tr="Grafik ayarını belirt" data-en="Select the graphics preset">Grafik ayarını belirt</b><p data-tr="Seçtiğin oyun kalitesi FPS'i değiştirebilir." data-en="The selected graphics quality can change FPS.">Seçtiğin oyun kalitesi FPS'i değiştirebilir.</p></div></div>
+                    <div class="accuracy-item"><span>03</span><div><b data-tr="Tahmini sonuç olarak değerlendir" data-en="Treat it as an estimate">Tahmini sonuç olarak değerlendir</b><p data-tr="Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler." data-en="Drivers, temperatures, and game updates affect actual FPS.">Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler.</p></div></div>
+                </div>
+            </div>
+        </aside>
+
         <!-- Bölüm 4: Sık Sorulan Sorular (Akordiyon) -->
         <div id="sik-sorulan-sorular" class="content-section">
             <button class="accordion-header" onclick="toggleAccordion(this)">
@@ -478,7 +682,9 @@
 
             </div>
         </div>
-    </div>
+        </div>
+        </div>
+    </main>
 
 <script>
 // Büyük Bölümler İçin Akordiyon Fonksiyonu
@@ -524,7 +730,10 @@ function toggleFaq(event, button) {
 // Dil Sözlüğü ve Çeviriler
 const metinler = {
     tr: {
-        baslik: "FPS ANALİZ MERKEZİ",
+        baslik: "Sistemin oyuna <em>hazır mı?</em>",
+        navCalc: "FPS Hesapla",
+        navGuide: "FPS Rehberi",
+        navFaq: "SSS",
         lblGpu: "EKRAN KARTI (GPU)",
         lblCpu: "İŞLEMCİ (CPU)",
         lblRam: "RAM (BELLEK)",
@@ -576,7 +785,10 @@ const metinler = {
         a6: "Evet, WaqoFPS tamamen ücretsiz bir performans analiz aracıdır ve dilediğiniz kadar test yapabilirsiniz."
     },
     en: {
-        baslik: "FPS ANALYSIS CENTER",
+        baslik: "Is your setup <em>game ready?</em>",
+        navCalc: "FPS Calculator",
+        navGuide: "FPS Guide",
+        navFaq: "FAQ",
         lblGpu: "GRAPHICS CARD (GPU)",
         lblCpu: "PROCESSOR (CPU)",
         lblRam: "RAM (MEMORY)",
@@ -1200,9 +1412,23 @@ function doldur() {
 
 function dilDegistir() {
     aktifDil = (aktifDil === "tr") ? "en" : "tr";
+    document.documentElement.lang = aktifDil;
+    document.title = aktifDil === "tr" ? "WaqoFPS | FPS Hesaplayıcı" : "WaqoFPS | FPS Calculator";
+    document.querySelector('meta[name="description"]').setAttribute("content", aktifDil === "tr"
+        ? "WaqoFPS ile donanımını seç, oyunlardaki tahmini FPS değerini hesapla."
+        : "Choose your hardware and estimate your FPS in popular games with WaqoFPS.");
     document.getElementById("lang-toggle").innerText = (aktifDil === "tr") ? "EN" : "TR";
     
-    document.getElementById("txt-baslik").innerText = metinler[aktifDil].baslik;
+    document.getElementById("txt-baslik").innerHTML = metinler[aktifDil].baslik;
+    document.getElementById("txt-nav-calc").innerText = metinler[aktifDil].navCalc;
+    document.getElementById("txt-nav-guide").innerText = metinler[aktifDil].navGuide;
+    document.getElementById("txt-nav-faq").innerText = metinler[aktifDil].navFaq;
+    document.querySelectorAll("[data-tr][data-en]").forEach(el => {
+        el.innerText = el.getAttribute(aktifDil === "tr" ? "data-tr" : "data-en");
+    });
+    document.querySelectorAll("[data-tr-aria-label][data-en-aria-label]").forEach(el => {
+        el.setAttribute("aria-label", el.getAttribute(aktifDil === "tr" ? "data-tr-aria-label" : "data-en-aria-label"));
+    });
     document.getElementById("txt-lbl-gpu").innerText = metinler[aktifDil].lblGpu;
     document.getElementById("txt-lbl-cpu").innerText = metinler[aktifDil].lblCpu;
     document.getElementById("txt-lbl-ram").innerText = metinler[aktifDil].lblRam;
@@ -1210,12 +1436,6 @@ function dilDegistir() {
     document.getElementById("txt-lbl-oyun").innerText = metinler[aktifDil].lblOyun;
     document.getElementById("txt-btn-hesapla").innerText = metinler[aktifDil].btnHesapla;
     document.getElementById("txt-fps-etiket").innerText = metinler[aktifDil].fpsEtiket;
-
-    document.getElementById("txt-toc-title").innerText = metinler[aktifDil].tocTitle;
-    document.getElementById("txt-toc-1").innerText = metinler[aktifDil].toc1;
-    document.getElementById("txt-toc-2").innerText = metinler[aktifDil].toc2;
-    document.getElementById("txt-toc-3").innerText = metinler[aktifDil].toc3;
-    document.getElementById("txt-toc-4").innerText = metinler[aktifDil].toc4;
 
     document.getElementById("txt-sec1-title").innerText = metinler[aktifDil].sec1Title;
     document.getElementById("txt-sec1-desc").innerHTML = metinler[aktifDil].sec1Desc;
@@ -1253,12 +1473,10 @@ function dilDegistir() {
     document.getElementById("txt-a4").innerText = metinler[aktifDil].a4;
     document.getElementById("txt-q5").innerText = metinler[aktifDil].q5;
     document.getElementById("txt-a5").innerText = metinler[aktifDil].a5;
-    document.getElementById("txt-q6").innerText = metinler[aktifDil].q6;
-    document.getElementById("txt-a6").innerText = metinler[aktifDil].a6;
     
     doldur();
 
-    let etiket = document.getElementById("fps-etiket");
+    let etiket = document.getElementById("txt-fps-etiket");
     let fpsGosterge = document.getElementById("fps");
     if(fpsGosterge.innerText.includes("Kaldırmaz") || fpsGosterge.innerText.includes("Can't Run")) {
         etiket.innerText = metinler[aktifDil].yetersizEtiket;
@@ -1296,7 +1514,7 @@ function hesapla() {
     let ust = Math.floor(temelFps * (1 + dalgalanma));
 
     let fpsGosterge = document.getElementById("fps");
-    let etiket = document.getElementById("fps-etiket");
+    let etiket = document.getElementById("txt-fps-etiket");
 
     if (ust < 30) {
         fpsGosterge.innerText = metinler[aktifDil].kaldirmaz;
