@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>WaqoFPS Soru Yönetimi</title>
+    <style>
+        :root { color-scheme:dark; --bg:#080b12; --panel:#111925; --line:#263648; --text:#edf4fc; --muted:#91a2b5; --mint:#55e6c1; --blue:#82aaff; }
+        * { box-sizing:border-box; }
+        body { min-height:100vh; margin:0; padding:0 20px 60px; color:var(--text); background:radial-gradient(ellipse at 50% -20%,rgba(38,118,157,.24),transparent 55%),var(--bg); font:15px/1.5 Inter,"Segoe UI",sans-serif; }
+        .topbar { width:min(100%,1000px); min-height:76px; display:flex; align-items:center; justify-content:space-between; margin:0 auto 40px; border-bottom:1px solid rgba(148,163,184,.14); }
+        .brand { color:var(--text); font-weight:900; letter-spacing:.08em; text-decoration:none; }
+        .brand span { color:var(--mint); }
+        .back-link { color:#aab8c8; text-decoration:none; font-size:13px; }
+        .back-link:hover { color:var(--mint); }
+        main { width:min(100%,900px); margin:auto; }
+        .intro { margin-bottom:24px; }
+        .eyebrow { color:var(--mint); font-size:10px; font-weight:800; letter-spacing:.2em; }
+        h1 { margin:8px 0; font-size:clamp(28px,5vw,40px); line-height:1.1; letter-spacing:-.04em; }
+        .intro p,.subtle { color:var(--muted); font-size:13px; }
+        .panel { padding:clamp(20px,4vw,32px); border:1px solid var(--line); border-radius:18px; background:rgba(17,25,37,.92); box-shadow:0 22px 60px rgba(0,0,0,.25); }
+        .login-panel { max-width:440px; margin:32px auto; }
+        label { display:block; margin:15px 0 6px; color:#a9b8c9; font-size:12px; font-weight:700; }
+        input,textarea,select { width:100%; padding:12px; color:var(--text); background:#080e16; border:1px solid #2b3b4e; border-radius:9px; font:inherit; outline:none; }
+        input:focus,textarea:focus,select:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(130,170,255,.12); }
+        .primary,.action { min-height:40px; padding:0 15px; border:0; border-radius:9px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+        .primary { margin-top:16px; color:#06120f; background:var(--mint); }
+        .primary:disabled,.action:disabled { opacity:.55; cursor:wait; }
+        .message { min-height:22px; margin:12px 0 0; color:var(--mint); font-size:12px; }
+        .toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+        .toolbar select { width:auto; min-width:170px; }
+        .toolbar button { color:#dce7f2; background:transparent; border:1px solid var(--line); }
+        .post-list { display:grid; gap:14px; }
+        .post { padding:18px; border:1px solid var(--line); border-radius:13px; background:#0b121b; }
+        .post-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+        .badge { padding:4px 9px; border:1px solid rgba(85,230,193,.22); border-radius:20px; color:var(--mint); background:rgba(85,230,193,.07); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+        .post time { color:#7f91a5; font-size:11px; }
+        .post-body { margin:0 0 12px; overflow-wrap:anywhere; white-space:pre-wrap; }
+        .existing-reply { margin:12px 0; padding:10px 12px; border-left:2px solid var(--blue); color:#afc0d3; background:rgba(130,170,255,.05); font-size:12px; white-space:pre-wrap; }
+        .actions { display:flex; gap:8px; margin-top:12px; }
+        .action.approve { color:#06120f; background:var(--mint); }
+        .action.reject { color:#ffd1d1; background:#3c2028; }
+        .reply-form { margin-top:14px; padding-top:14px; border-top:1px solid rgba(148,163,184,.12); }
+        .reply-form textarea { min-height:78px; resize:vertical; }
+        .empty { padding:28px 12px; color:var(--muted); text-align:center; border:1px dashed #304154; border-radius:12px; }
+        [hidden] { display:none !important; }
+        @media(max-width:560px) { body { padding:0 14px 40px; } .topbar { margin-bottom:28px; } .toolbar { align-items:stretch; flex-direction:column; } .toolbar select { width:100%; } .actions { flex-wrap:wrap; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">WAQO<span>FPS</span> / ADMIN</a>
+        <a class="back-link" href="/">← Siteye dön</a>
+    </header>
+    <main>
+        <div class="intro">
+            <div class="eyebrow">WAQOFPS · MODERASYON</div>
+            <h1>Soru yönetimi</h1>
+            <p>Soruları incele, onayla veya yanıtlayarak yayımla.</p>
+        </div>
+        <section class="panel login-panel" id="login-panel">
+            <h2>Yönetici girişi</h2>
+            <p class="subtle">Bu panele yalnızca veritabanında yönetici olarak tanımlanmış hesaplar erişebilir.</p>
+            <form id="login-form">
+                <label for="admin-email">E-posta</label>
+                <input id="admin-email" type="email" autocomplete="username" required>
+                <label for="admin-password">Şifre</label>
+                <input id="admin-password" type="password" autocomplete="current-password" required>
+                <button class="primary" type="submit">Giriş yap</button>
+            </form>
+            <p class="message" id="login-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel" id="dashboard" hidden>
+            <div class="toolbar">
+                <div><h2>Gelen sorular</h2><p class="subtle">Yayımlanan sorular herkese görünür.</p></div>
+                <div class="actions">
+                    <select id="status-filter" aria-label="Duruma göre filtrele">
+                        <option value="pending">Onay bekleyenler</option>
+                        <option value="approved">Yayımlananlar</option>
+                        <option value="rejected">Reddedilenler</option>
+                        <option value="all">Tümü</option>
+                    </select>
+                    <button class="action" id="sign-out" type="button">Çıkış</button>
+                </div>
+            </div>
+            <p class="message" id="dashboard-message" role="status" aria-live="polite"></p>
+            <div class="post-list" id="post-list"></div>
+        </section>
+    </main>
+    <script src="backend-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
