@@ -471,39 +471,6 @@
         body.light-mode .guide-highlight h3,body.light-mode .accuracy-item b { color:#172334; }
         body.light-mode .guide-highlight .highlight-toggle { color:#172334; }
         body.light-mode .highlight-intro,body.light-mode .accuracy-item p { color:#596b7e; }
-        .community { margin-top:22px; padding:30px; border:1px solid #26394a; border-radius:20px; background:linear-gradient(145deg,rgba(17,27,40,.95),rgba(12,18,27,.96)); }
-        .main-wrapper > .community { margin-top:0; }
-        .community-heading { margin-bottom:22px; }
-        .community-heading h2 { margin:9px 0 7px; font-size:25px; }
-        .community-heading h2::after { content:none; }
-        .community-heading p { margin:0; color:#91a2b5; font-size:13px; }
-        .community-grid { display:grid; grid-template-columns:minmax(0,680px); justify-content:center; gap:16px; }
-        .community-card { min-width:0; padding:21px; border:1px solid #263648; border-radius:14px; background:#0b121b; }
-        .community-card h3 { margin:0 0 7px; color:#e9f1fa; font-size:17px; }
-        .community-card>p { min-height:36px; margin:0 0 15px; color:#91a2b5; font-size:12px; line-height:1.55; }
-        .community-card label { display:block; margin:12px 0 6px; color:#a9b8c9; font-size:11px; font-weight:700; }
-        .community-card textarea,.community-card input { width:100%; box-sizing:border-box; padding:12px; color:#edf4fc; background:#080e16; border:1px solid #263648; border-radius:9px; font:inherit; font-size:13px; outline:none; }
-        .community-card textarea { min-height:100px; resize:vertical; }
-        .community-card textarea:focus,.community-card input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(104,168,255,.12); }
-        .community-submit { min-height:42px; margin-top:12px; padding:0 16px; color:#06120f; background:var(--accent); border:0; border-radius:9px; font-weight:800; cursor:pointer; }
-        .community-status { min-height:18px; margin:10px 0 0; color:var(--accent); font-size:11px; }
-        .admin-link { display:inline-block; margin-top:18px; color:#86a0b9; font-size:11px; text-decoration:none; }
-        .admin-link:hover { color:var(--accent); }
-        .feedback-list { display:grid; gap:8px; margin-top:12px; }
-        .feedback-entry { padding:10px 12px; border:1px solid rgba(148,163,184,.12); border-radius:9px; background:rgba(255,255,255,.025); }
-        .feedback-entry b { display:block; margin-bottom:4px; color:var(--accent); font-size:10px; }
-        .feedback-entry .admin-reply-label { margin-top:12px; color:#82aaff; }
-        .feedback-entry p { margin:0; color:#c1ccda; font-size:12px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
-        .feedback-entry p.admin-reply { padding-left:10px; border-left:2px solid rgba(104,168,255,.45); color:#b2c3d6; }
-        body.light-mode .community { background:#fff; border-color:#d9e4ed; }
-        body.light-mode .community-heading p,body.light-mode .community-card>p { color:#596b7e; }
-        body.light-mode .community-card { background:#f8fafc; border-color:#d9e4ed; }
-        body.light-mode .community-card h3 { color:#172334; }
-        body.light-mode .community-card label { color:#46566a; }
-        body.light-mode .admin-link { color:#536b82; }
-        body.light-mode .community-card textarea,body.light-mode .community-card input { color:#172334; background:#fff; border-color:#d4deea; }
-        body.light-mode .feedback-entry p { color:#46566a; }
-        body.light-mode .feedback-entry p.admin-reply { color:#46566a; }
         body.light-mode .hero h1 { color:#172334; }
         body.light-mode .hero-copy>p,body.light-mode .hero-proof { color:#58697c; }
         body.light-mode .site-nav a { color:#58697c; }
@@ -537,9 +504,6 @@
             .hardware-grid,.guide-grid { grid-template-columns:1fr; }
             .field-wide,.guide-grid #sik-sorulan-sorular { grid-column:auto; }
             .guide-grid { gap:12px; }
-            .community { padding:21px 16px; }
-            .community-grid { grid-template-columns:1fr; }
-            .community-card { padding:17px; }
         }
     </style>
 </head>
@@ -745,25 +709,6 @@
             </div>
         </div>
         </div>
-        <section class="community" id="community" aria-label="Soru bölümü" data-tr-aria-label="Soru bölümü" data-en-aria-label="Questions">
-            <div class="community-heading">
-                <div class="section-kicker">03 <span data-tr="TOPLULUK" data-en="COMMUNITY">TOPLULUK</span></div>
-                <h2 data-tr="Sorunu sor, yanıt al" data-en="Ask a question, get an answer">Sorunu sor, yanıt al</h2>
-                <p data-tr="Gönderdiğin soru incelenir; onaylanıp yanıtlandıktan sonra burada herkese görünür." data-en="Your question is reviewed; once approved and answered, it will appear here for everyone.">Gönderdiğin soru incelenir; onaylanıp yanıtlandıktan sonra burada herkese görünür.</p>
-            </div>
-            <div class="community-grid">
-                <form class="community-card" id="question-form">
-                    <h3 data-tr="Soru sor" data-en="Ask a question">Soru sor</h3>
-                    <p data-tr="FPS, donanım veya hesaplama aracı hakkında merak ettiklerini yaz." data-en="Ask about FPS, hardware, or the calculator.">FPS, donanım veya hesaplama aracı hakkında merak ettiklerini yaz.</p>
-                    <label for="question-text" data-tr="Sorun" data-en="Your question">Sorun</label>
-                    <textarea id="question-text" maxlength="500" required data-tr-placeholder="Sorunu buraya yaz..." data-en-placeholder="Type your question here..."></textarea>
-                    <button class="community-submit" type="submit" data-tr="Soruyu gönder" data-en="Send question">Soruyu gönder</button>
-                    <p class="community-status" id="question-status" role="status" aria-live="polite"></p>
-                    <div class="feedback-list" id="question-list"></div>
-                </form>
-            </div>
-            <a class="admin-link" href="admin.html" data-tr="Yönetici girişi" data-en="Admin sign in">Yönetici girişi</a>
-        </section>
         </div>
     </main>
 
@@ -1645,14 +1590,6 @@ function dilDegistir() {
     document.querySelectorAll("[data-tr-aria-label][data-en-aria-label]").forEach(el => {
         el.setAttribute("aria-label", el.getAttribute(aktifDil === "tr" ? "data-tr-aria-label" : "data-en-aria-label"));
     });
-    ["question-status"].forEach(id => {
-        const status = document.getElementById(id);
-        if (!status.dataset.messageState) return;
-        const saved = status.dataset.messageState === "saved";
-        status.innerText = aktifDil === "tr"
-            ? (saved ? "Bu tarayıcıya kaydedildi." : "Tarayıcı kaydına erişilemedi.")
-            : (saved ? "Saved in this browser." : "Could not access browser storage.");
-    });
     document.getElementById("txt-lbl-gpu").innerText = metinler[aktifDil].lblGpu;
     document.getElementById("txt-lbl-cpu").innerText = metinler[aktifDil].lblCpu;
     document.getElementById("txt-lbl-ram").innerText = metinler[aktifDil].lblRam;
@@ -1708,7 +1645,6 @@ function dilDegistir() {
     } else {
         etiket.innerText = metinler[aktifDil].fpsEtiket;
     }
-    if (window.refreshCommunityLanguage) window.refreshCommunityLanguage();
 }
 
 function temaDegistir() {
@@ -1796,8 +1732,5 @@ function toggleFaq(event, button) {
 
 window.onload = doldur;
 </script>
-<script src="backend-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="community-backend.js"></script>
 </body>
 </html>
