@@ -477,7 +477,7 @@
         .community-heading h2 { margin:9px 0 7px; font-size:25px; }
         .community-heading h2::after { content:none; }
         .community-heading p { margin:0; color:#91a2b5; font-size:13px; }
-        .community-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .community-grid { display:grid; grid-template-columns:minmax(0,680px); justify-content:center; gap:16px; }
         .community-card { min-width:0; padding:21px; border:1px solid #263648; border-radius:14px; background:#0b121b; }
         .community-card h3 { margin:0 0 7px; color:#e9f1fa; font-size:17px; }
         .community-card>p { min-height:36px; margin:0 0 15px; color:#91a2b5; font-size:12px; line-height:1.55; }
@@ -487,17 +487,23 @@
         .community-card textarea:focus,.community-card input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(104,168,255,.12); }
         .community-submit { min-height:42px; margin-top:12px; padding:0 16px; color:#06120f; background:var(--accent); border:0; border-radius:9px; font-weight:800; cursor:pointer; }
         .community-status { min-height:18px; margin:10px 0 0; color:var(--accent); font-size:11px; }
+        .admin-link { display:inline-block; margin-top:18px; color:#86a0b9; font-size:11px; text-decoration:none; }
+        .admin-link:hover { color:var(--accent); }
         .feedback-list { display:grid; gap:8px; margin-top:12px; }
         .feedback-entry { padding:10px 12px; border:1px solid rgba(148,163,184,.12); border-radius:9px; background:rgba(255,255,255,.025); }
         .feedback-entry b { display:block; margin-bottom:4px; color:var(--accent); font-size:10px; }
+        .feedback-entry .admin-reply-label { margin-top:12px; color:#82aaff; }
         .feedback-entry p { margin:0; color:#c1ccda; font-size:12px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+        .feedback-entry p.admin-reply { padding-left:10px; border-left:2px solid rgba(104,168,255,.45); color:#b2c3d6; }
         body.light-mode .community { background:#fff; border-color:#d9e4ed; }
         body.light-mode .community-heading p,body.light-mode .community-card>p { color:#596b7e; }
         body.light-mode .community-card { background:#f8fafc; border-color:#d9e4ed; }
         body.light-mode .community-card h3 { color:#172334; }
         body.light-mode .community-card label { color:#46566a; }
+        body.light-mode .admin-link { color:#536b82; }
         body.light-mode .community-card textarea,body.light-mode .community-card input { color:#172334; background:#fff; border-color:#d4deea; }
         body.light-mode .feedback-entry p { color:#46566a; }
+        body.light-mode .feedback-entry p.admin-reply { color:#46566a; }
         body.light-mode .hero h1 { color:#172334; }
         body.light-mode .hero-copy>p,body.light-mode .hero-proof { color:#58697c; }
         body.light-mode .site-nav a { color:#58697c; }
@@ -739,11 +745,11 @@
             </div>
         </div>
         </div>
-        <section class="community" id="community" aria-label="Soru ve yorum bölümü" data-tr-aria-label="Soru ve yorum bölümü" data-en-aria-label="Questions and comments">
+        <section class="community" id="community" aria-label="Soru bölümü" data-tr-aria-label="Soru bölümü" data-en-aria-label="Questions">
             <div class="community-heading">
                 <div class="section-kicker">03 <span data-tr="TOPLULUK" data-en="COMMUNITY">TOPLULUK</span></div>
-                <h2 data-tr="Soru sor, yorumunu paylaş" data-en="Ask a question or leave a comment">Soru sor, yorumunu paylaş</h2>
-                <p data-tr="Mesajların yalnızca bu tarayıcıda saklanır; site sahibine veya diğer ziyaretçilere gönderilmez." data-en="Your messages are saved only in this browser; they are not sent to the site owner or other visitors.">Mesajların yalnızca bu tarayıcıda saklanır; site sahibine veya diğer ziyaretçilere gönderilmez.</p>
+                <h2 data-tr="Sorunu sor, yanıt al" data-en="Ask a question, get an answer">Sorunu sor, yanıt al</h2>
+                <p data-tr="Gönderdiğin soru incelenir; onaylanıp yanıtlandıktan sonra burada herkese görünür." data-en="Your question is reviewed; once approved and answered, it will appear here for everyone.">Gönderdiğin soru incelenir; onaylanıp yanıtlandıktan sonra burada herkese görünür.</p>
             </div>
             <div class="community-grid">
                 <form class="community-card" id="question-form">
@@ -751,20 +757,12 @@
                     <p data-tr="FPS, donanım veya hesaplama aracı hakkında merak ettiklerini yaz." data-en="Ask about FPS, hardware, or the calculator.">FPS, donanım veya hesaplama aracı hakkında merak ettiklerini yaz.</p>
                     <label for="question-text" data-tr="Sorun" data-en="Your question">Sorun</label>
                     <textarea id="question-text" maxlength="500" required data-tr-placeholder="Sorunu buraya yaz..." data-en-placeholder="Type your question here..."></textarea>
-                    <button class="community-submit" type="submit" data-tr="Soruyu kaydet" data-en="Save question">Soruyu kaydet</button>
+                    <button class="community-submit" type="submit" data-tr="Soruyu gönder" data-en="Send question">Soruyu gönder</button>
                     <p class="community-status" id="question-status" role="status" aria-live="polite"></p>
                     <div class="feedback-list" id="question-list"></div>
                 </form>
-                <form class="community-card" id="comment-form">
-                    <h3 data-tr="Yorum bırak" data-en="Leave a comment">Yorum bırak</h3>
-                    <p data-tr="Siteyle ilgili görüşünü veya önerini paylaş." data-en="Share your feedback or suggestion about the site.">Siteyle ilgili görüşünü veya önerini paylaş.</p>
-                    <label for="comment-text" data-tr="Yorumun" data-en="Your comment">Yorumun</label>
-                    <textarea id="comment-text" maxlength="500" required data-tr-placeholder="Yorumunu buraya yaz..." data-en-placeholder="Type your comment here..."></textarea>
-                    <button class="community-submit" type="submit" data-tr="Yorumu kaydet" data-en="Save comment">Yorumu kaydet</button>
-                    <p class="community-status" id="comment-status" role="status" aria-live="polite"></p>
-                    <div class="feedback-list" id="comment-list"></div>
-                </form>
             </div>
+            <a class="admin-link" href="admin.html" data-tr="Yönetici girişi" data-en="Admin sign in">Yönetici girişi</a>
         </section>
         </div>
     </main>
@@ -1647,7 +1645,7 @@ function dilDegistir() {
     document.querySelectorAll("[data-tr-aria-label][data-en-aria-label]").forEach(el => {
         el.setAttribute("aria-label", el.getAttribute(aktifDil === "tr" ? "data-tr-aria-label" : "data-en-aria-label"));
     });
-    ["question-status", "comment-status"].forEach(id => {
+    ["question-status"].forEach(id => {
         const status = document.getElementById(id);
         if (!status.dataset.messageState) return;
         const saved = status.dataset.messageState === "saved";
@@ -1710,73 +1708,8 @@ function dilDegistir() {
     } else {
         etiket.innerText = metinler[aktifDil].fpsEtiket;
     }
-    renderFeedback("question");
-    renderFeedback("comment");
+    if (window.refreshCommunityLanguage) window.refreshCommunityLanguage();
 }
-
-function readFeedback(kind) {
-    try {
-        const saved = JSON.parse(localStorage.getItem(`waqofps-${kind}s`) || "[]");
-        return Array.isArray(saved) ? saved.filter(item => typeof item === "string").slice(0, 10) : [];
-    } catch (_) {
-        return [];
-    }
-}
-
-function renderFeedback(kind) {
-    const list = document.getElementById(`${kind}-list`);
-    if (!list) return;
-    list.replaceChildren();
-    const entries = readFeedback(kind);
-    if (!entries.length) {
-        const empty = document.createElement("p");
-        empty.className = "community-status";
-        empty.innerText = aktifDil === "tr"
-            ? (kind === "question" ? "Henüz kaydedilmiş soru yok." : "Henüz kaydedilmiş yorum yok.")
-            : (kind === "question" ? "No saved questions yet." : "No saved comments yet.");
-        list.appendChild(empty);
-        return;
-    }
-    entries.forEach(message => {
-        const entry = document.createElement("article");
-        entry.className = "feedback-entry";
-        const label = document.createElement("b");
-        label.innerText = aktifDil === "tr"
-            ? (kind === "question" ? "SORU" : "YORUM")
-            : (kind === "question" ? "QUESTION" : "COMMENT");
-        const text = document.createElement("p");
-        text.textContent = message;
-        entry.append(label, text);
-        list.appendChild(entry);
-    });
-}
-
-function submitFeedback(event, kind) {
-    event.preventDefault();
-    const textarea = document.getElementById(`${kind}-text`);
-    const status = document.getElementById(`${kind}-status`);
-    const message = textarea.value.trim();
-    if (!message) return;
-    try {
-        const entries = readFeedback(kind);
-        entries.unshift(message.slice(0, 500));
-        localStorage.setItem(`waqofps-${kind}s`, JSON.stringify(entries.slice(0, 10)));
-        textarea.value = "";
-        status.dataset.messageState = "saved";
-        status.innerText = aktifDil === "tr" ? "Bu tarayıcıya kaydedildi." : "Saved in this browser.";
-        renderFeedback(kind);
-    } catch (_) {
-        status.dataset.messageState = "error";
-        status.innerText = aktifDil === "tr"
-            ? "Tarayıcı kaydına erişilemedi."
-            : "Could not access browser storage.";
-    }
-}
-
-document.getElementById("question-form").addEventListener("submit", event => submitFeedback(event, "question"));
-document.getElementById("comment-form").addEventListener("submit", event => submitFeedback(event, "comment"));
-renderFeedback("question");
-renderFeedback("comment");
 
 function temaDegistir() {
     document.body.classList.toggle("light-mode");
@@ -1863,5 +1796,8 @@ function toggleFaq(event, button) {
 
 window.onload = doldur;
 </script>
+<script src="backend-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="community-backend.js"></script>
 </body>
 </html>
