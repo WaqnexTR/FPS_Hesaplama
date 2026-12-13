@@ -327,6 +327,32 @@
         label { margin-top:17px; color:#a9b8c9; font-size:11px; letter-spacing:.075em; }
         select { min-height:48px; margin-top:7px; padding:12px 14px; color:#eef5fc; background:#0a111a; border:1px solid #263648; border-radius:10px; font:inherit; outline:none; transition:border-color .2s,box-shadow .2s; }
         select:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(104,168,255,.14); }
+        .native-select-source { position:absolute; width:1px !important; height:1px; opacity:0; pointer-events:none; }
+        .custom-select { position:relative; margin-top:7px; }
+        .custom-select.is-open { z-index:40; }
+        .select-trigger { width:100%; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 14px; color:#eef5fc; text-align:left; background:linear-gradient(180deg,#101a26,#0a111a); border:1px solid #2a3d51; border-radius:10px; cursor:pointer; font:inherit; font-size:13px; transition:border-color .18s,box-shadow .18s,background .18s; }
+        .select-trigger:hover,.custom-select.is-open .select-trigger { border-color:#438c94; box-shadow:0 0 0 3px rgba(85,230,193,.08); }
+        .select-value { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .select-chevron { width:8px; height:8px; flex:0 0 8px; border-right:1.5px solid #9aafc2; border-bottom:1.5px solid #9aafc2; transform:rotate(45deg) translateY(-2px); transition:transform .18s; }
+        .custom-select.is-open .select-chevron { transform:rotate(225deg) translate(-2px,-1px); }
+        .select-menu { display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; padding:8px; border:1px solid #2a3d51; border-radius:12px; background:rgba(11,17,26,.98); box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.025); backdrop-filter:blur(16px); }
+        .custom-select.is-open .select-menu { display:flex; flex-direction:column; }
+        .select-search-wrap { display:block; padding-bottom:8px; }
+        .select-search-wrap[hidden] { display:none; }
+        .select-search { width:100%; height:38px; box-sizing:border-box; padding:0 11px; color:#eaf2fb; background:#080e16; border:1px solid #233448; border-radius:8px; outline:none; font:inherit; font-size:12px; }
+        .select-search:focus { border-color:var(--blue); }
+        .select-options { display:flex; flex-direction:column; gap:2px; max-height:250px; overflow:auto; overscroll-behavior:contain; scrollbar-color:#34485b #0b1119; scrollbar-width:thin; }
+        .select-option { width:100%; min-height:36px; padding:8px 10px; color:#cbd7e5; text-align:left; background:transparent; border:0; border-radius:7px; cursor:pointer; font:inherit; font-size:12px; }
+        .select-option:hover,.select-option:focus-visible { color:#f4fbff; outline:none; background:rgba(104,168,255,.13); }
+        .select-option[aria-selected="true"] { color:var(--accent); background:rgba(85,230,193,.1); }
+        .select-empty { padding:14px 10px; color:#8294a8; font-size:12px; text-align:center; }
+        body.light-mode .select-trigger { color:#172334; background:linear-gradient(180deg,#fff,#f7f9fc); border-color:#d1dce8; }
+        body.light-mode .select-chevron { border-color:#617286; }
+        body.light-mode .select-menu { background:rgba(255,255,255,.98); border-color:#d1dce8; box-shadow:0 20px 45px rgba(28,47,69,.2); }
+        body.light-mode .select-search { color:#172334; background:#f7f9fc; border-color:#d1dce8; }
+        body.light-mode .select-option { color:#35465a; }
+        body.light-mode .select-option:hover,body.light-mode .select-option:focus-visible { color:#172334; background:#e8f0f8; }
+        body.light-mode .select-option[aria-selected="true"] { color:#087c6a; background:#e5f7f3; }
         button.hesapla-btn { min-height:52px; margin-top:24px; color:#06120f; background:linear-gradient(100deg,#55e6c1,#8af0cd); border-radius:11px; font-size:14px; letter-spacing:.045em; box-shadow:0 8px 24px rgba(85,230,193,.17); transition:transform .2s,filter .2s; }
         button.hesapla-btn:hover { background:linear-gradient(100deg,#75edd0,#a5f5da); transform:translateY(-1px); }
         .result-box { min-height:118px; margin-top:18px; background:linear-gradient(120deg,rgba(85,230,193,.075),rgba(104,168,255,.07)); border:1px solid rgba(85,230,193,.24); border-radius:14px; }
@@ -1465,7 +1491,139 @@ function doldur() {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
         o.innerHTML += `<option value="${index}">${isim}</option>`;
     });
+    [g, c, r, e, o].forEach(refreshCustomSelect);
 }
+
+function refreshCustomSelect(select) {
+    let wrapper = select.nextElementSibling;
+    if (!wrapper || !wrapper.classList.contains("custom-select")) {
+        wrapper = document.createElement("div");
+        wrapper.className = "custom-select";
+        select.insertAdjacentElement("afterend", wrapper);
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "select-trigger";
+        trigger.id = `${select.id}-trigger`;
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.innerHTML = '<span class="select-value"></span><span class="select-chevron" aria-hidden="true"></span>';
+
+        const menu = document.createElement("div");
+        menu.className = "select-menu";
+        const searchWrap = document.createElement("div");
+        searchWrap.className = "select-search-wrap";
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "select-search";
+        search.autocomplete = "off";
+        searchWrap.appendChild(search);
+        const options = document.createElement("div");
+        options.className = "select-options";
+        options.id = `${select.id}-options`;
+        options.setAttribute("role", "listbox");
+        menu.append(searchWrap, options);
+        wrapper.append(trigger, menu);
+
+        const label = select.parentElement.querySelector(`label[for="${select.id}"]`);
+        if (label) label.htmlFor = trigger.id;
+        select.classList.add("native-select-source");
+        select.tabIndex = -1;
+        select.setAttribute("aria-hidden", "true");
+        trigger.setAttribute("aria-controls", options.id);
+        trigger.addEventListener("click", () => {
+            const opening = !wrapper.classList.contains("is-open");
+            document.querySelectorAll(".custom-select.is-open").forEach(item => closeCustomSelect(item));
+            if (opening) {
+                wrapper.classList.add("is-open");
+                trigger.setAttribute("aria-expanded", "true");
+                search.value = "";
+                filterCustomOptions(wrapper);
+                search.focus();
+            }
+        });
+        search.addEventListener("input", () => filterCustomOptions(wrapper));
+        search.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeCustomSelect(wrapper);
+                trigger.focus();
+            }
+        });
+        wrapper.addEventListener("click", event => event.stopPropagation());
+    }
+
+    const trigger = wrapper.querySelector(".select-trigger");
+    const search = wrapper.querySelector(".select-search");
+    const searchWrap = wrapper.querySelector(".select-search-wrap");
+    const options = wrapper.querySelector(".select-options");
+    search.placeholder = aktifDil === "tr" ? "Listede ara..." : "Search options...";
+    search.setAttribute("aria-label", aktifDil === "tr" ? "Seçeneklerde ara" : "Search options");
+    search.value = "";
+    searchWrap.hidden = select.options.length <= 10;
+    options.replaceChildren();
+
+    Array.from(select.options).forEach(option => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "select-option";
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", option.value === select.value ? "true" : "false");
+        item.textContent = option.textContent;
+        item.dataset.value = option.value;
+        item.addEventListener("click", () => {
+            select.value = item.dataset.value;
+            select.dispatchEvent(new Event("change", { bubbles:true }));
+            syncCustomSelect(select);
+            closeCustomSelect(wrapper);
+            trigger.focus();
+        });
+        options.appendChild(item);
+    });
+    syncCustomSelect(select);
+}
+
+function syncCustomSelect(select) {
+    const wrapper = select.nextElementSibling;
+    if (!wrapper || !wrapper.classList.contains("custom-select")) return;
+    const chosen = select.options[select.selectedIndex];
+    wrapper.querySelector(".select-value").textContent = chosen ? chosen.textContent : "";
+    const label = select.parentElement.querySelector("label");
+    wrapper.querySelector(".select-trigger").setAttribute("aria-label", `${label ? label.textContent : ""}: ${chosen ? chosen.textContent : ""}`);
+    wrapper.querySelectorAll(".select-option").forEach(item => {
+        item.setAttribute("aria-selected", item.dataset.value === select.value ? "true" : "false");
+    });
+}
+
+function filterCustomOptions(wrapper) {
+    const locale = aktifDil === "tr" ? "tr-TR" : "en-US";
+    const query = wrapper.querySelector(".select-search").value.trim().toLocaleLowerCase(locale);
+    const options = wrapper.querySelector(".select-options");
+    let shown = 0;
+    options.querySelectorAll(".select-option").forEach(item => {
+        const matches = item.textContent.toLocaleLowerCase(locale).includes(query);
+        item.hidden = !matches;
+        if (matches) shown++;
+    });
+    let empty = options.querySelector(".select-empty");
+    if (!shown && !empty) {
+        empty = document.createElement("div");
+        empty.className = "select-empty";
+        empty.textContent = aktifDil === "tr" ? "Eşleşme bulunamadı" : "No matches found";
+        options.appendChild(empty);
+    } else if (shown && empty) empty.remove();
+}
+
+function closeCustomSelect(wrapper) {
+    wrapper.classList.remove("is-open");
+    wrapper.querySelector(".select-trigger").setAttribute("aria-expanded", "false");
+}
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".custom-select.is-open").forEach(item => closeCustomSelect(item));
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") document.querySelectorAll(".custom-select.is-open").forEach(item => closeCustomSelect(item));
+});
 
 function dilDegistir() {
     aktifDil = (aktifDil === "tr") ? "en" : "tr";
