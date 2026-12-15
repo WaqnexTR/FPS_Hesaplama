@@ -464,7 +464,7 @@
         .highlight-intro { position:relative; z-index:1; margin:0 0 18px; color:#93a4b7; font-size:12px; line-height:1.65; }
         .accuracy-list { display:grid; gap:11px; position:relative; z-index:1; }
         .accuracy-item { display:grid; grid-template-columns:29px 1fr; align-items:start; gap:10px; }
-        .accuracy-item>span { display:grid; place-items:center; width:27px; height:27px; border:1px solid rgba(85,230,193,.23); border-radius:8px; color:var(--accent); background:rgba(85,230,193,.07); font-size:9px; font-weight:800; }
+        .accuracy-item::before { content:"✓"; display:grid; place-items:center; width:27px; height:27px; border:1px solid rgba(85,230,193,.23); border-radius:8px; color:var(--accent); background:rgba(85,230,193,.07); font-size:11px; font-weight:900; }
         .accuracy-item b { color:#dce7f2; font-size:11px; }
         .accuracy-item p { margin:3px 0 0; color:#8fa0b3; font-size:10px; line-height:1.5; }
         body.light-mode .guide-highlight { background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),#fff; border-color:#cde9e2; }
@@ -483,27 +483,60 @@
         body.light-mode .result-tip { background:#f5f9fc; border-color:#d9e5ef; }
         body.light-mode .visual-core,body.light-mode .visual-chip { background:#fff; }
         @media(max-width:760px) {
-            .site-nav { gap:15px; margin-right:16px; }
-            .site-nav a { font-size:11px; }
-            .hero { min-height:250px; padding:30px 14px; }
-            .hero-visual { width:150px; height:170px; flex-basis:150px; margin:0 8px 0 0; transform:scale(.82); }
-            .calculator-card { grid-template-columns:1fr; gap:22px; padding:24px; }
-            .result-panel { min-height:300px; }
+            .site-nav { gap:12px; margin-right:12px; }
+            .site-nav a { font-size:10px; }
+            .hero { min-height:230px; padding:26px 18px; }
+            .hero-visual { width:170px; height:170px; flex-basis:170px; margin:0 4px 0 0; transform:scale(.76); }
+            .calculator-card { grid-template-columns:minmax(0,1fr); gap:18px; padding:22px; }
+            .result-panel { min-height:0; }
             .result-orbit { top:92px; }
-            .result-box { min-height:150px; margin-top:28px; }
+            .result-box { min-height:135px; margin-top:24px; }
         }
         @media(max-width:540px) {
-            .site-header { flex-wrap:wrap; gap:12px; padding:13px 0; }
-            .site-nav { order:3; width:100%; justify-content:space-between; margin:0; padding:9px 0 0; border-top:1px solid rgba(148,163,184,.12); }
-            .hero { min-height:unset; padding:25px 2px 34px; }
-            .hero-visual { width:88px; height:115px; flex-basis:88px; margin-right:0; transform:scale(.62); transform-origin:center right; }
-            .hero h1 { font-size:37px; }
-            .hero-copy>p { font-size:14px; }
-            .eyebrow { font-size:8px; letter-spacing:.12em; }
-            .calculator-card { padding:21px 17px; }
+            body { padding:0 12px 34px; }
+            main { width:100%; min-width:0; }
+            .site-header { width:100%; min-height:unset; flex-wrap:wrap; gap:10px; padding:12px 0; margin-bottom:18px; }
+            .brand { font-size:15px; }
+            .brand small { font-size:8px; }
+            .top-controls { gap:6px; }
+            .top-btn { min-width:38px; padding:8px 9px; }
+            .site-nav { order:3; width:100%; justify-content:space-between; gap:8px; margin:0; padding:9px 0 0; border-top:1px solid rgba(148,163,184,.12); }
+            .site-nav a { font-size:10px; }
+            .hero { display:grid; grid-template-columns:minmax(0,1fr) 96px; align-items:center; gap:8px; min-height:unset; padding:24px 0 28px; }
+            .hero-copy { min-width:0; }
+            .hero-visual { width:96px; height:120px; flex:0 0 96px; margin:0; transform:none; }
+            .visual-orbit { display:none; }
+            .visual-core { width:72px; height:72px; border-radius:20px; }
+            .visual-core span { font-size:20px; }
+            .visual-chip { padding:6px 7px; font-size:8px; }
+            .chip-top { top:10px; right:-4px; }
+            .chip-bottom { bottom:10px; left:-4px; }
+            .hero h1 { font-size:clamp(30px,9vw,36px); overflow-wrap:anywhere; }
+            .hero-copy>p { margin:12px 0; font-size:13px; line-height:1.55; }
+            .eyebrow { font-size:7px; letter-spacing:.1em; }
+            .hero-proof { font-size:10px; }
+            .calculator-card { gap:16px; padding:18px 14px; }
+            .calc-title { font-size:22px; }
+            .calc-description { font-size:12px; line-height:1.55; }
             .hardware-grid,.guide-grid { grid-template-columns:1fr; }
             .field-wide,.guide-grid #sik-sorulan-sorular { grid-column:auto; }
             .guide-grid { gap:12px; }
+            .hardware-preview { grid-template-columns:1fr; }
+            .result-panel { padding:18px 15px; }
+            .result-box { min-height:120px; margin-top:20px; }
+            .content-section { padding:15px 14px; }
+            .guide-highlight { padding:19px 16px; }
+            .accordion-header { font-size:14px; }
+            .hardware-preview-card { min-height:94px; }
+        }
+        @media(max-width:360px) {
+            body { padding-right:9px; padding-left:9px; }
+            .hero { grid-template-columns:minmax(0,1fr) 72px; gap:5px; }
+            .hero-visual { width:72px; flex-basis:72px; }
+            .hero h1 { font-size:29px; }
+            .brand-mark { width:32px; height:32px; }
+            .top-btn { min-width:35px; padding:7px; }
+            .calculator-card { padding-right:12px; padding-left:12px; }
         }
     </style>
 </head>
@@ -542,7 +575,7 @@
         <div class="main-wrapper" id="calculator">
             <section class="container calculator-card" aria-label="FPS hesaplama aracı" data-tr-aria-label="FPS hesaplama aracı" data-en-aria-label="FPS calculator">
                 <div class="calc-form">
-                    <div class="section-kicker">01 <span data-tr="SİSTEMİNİ OLUŞTUR" data-en="BUILD YOUR SETUP">SİSTEMİNİ OLUŞTUR</span></div>
+                    <div class="section-kicker"><span data-tr="SİSTEMİNİ OLUŞTUR" data-en="BUILD YOUR SETUP">SİSTEMİNİ OLUŞTUR</span></div>
                     <h2 class="calc-title" data-tr="Donanım ve oyun" data-en="Hardware and game">Donanım ve oyun</h2>
                     <p class="calc-description" data-tr="Bileşenlerini seçerek tahmini performansını hesapla." data-en="Select your components to estimate your gaming performance.">Bileşenlerini seçerek tahmini performansını hesapla.</p>
                     <div class="hardware-grid">
@@ -556,7 +589,7 @@
                     <div class="privacy-note"><span>◈</span><span data-tr="Kurulum bilgilerin tarayıcında kalır." data-en="Your setup stays in your browser.">Kurulum bilgilerin tarayıcında kalır.</span></div>
                 </div>
                 <aside class="result-panel">
-                    <div class="section-kicker">02 <span data-tr="TAHMİNİ SONUÇ" data-en="ESTIMATED RESULT">TAHMİNİ SONUÇ</span></div>
+                    <div class="section-kicker"><span data-tr="TAHMİNİ SONUÇ" data-en="ESTIMATED RESULT">TAHMİNİ SONUÇ</span></div>
                     <div class="result-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="result-box">
                         <span class="result-caption" data-tr="ORTALAMA PERFORMANS" data-en="AVERAGE PERFORMANCE">ORTALAMA PERFORMANS</span>
@@ -648,9 +681,9 @@
                 <h3 data-tr="Sonucu etkileyen detaylar" data-en="Details that shape your result">Sonucu etkileyen detaylar</h3>
                 <p class="highlight-intro" data-tr="Hesaplamanın oyun sistemine daha yakın olması için bu ayarları göz önünde bulundur." data-en="Keep these settings in mind to make the estimate closer to your in-game setup.">Hesaplamanın oyun sistemine daha yakın olması için bu ayarları göz önünde bulundur.</p>
                 <div class="accuracy-list">
-                    <div class="accuracy-item"><span>01</span><div><b data-tr="Çözünürlüğü eşleştir" data-en="Match the resolution">Çözünürlüğü eşleştir</b><p data-tr="Oyunda kullandığın çözünürlüğü seç." data-en="Choose the resolution you use in game.">Oyunda kullandığın çözünürlüğü seç.</p></div></div>
-                    <div class="accuracy-item"><span>02</span><div><b data-tr="Grafik ayarını belirt" data-en="Select the graphics preset">Grafik ayarını belirt</b><p data-tr="Seçtiğin oyun kalitesi FPS'i değiştirebilir." data-en="The selected graphics quality can change FPS.">Seçtiğin oyun kalitesi FPS'i değiştirebilir.</p></div></div>
-                    <div class="accuracy-item"><span>03</span><div><b data-tr="Tahmini sonuç olarak değerlendir" data-en="Treat it as an estimate">Tahmini sonuç olarak değerlendir</b><p data-tr="Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler." data-en="Drivers, temperatures, and game updates affect actual FPS.">Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler.</p></div></div>
+                    <div class="accuracy-item"><div><b data-tr="Çözünürlüğü eşleştir" data-en="Match the resolution">Çözünürlüğü eşleştir</b><p data-tr="Oyunda kullandığın çözünürlüğü seç." data-en="Choose the resolution you use in game.">Oyunda kullandığın çözünürlüğü seç.</p></div></div>
+                    <div class="accuracy-item"><div><b data-tr="Grafik ayarını belirt" data-en="Select the graphics preset">Grafik ayarını belirt</b><p data-tr="Seçtiğin oyun kalitesi FPS'i değiştirebilir." data-en="The selected graphics quality can change FPS.">Seçtiğin oyun kalitesi FPS'i değiştirebilir.</p></div></div>
+                    <div class="accuracy-item"><div><b data-tr="Tahmini sonuç olarak değerlendir" data-en="Treat it as an estimate">Tahmini sonuç olarak değerlendir</b><p data-tr="Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler." data-en="Drivers, temperatures, and game updates affect actual FPS.">Sürücü, sıcaklık ve oyun güncellemeleri gerçek FPS'i etkiler.</p></div></div>
                 </div>
             </div>
         </aside>
