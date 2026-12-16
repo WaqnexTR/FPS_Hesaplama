@@ -138,11 +138,13 @@
         .accordion-body {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
+            transition: max-height 0.28s cubic-bezier(.22,1,.36,1), padding 0.22s ease, opacity 0.18s ease;
+            opacity: 0;
             padding: 0;
         }
         .content-section.active .accordion-body {
-            max-height: 1000px;
+            max-height: 720px;
+            opacity: 1;
             padding-top: 15px;
         }
 
@@ -307,7 +309,7 @@
         /* WaqoFPS modern oyun arayüzü */
         :root { color-scheme: dark; --page:#080b12; --panel:#101722; --panel-soft:#0c121b; --line:#202d3c; --muted:#94a3b8; --text:#edf4fc; --accent:#55e6c1; --blue:#68a8ff; }
         html { background:var(--page); }
-        body { min-height:100vh; padding:0 24px 64px; color:var(--text); background:radial-gradient(ellipse at 50% -18%,rgba(38,118,157,.26),transparent 55%),var(--page); font-family:Inter,"Segoe UI",sans-serif; }
+        body { min-height:100vh; padding:0 24px 64px; color:var(--text); background:radial-gradient(ellipse at 10% 4%,rgba(36,135,230,.3),transparent 34%),radial-gradient(ellipse at 92% 24%,rgba(91,77,202,.22),transparent 33%),radial-gradient(ellipse at 48% 100%,rgba(18,83,132,.17),transparent 50%),repeating-linear-gradient(0deg,rgba(154,190,224,.025) 0px,rgba(154,190,224,.025) 1px,transparent 1px,transparent 44px),repeating-linear-gradient(90deg,rgba(154,190,224,.025) 0px,rgba(154,190,224,.025) 1px,transparent 1px,transparent 44px),linear-gradient(145deg,#091321 0%,#080b12 55%,#0d1523 100%); background-attachment:fixed; font-family:Inter,"Segoe UI",sans-serif; }
         .site-header { width:min(100%,1120px); min-height:82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(148,163,184,.14); margin-bottom:30px; }
         .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-size:19px; font-weight:850; letter-spacing:.04em; }
         .brand-mark { display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(85,230,193,.36); border-radius:12px; color:var(--accent); background:linear-gradient(145deg,rgba(85,230,193,.16),rgba(104,168,255,.08)); font-size:20px; }
@@ -352,31 +354,36 @@
         body.light-mode .select-search { color:#172334; background:#f7f9fc; border-color:#d1dce8; }
         body.light-mode .select-option { color:#35465a; }
         body.light-mode .select-option:hover,body.light-mode .select-option:focus-visible { color:#172334; background:#e8f0f8; }
-        body.light-mode .select-option[aria-selected="true"] { color:#087c6a; background:#e5f7f3; }
+        body.light-mode .select-option[aria-selected="true"] { color:#1d62ab; background:#eaf3ff; }
         button.hesapla-btn { min-height:52px; margin-top:24px; color:#06120f; background:linear-gradient(100deg,#55e6c1,#8af0cd); border-radius:11px; font-size:14px; letter-spacing:.045em; box-shadow:0 8px 24px rgba(85,230,193,.17); transition:transform .2s,filter .2s; }
         button.hesapla-btn:hover { background:linear-gradient(100deg,#75edd0,#a5f5da); transform:translateY(-1px); }
+        body.light-mode button.hesapla-btn { color:#fff; background:linear-gradient(100deg,#2476d2,#58a6f6); box-shadow:0 8px 24px rgba(36,118,210,.18); }
+        body.light-mode button.hesapla-btn:hover { background:linear-gradient(100deg,#1e68bd,#4b96e8); }
         .result-box { min-height:118px; margin-top:18px; background:linear-gradient(120deg,rgba(85,230,193,.075),rgba(104,168,255,.07)); border:1px solid rgba(85,230,193,.24); border-radius:14px; }
         #fps { color:var(--accent); font-size:clamp(40px,7vw,54px); letter-spacing:-.04em; text-shadow:0 0 28px rgba(85,230,193,.2); }
         .content-section p,.content-section ul { color:#bdc9d7; line-height:1.75; }
         .faq-item { background:var(--panel-soft); border-color:var(--line); border-radius:10px; }
         .faq-question { color:#e4edf6; }
         .faq-question:hover { background:rgba(85,230,193,.045); }
+        body.light-mode .faq-question:hover { background:rgba(36,118,210,.05); }
         .faq-question span { color:var(--accent); }
         .fps-table th { color:var(--accent); background:#0b131d; }
         .fps-table th,.fps-table td { border-color:var(--line); }
-        body.light-mode { color:#172334; background:radial-gradient(ellipse at 50% -18%,rgba(85,230,193,.15),transparent 55%),#f2f6fa; }
+        body.light-mode { --accent:#2476d2; --blue:#4b9af2; --page:#e5effb; --panel:#fff; --panel-soft:#f3f7fc; --line:#dbe6f3; --muted:#667c96; --text:#182a42; color:#182a42; background:radial-gradient(ellipse at 8% 4%,rgba(55,145,245,.38),transparent 35%),radial-gradient(ellipse at 94% 25%,rgba(100,125,225,.3),transparent 34%),radial-gradient(ellipse at 48% 100%,rgba(55,160,205,.22),transparent 50%),repeating-linear-gradient(0deg,rgba(46,92,145,.075) 0px,rgba(46,92,145,.075) 1px,transparent 1px,transparent 44px),repeating-linear-gradient(90deg,rgba(46,92,145,.075) 0px,rgba(46,92,145,.075) 1px,transparent 1px,transparent 44px),linear-gradient(145deg,#dcecff 0%,#edf4fc 52%,#dceafa 100%); background-attachment:fixed; }
         body.light-mode .site-header { border-color:#d9e2ec; }
         body.light-mode .brand { color:#172334; }
+        body.light-mode .brand-mark { color:#2476d2; border-color:rgba(36,118,210,.28); background:linear-gradient(145deg,rgba(36,118,210,.12),rgba(75,154,242,.06)); }
         body.light-mode .container,body.light-mode .content-section { background:#fff; border-color:#d9e2ec; box-shadow:0 16px 45px rgba(28,47,69,.08); }
         body.light-mode h2 { color:#172334; }
         body.light-mode select { color:#172334; background:#f7f9fc; border-color:#d6e0eb; }
         body.light-mode .top-btn { color:#172334; background:#fff; border-color:#d6e0eb; }
-        body.light-mode .accordion-header,body.light-mode .content-section a { color:#176c82; }
+        body.light-mode .top-btn:hover { color:#172334; background:#eaf3ff; border-color:#9cc4f1; }
+        body.light-mode .accordion-header,body.light-mode .content-section a { color:#1d62ab; }
         body.light-mode .content-section p,body.light-mode .content-section li { color:#46566a; }
         body.light-mode .faq-item { background:#f7f9fc; border-color:#d9e2ec; }
         body.light-mode .faq-question { color:#172334; }
         body.light-mode .faq-answer { color:#526276; }
-        body.light-mode .fps-table th { color:#176c82; background:#f2f6fa; }
+        body.light-mode .fps-table th { color:#1d62ab; background:#f0f6fd; }
         body.light-mode .fps-table th,body.light-mode .fps-table td { border-color:#d9e2ec; }
         @media (max-width:600px) {
             body { padding:0 15px 42px; }
@@ -444,20 +451,44 @@
         #fps { color:var(--accent); font-size:clamp(42px,5vw,56px); }
         #txt-fps-etiket { margin:4px 0 0; color:#a5b5c6; font-size:13px; }
         .result-foot { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid rgba(148,163,184,.12); color:#8fa0b3; font-size:11px; }
+        .result-disclaimer { margin:8px 0 0; color:#7f8fa1; font-size:10px; line-height:1.55; }
         .live-dot { width:6px; height:6px; }
         .result-tip { display:flex; flex-direction:column; gap:5px; margin-top:18px; padding:12px; border:1px solid rgba(104,168,255,.16); border-radius:10px; background:rgba(104,168,255,.045); }
         .result-tip b { color:#83adf4; font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
         .result-tip span { color:#91a1b4; font-size:11px; line-height:1.55; }
-        .guide-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-        .guide-grid .content-section { max-width:none; margin:0; }
+        .guide-grid { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:16px; overflow-anchor:none; transition:grid-template-columns .25s ease; }
+        .guide-column { min-width:0; display:grid; align-content:start; gap:14px; }
+        .guide-grid:has(> .guide-column .content-section.active:not(#sik-sorulan-sorular)),.guide-grid:has(> .guide-column > .guide-highlight.active) { grid-template-columns:1fr; }
+        .guide-grid .content-section { max-width:none; margin:0; padding:20px 22px; border-radius:17px; transition:transform .2s,border-color .2s,box-shadow .2s,background .2s; }
+        .guide-column > .content-section:hover,.guide-column > .guide-highlight:hover { transform:translateY(-2px); border-color:rgba(104,168,255,.4); box-shadow:0 18px 42px rgba(0,0,0,.2); }
+        .guide-column > .content-section.active { border-color:rgba(85,230,193,.4); background:linear-gradient(145deg,rgba(17,29,42,.98),rgba(12,18,27,.98)); }
         .guide-grid #sik-sorulan-sorular { grid-column:1/-1; }
-        .guide-grid .accordion-header { padding:4px 0; }
-        .guide-grid .accordion-header span:first-child::before { content:"＋ "; color:var(--accent); font-size:12px; }
-        .guide-highlight { min-width:0; padding:24px; overflow:hidden; position:relative; border:1px solid rgba(85,230,193,.2); border-radius:16px; background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),linear-gradient(145deg,#101b25,#0c121a); }
+        .guide-grid .accordion-header { min-height:34px; display:flex; align-items:center; gap:12px; padding:0; color:#e3edf8; font-size:15px; font-weight:760; }
+        .guide-grid .accordion-header span:first-child { flex:1; }
+        .guide-grid .accordion-header span:last-child { flex:0 0 28px; display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(85,230,193,.22); border-radius:9px; color:var(--accent); background:rgba(85,230,193,.07); font-size:15px; transition:background .2s,border-color .2s,transform .2s; }
+        .guide-column > .content-section.active .accordion-header span:last-child,.guide-column > .guide-highlight.active .accordion-header span:last-child { color:#07130f; border-color:#55e6c1; background:#55e6c1; }
+        #fps-arttirma, #sik-sorulan-sorular { transition:border-color .2s,box-shadow .2s; }
+        #fps-arttirma.active, #sik-sorulan-sorular.active { border-color:rgba(104,168,255,.42); box-shadow:0 18px 42px rgba(0,0,0,.18); }
+        #fps-arttirma .accordion-body { padding-top:0; }
+        #fps-arttirma.active .accordion-body { padding-top:16px; }
+        .hardware-factors,.fps-boost-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0; margin:14px 0 0; list-style:none; }
+        .hardware-factors li,.fps-boost-list li { min-height:48px; display:flex; align-items:center; gap:10px; padding:11px 13px; color:#d5e1ee; background:rgba(8,15,24,.55); border:1px solid rgba(148,163,184,.13); border-radius:10px; font-size:12px; line-height:1.45; }
+        .hardware-factors li::before,.fps-boost-list li::before { content:"✓"; flex:0 0 22px; display:grid; place-items:center; width:22px; height:22px; border-radius:7px; color:#55e6c1; background:rgba(85,230,193,.1); font-size:11px; font-weight:900; }
+        #sik-sorulan-sorular .accordion-body { padding-top:10px; }
+        #sik-sorulan-sorular .faq-item { margin:0 0 9px; border-radius:11px; transition:border-color .2s,background .2s,transform .2s; }
+        #sik-sorulan-sorular .faq-item:last-child { margin-bottom:0; }
+        #sik-sorulan-sorular .faq-item:hover { transform:translateY(-1px); border-color:rgba(104,168,255,.38); }
+        #sik-sorulan-sorular .faq-item.active { border-color:rgba(85,230,193,.38); background:rgba(14,26,36,.92); }
+        #sik-sorulan-sorular .faq-question { min-height:52px; gap:14px; font-size:13px; font-weight:700; }
+        #sik-sorulan-sorular .faq-question span:first-child { flex:1; text-align:left; }
+        #sik-sorulan-sorular .faq-question span:last-child { flex:0 0 24px; display:grid; place-items:center; width:24px; height:24px; border:1px solid rgba(85,230,193,.24); border-radius:8px; background:rgba(85,230,193,.07); transition:transform .2s,background .2s; }
+        #sik-sorulan-sorular .faq-item.active .faq-question span:last-child { color:#07130f; background:#55e6c1; }
+        #sik-sorulan-sorular .faq-answer { padding-left:17px; border-top:1px solid rgba(148,163,184,.1); }
+        .guide-highlight { min-width:0; padding:20px 22px; overflow:hidden; position:relative; border:1px solid rgba(85,230,193,.2); border-radius:17px; background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),linear-gradient(145deg,#101b25,#0c121a); transition:transform .2s,border-color .2s,box-shadow .2s; }
         .guide-highlight .highlight-toggle { padding:0; color:#edf4fc; font-size:15px; }
         .guide-highlight .highlight-toggle span:last-child { color:var(--accent); }
         .guide-highlight .accordion-body { max-height:0; overflow:hidden; transition:max-height .35s ease,padding .35s ease; padding:0; }
-        .guide-highlight.active .accordion-body { max-height:500px; padding-top:15px; }
+        .guide-highlight.active .accordion-body { max-height:500px; padding-top:15px; opacity:1; }
         .guide-highlight::after { content:"FPS"; position:absolute; right:-8px; bottom:-25px; color:rgba(85,230,193,.035); font-size:120px; font-weight:950; letter-spacing:-.1em; pointer-events:none; }
         .highlight-kicker { color:var(--accent); font-size:9px; font-weight:850; letter-spacing:.18em; }
         .guide-highlight h3 { position:relative; z-index:1; margin:13px 0 7px; color:#edf4fc; font-size:20px; letter-spacing:-.03em; }
@@ -467,20 +498,38 @@
         .accuracy-item::before { content:"✓"; display:grid; place-items:center; width:27px; height:27px; border:1px solid rgba(85,230,193,.23); border-radius:8px; color:var(--accent); background:rgba(85,230,193,.07); font-size:11px; font-weight:900; }
         .accuracy-item b { color:#dce7f2; font-size:11px; }
         .accuracy-item p { margin:3px 0 0; color:#8fa0b3; font-size:10px; line-height:1.5; }
-        body.light-mode .guide-highlight { background:radial-gradient(ellipse at 100% 0,rgba(85,230,193,.1),transparent 48%),#fff; border-color:#cde9e2; }
+        body.light-mode .guide-highlight { background:radial-gradient(ellipse at 100% 0,rgba(36,118,210,.09),transparent 48%),#fff; border-color:#d2e3f7; }
+        body.light-mode .guide-grid .content-section { box-shadow:0 12px 30px rgba(44,91,145,.08); }
+        body.light-mode .guide-column > .content-section:hover,body.light-mode .guide-column > .guide-highlight:hover { border-color:#9bc2ee; box-shadow:0 18px 42px rgba(44,91,145,.14); }
+        body.light-mode .guide-column > .content-section.active { background:linear-gradient(145deg,#fff,#f7fbff); }
+        body.light-mode .guide-grid .accordion-header { color:#1c3552; }
+        body.light-mode .guide-grid .accordion-header span:last-child { color:#2476d2; border-color:#c8dcf2; background:#edf5ff; }
+        body.light-mode .guide-column > .content-section.active .accordion-header span:last-child,body.light-mode .guide-column > .guide-highlight.active .accordion-header span:last-child { color:#fff; border-color:#2476d2; background:#2476d2; }
+        body.light-mode #fps-arttirma.active,body.light-mode #sik-sorulan-sorular.active { border-color:#8cb9e9; box-shadow:0 18px 42px rgba(44,91,145,.12); }
+        body.light-mode .hardware-factors li,body.light-mode .fps-boost-list li { color:#344a62; background:rgba(255,255,255,.78); border-color:#d9e5f2; }
+        body.light-mode .hardware-factors li::before,body.light-mode .fps-boost-list li::before { color:#1d62ab; background:#e6f1ff; }
+        body.light-mode #sik-sorulan-sorular .faq-item.active { border-color:#a7d9d0; background:#f7fbff; }
+        body.light-mode #sik-sorulan-sorular .faq-item:hover { border-color:#9bc2ee; }
+        body.light-mode #sik-sorulan-sorular .faq-question span:last-child { color:#2476d2; border-color:#c8dcf2; background:#edf5ff; }
+        body.light-mode #sik-sorulan-sorular .faq-item.active .faq-question span:last-child { color:#fff; border-color:#2476d2; background:#2476d2; }
+        body.light-mode #sik-sorulan-sorular .faq-answer { border-color:#e0e9f2; }
         body.light-mode .guide-highlight h3,body.light-mode .accuracy-item b { color:#172334; }
-        body.light-mode .guide-highlight .highlight-toggle { color:#176c82; }
+        body.light-mode .guide-highlight .highlight-toggle { color:#1d62ab; }
+        body.light-mode .guide-highlight::after { color:rgba(36,118,210,.045); }
+        body.light-mode .accuracy-item::before { color:#2476d2; border-color:rgba(36,118,210,.22); background:rgba(36,118,210,.07); }
         body.light-mode .highlight-intro,body.light-mode .accuracy-item p { color:#596b7e; }
         body.light-mode .hero h1 { color:#172334; }
         body.light-mode .hero-copy>p,body.light-mode .hero-proof { color:#58697c; }
         body.light-mode .site-nav a { color:#58697c; }
         body.light-mode .calc-description,body.light-mode .privacy-note { color:#617286; }
-        body.light-mode .result-panel { background:radial-gradient(ellipse at 50% 38%,rgba(85,230,193,.12),transparent 60%),#f7fafc; border-color:#d9e4ed; }
-        body.light-mode .result-caption,body.light-mode .result-foot,body.light-mode .result-tip span { color:#5c6e82; }
+        body.light-mode .result-panel { background:radial-gradient(ellipse at 50% 38%,rgba(36,118,210,.12),transparent 60%),#f7faff; border-color:#d6e4f3; }
+        body.light-mode .result-caption,body.light-mode .result-foot,body.light-mode .result-tip span,body.light-mode .result-disclaimer { color:#5c6e82; }
         body.light-mode #txt-fps-etiket { color:#526276; }
         body.light-mode .result-box { background:transparent !important; border:0; }
         body.light-mode .section-kicker { color:#60778b; }
-        body.light-mode .result-tip { background:#f5f9fc; border-color:#d9e5ef; }
+        body.light-mode .result-tip { background:#f0f6fd; border-color:#d5e4f5; }
+        body.light-mode .result-orbit { border-color:rgba(36,118,210,.15); }
+        body.light-mode #fps { color:#2476d2 !important; text-shadow:0 0 28px rgba(36,118,210,.2); }
         body.light-mode .visual-core,body.light-mode .visual-chip { background:#fff; }
         @media(max-width:760px) {
             .site-nav { gap:12px; margin-right:12px; }
@@ -525,7 +574,9 @@
             .result-panel { padding:18px 15px; }
             .result-box { min-height:120px; margin-top:20px; }
             .content-section { padding:15px 14px; }
+            .guide-grid .content-section { padding:15px 14px; }
             .guide-highlight { padding:19px 16px; }
+            .hardware-factors,.fps-boost-list { grid-template-columns:1fr; gap:8px; }
             .accordion-header { font-size:14px; }
             .hardware-preview-card { min-height:94px; }
         }
@@ -597,12 +648,14 @@
                         <p id="txt-fps-etiket">Tahmini FPS Aralığı</p>
                     </div>
                     <div class="result-foot"><span class="live-dot"></span><span data-tr="Donanımına göre anlık tahmin" data-en="Instant estimate based on your hardware">Donanımına göre anlık tahmin</span></div>
+                    <p class="result-disclaimer" data-tr="FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir." data-en="FPS values are estimates; game versions, drivers, and system conditions can change the result.">FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir.</p>
                     <div class="result-tip"><b data-tr="İPUCU" data-en="TIP">İPUCU</b><span data-tr="Çözünürlük yükseldikçe ekran kartı üzerindeki yük artar." data-en="Higher resolutions increase the load on your graphics card.">Çözünürlük yükseldikçe ekran kartı üzerindeki yük artar.</span></div>
                 </aside>
             </section>
 
         <!-- Bölüm 1: FPS Nedir? (Akordiyon) -->
         <div class="guide-grid">
+        <div class="guide-column">
         <div id="fps-nedir" class="content-section">
             <button class="accordion-header" onclick="toggleAccordion(this)">
                 <span id="txt-sec1-title">FPS Nedir?</span> <span>+</span>
@@ -639,29 +692,13 @@
         </div>
 
         <!-- Bölüm 2: Oyun FPS Hesaplama Nasıl Yapılır? (Akordiyon) -->
-        <div id="fps-hesaplama" class="content-section">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-                <span id="txt-sec2-title">Oyun FPS Hesaplama Nasıl Yapılır?</span> <span>+</span>
-            </button>
-            <div class="accordion-body">
-                <p id="txt-sec2-desc">FPS değeri aşağıdaki donanımlara göre değişir:</p>
-                <ul>
-                    <li id="txt-li-gpu"><strong>Ekran Kartı (GPU):</strong> Grafik işlemlerini yürütür.</li>
-                    <li id="txt-li-cpu"><strong>İşlemci (CPU):</strong> Oyun içindeki hesaplamaları yapar.</li>
-                    <li id="txt-li-ram"><strong>RAM:</strong> Anlık verileri saklar.</li>
-                    <li id="txt-li-res"><strong>Çözünürlük:</strong> Görüntü kalitesi arttıkça yük biner.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Bölüm 3: FPS Arttırma Yöntemleri (Akordiyon) -->
         <div id="fps-arttirma" class="content-section">
             <button class="accordion-header" onclick="toggleAccordion(this)">
                 <span id="txt-sec3-title">FPS Arttırma Yöntemleri</span> <span>+</span>
             </button>
             <div class="accordion-body">
                 <p id="txt-sec3-desc">Daha fazla FPS almak için şunları yapabilirsiniz:</p>
-                <ul>
+                <ul class="fps-boost-list">
                     <li id="txt-boost-1">Grafik ayarlarını düşürün</li>
                     <li id="txt-boost-2">Güncel ekran kartı sürücüsü kurun</li>
                     <li id="txt-boost-3">Arka planda çalışan programları kapatın</li>
@@ -671,7 +708,23 @@
                 </ul>
             </div>
         </div>
+        </div>
 
+        <div class="guide-column">
+        <div id="fps-hesaplama" class="content-section">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+                <span id="txt-sec2-title">Oyun FPS Hesaplama Nasıl Yapılır?</span> <span>+</span>
+            </button>
+            <div class="accordion-body">
+                <p id="txt-sec2-desc">FPS değeri aşağıdaki donanımlara göre değişir:</p>
+                <ul class="hardware-factors">
+                    <li id="txt-li-gpu"><strong>Ekran Kartı (GPU):</strong> Grafik işlemlerini yürütür.</li>
+                    <li id="txt-li-cpu"><strong>İşlemci (CPU):</strong> Oyun içindeki hesaplamaları yapar.</li>
+                    <li id="txt-li-ram"><strong>RAM:</strong> Anlık verileri saklar.</li>
+                    <li id="txt-li-res"><strong>Çözünürlük:</strong> Görüntü kalitesi arttıkça yük biner.</li>
+                </ul>
+            </div>
+        </div>
         <aside class="guide-highlight" aria-label="Daha doğru FPS tahmini için ipuçları" data-tr-aria-label="Daha doğru FPS tahmini için ipuçları" data-en-aria-label="Tips for a more accurate FPS estimate">
             <button class="accordion-header highlight-toggle" onclick="toggleAccordion(this)">
                 <span data-tr="Daha doğru FPS tahmini için" data-en="For a more accurate FPS estimate">Daha doğru FPS tahmini için</span><span>+</span>
@@ -687,6 +740,8 @@
                 </div>
             </div>
         </aside>
+
+        </div>
 
         <!-- Bölüm 4: Sık Sorulan Sorular (Akordiyon) -->
         <div id="sik-sorulan-sorular" class="content-section">
@@ -904,27 +959,30 @@ let aktifDil = "tr";
 
 const veri = {
 ekranKartlari: [
-{ adTr: "NVIDIA RTX 5090 (Masaüstü)", adEn: "NVIDIA RTX 5090 (Desktop)", p: 380 },
-{ adTr: "NVIDIA RTX 5090 (Laptop 140W)", adEn: "NVIDIA RTX 5090 (Laptop 140W)", p: 354 },
-{ adTr: "NVIDIA RTX 5090 (Laptop 115W)", adEn: "NVIDIA RTX 5090 (Laptop 115W)", p: 342 },
-{ adTr: "NVIDIA RTX 5080 (Masaüstü)", adEn: "NVIDIA RTX 5080 (Desktop)", p: 357 },
-{ adTr: "NVIDIA RTX 5080 (Laptop 140W)", adEn: "NVIDIA RTX 5080 (Laptop 140W)", p: 337 },
-{ adTr: "NVIDIA RTX 5080 (Laptop 115W)", adEn: "NVIDIA RTX 5080 (Laptop 115W)", p: 327 },
-{ adTr: "NVIDIA RTX 5070 Tİ (Masaüstü)", adEn: "NVIDIA RTX 5070 TI (Desktop)", p: 345 },
-{ adTr: "NVIDIA RTX 5070 (Masaüstü)", adEn: "NVIDIA RTX 5070 (Desktop)", p: 320 },
-{ adTr: "NVIDIA RTX 5070 (Laptop 140W)", adEn: "NVIDIA RTX 5070 (Laptop 140W)", p: 305 },
-{ adTr: "NVIDIA RTX 5070 (Laptop 115W)", adEn: "NVIDIA RTX 5070 (Laptop 115W)", p: 290 },
-{ adTr: "NVIDIA RTX 5060 (Masaüstü)", adEn: "NVIDIA RTX 5060 (Desktop)", p: 300 },
-{ adTr: "NVIDIA RTX 5060 (Laptop 140W)", adEn: "NVIDIA RTX 5060 (Laptop 140W)", p: 290 },
-{ adTr: "NVIDIA RTX 5060 (Laptop 115W)", adEn: "NVIDIA RTX 5060 (Laptop 115W)", p: 275 },
-{ adTr: "NVIDIA RTX 5050 (Masaüstü)", adEn: "NVIDIA RTX 5050 (Desktop)", p: 220 },
-{ adTr: "NVIDIA RTX 5050 (Laptop 140W)", adEn: "NVIDIA RTX 5050 (Laptop 140W)", p: 195 },
-{ adTr: "NVIDIA RTX 5050 (Laptop 115W)", adEn: "NVIDIA RTX 5050 (Laptop 115W)", p: 170 },
-{ adTr: "NVIDIA RTX 4090 (Masaüstü)", adEn: "NVIDIA RTX 4090 (Desktop)", p: 300 },
-{ adTr: "NVIDIA RTX 4090 (Laptop 140W)", adEn: "NVIDIA RTX 4090 (Laptop 140W)", p: 280 },
-{ adTr: "NVIDIA RTX 4090 (Laptop 115W)", adEn: "NVIDIA RTX 4090 (Laptop 115W)", p: 270 },
-{ adTr: "NVIDIA RTX 4080 SUPER (Masaüstü)", adEn: "NVIDIA RTX 4080 SUPER (Desktop)", p: 275 },
-{ adTr: "NVIDIA RTX 4080 (Masaüstü)", adEn: "NVIDIA RTX 4080 (Desktop)", p: 260 },
+{ adTr: "NVIDIA RTX 5090 (Masaüstü)", adEn: "NVIDIA RTX 5090 (Desktop)", p: 420 },
+{ adTr: "NVIDIA RTX 5090 (Laptop 140W)", adEn: "NVIDIA RTX 5090 (Laptop 140W)", p: 300 },
+{ adTr: "NVIDIA RTX 5090 (Laptop 115W)", adEn: "NVIDIA RTX 5090 (Laptop 115W)", p: 270 },
+{ adTr: "NVIDIA RTX 5080 (Masaüstü)", adEn: "NVIDIA RTX 5080 (Desktop)", p: 350 },
+{ adTr: "NVIDIA RTX 5080 (Laptop 140W)", adEn: "NVIDIA RTX 5080 (Laptop 140W)", p: 270 },
+{ adTr: "NVIDIA RTX 5080 (Laptop 115W)", adEn: "NVIDIA RTX 5080 (Laptop 115W)", p: 250 },
+{ adTr: "NVIDIA RTX 5070 Tİ (Masaüstü)", adEn: "NVIDIA RTX 5070 TI (Desktop)", p: 300 },
+{ adTr: "NVIDIA RTX 5070 Tİ (Laptop)", adEn: "NVIDIA RTX 5070 TI (Laptop)", p: 215 },
+{ adTr: "NVIDIA RTX 5070 (Masaüstü)", adEn: "NVIDIA RTX 5070 (Desktop)", p: 260 },
+{ adTr: "NVIDIA RTX 5070 (Laptop 140W)", adEn: "NVIDIA RTX 5070 (Laptop 140W)", p: 200 },
+{ adTr: "NVIDIA RTX 5070 (Laptop 115W)", adEn: "NVIDIA RTX 5070 (Laptop 115W)", p: 185 },
+{ adTr: "NVIDIA RTX 5060 Tİ (16 GB Masaüstü)", adEn: "NVIDIA RTX 5060 TI (16 GB Desktop)", p: 215 },
+{ adTr: "NVIDIA RTX 5060 Tİ (8 GB Masaüstü)", adEn: "NVIDIA RTX 5060 TI (8 GB Desktop)", p: 205 },
+{ adTr: "NVIDIA RTX 5060 (Masaüstü)", adEn: "NVIDIA RTX 5060 (Desktop)", p: 180 },
+{ adTr: "NVIDIA RTX 5060 (Laptop 140W)", adEn: "NVIDIA RTX 5060 (Laptop 140W)", p: 175 },
+{ adTr: "NVIDIA RTX 5060 (Laptop 115W)", adEn: "NVIDIA RTX 5060 (Laptop 115W)", p: 160 },
+{ adTr: "NVIDIA RTX 5050 (Masaüstü)", adEn: "NVIDIA RTX 5050 (Desktop)", p: 145 },
+{ adTr: "NVIDIA RTX 5050 (Laptop 140W)", adEn: "NVIDIA RTX 5050 (Laptop 140W)", p: 135 },
+{ adTr: "NVIDIA RTX 5050 (Laptop 115W)", adEn: "NVIDIA RTX 5050 (Laptop 115W)", p: 120 },
+{ adTr: "NVIDIA RTX 4090 (Masaüstü)", adEn: "NVIDIA RTX 4090 (Desktop)", p: 330 },
+{ adTr: "NVIDIA RTX 4090 (Laptop 140W)", adEn: "NVIDIA RTX 4090 (Laptop 140W)", p: 270 },
+{ adTr: "NVIDIA RTX 4090 (Laptop 115W)", adEn: "NVIDIA RTX 4090 (Laptop 115W)", p: 250 },
+{ adTr: "NVIDIA RTX 4080 SUPER (Masaüstü)", adEn: "NVIDIA RTX 4080 SUPER (Desktop)", p: 290 },
+{ adTr: "NVIDIA RTX 4080 (Masaüstü)", adEn: "NVIDIA RTX 4080 (Desktop)", p: 280 },
 { adTr: "NVIDIA RTX 4080 (Laptop 140W)", adEn: "NVIDIA RTX 4080 (Laptop 140W)", p: 240 },
 { adTr: "NVIDIA RTX 4080 (Laptop 115W)", adEn: "NVIDIA RTX 4080 (Laptop 115W)", p: 225 },
 { adTr: "NVIDIA RTX 4070 Tİ SUPER (Masaüstü)", adEn: "NVIDIA RTX 4070 TI SUPER (Desktop)", p: 230 },
@@ -934,55 +992,59 @@ ekranKartlari: [
 { adTr: "NVIDIA RTX 4070 (Masaüstü)", adEn: "NVIDIA RTX 4070 (Desktop)", p: 190 },
 { adTr: "NVIDIA RTX 4070 (Laptop 140W)", adEn: "NVIDIA RTX 4070 (Laptop 140W)", p: 175 },
 { adTr: "NVIDIA RTX 4070 (Laptop 115W)", adEn: "NVIDIA RTX 4070 (Laptop 115W)", p: 160 },
-{ adTr: "NVIDIA RTX 4060 Tİ (Masaüstü)", adEn: "NVIDIA RTX 4060 TI (Desktop)", p: 175 },
+{ adTr: "NVIDIA RTX 4060 Tİ (8 GB Masaüstü)", adEn: "NVIDIA RTX 4060 TI (8 GB Desktop)", p: 175 },
+{ adTr: "NVIDIA RTX 4060 Tİ (16 GB Masaüstü)", adEn: "NVIDIA RTX 4060 TI (16 GB Desktop)", p: 175 },
 { adTr: "NVIDIA RTX 4060 (Masaüstü)", adEn: "NVIDIA RTX 4060 (Desktop)", p: 150 },
 { adTr: "NVIDIA RTX 4060 (Laptop 140W)", adEn: "NVIDIA RTX 4060 (Laptop 140W)", p: 135 },
 { adTr: "NVIDIA RTX 4060 (Laptop 115W)", adEn: "NVIDIA RTX 4060 (Laptop 115W)", p: 120 },
 { adTr: "NVIDIA RTX 4050 (Masaüstü)", adEn: "NVIDIA RTX 4050 (Desktop)", p: 120 },
 { adTr: "NVIDIA RTX 4050 (Laptop 140W)", adEn: "NVIDIA RTX 4050 (Laptop 140W)", p: 100 },
 { adTr: "NVIDIA RTX 4050 (Laptop 115W)", adEn: "NVIDIA RTX 4050 (Laptop 115W)", p: 85 },
-{ adTr: "NVIDIA RTX 3090 (Masaüstü)", adEn: "NVIDIA RTX 3090 (Desktop)", p: 140 },
-{ adTr: "NVIDIA RTX 3080 Tİ (Masaüstü)", adEn: "NVIDIA RTX 3080 TI (Desktop)", p: 215 },
+{ adTr: "NVIDIA RTX 3090 (Masaüstü)", adEn: "NVIDIA RTX 3090 (Desktop)", p: 260 },
+{ adTr: "NVIDIA RTX 3080 Tİ (Masaüstü)", adEn: "NVIDIA RTX 3080 TI (Desktop)", p: 240 },
 { adTr: "NVIDIA RTX 3080 Tİ (Laptop 165W)", adEn: "NVIDIA RTX 3080 TI (Laptop 165W)", p: 190 },
 { adTr: "NVIDIA RTX 3080 Tİ (Laptop 115W)", adEn: "NVIDIA RTX 3080 TI (Laptop 115W)", p: 180 },
-{ adTr: "NVIDIA RTX 3080 (Masaüstü)", adEn: "NVIDIA RTX 3080 (Desktop)", p: 200 },
+{ adTr: "NVIDIA RTX 3080 (10 GB Masaüstü)", adEn: "NVIDIA RTX 3080 (10 GB Desktop)", p: 220 },
+{ adTr: "NVIDIA RTX 3080 (12 GB Masaüstü)", adEn: "NVIDIA RTX 3080 (12 GB Desktop)", p: 220 },
 { adTr: "NVIDIA RTX 3080 (Laptop 165W)", adEn: "NVIDIA RTX 3080 (Laptop 165W)", p: 180 },
 { adTr: "NVIDIA RTX 3080 (Laptop 140W)", adEn: "NVIDIA RTX 3080 (Laptop 140W)", p: 170 },
 { adTr: "NVIDIA RTX 3080 (Laptop 115W)", adEn: "NVIDIA RTX 3080 (Laptop 115W)", p: 155 },
-{ adTr: "NVIDIA RTX 3070 Tİ (Masaüstü)", adEn: "NVIDIA RTX 3070 TI (Desktop)", p: 160 },
+{ adTr: "NVIDIA RTX 3070 Tİ (Masaüstü)", adEn: "NVIDIA RTX 3070 TI (Desktop)", p: 185 },
 { adTr: "NVIDIA RTX 3070 Tİ (Laptop 140W)", adEn: "NVIDIA RTX 3070 TI (Laptop 140W)", p: 145 },
 { adTr: "NVIDIA RTX 3070 Tİ (Laptop 115W)", adEn: "NVIDIA RTX 3070 TI (Laptop 115W)", p: 130 },
 { adTr: "NVIDIA RTX 3070 Tİ (Laptop 100W)", adEn: "NVIDIA RTX 3070 TI (Laptop 100W)", p: 120 },
-{ adTr: "NVIDIA RTX 3070 (Masaüstü)", adEn: "NVIDIA RTX 3070 (Desktop)", p: 150 },
+{ adTr: "NVIDIA RTX 3070 (Masaüstü)", adEn: "NVIDIA RTX 3070 (Desktop)", p: 165 },
 { adTr: "NVIDIA RTX 3070 (Laptop 140W)", adEn: "NVIDIA RTX 3070 (Laptop 140W)", p: 130 },
 { adTr: "NVIDIA RTX 3070 (Laptop 115W)", adEn: "NVIDIA RTX 3070 (Laptop 115W)", p: 115 },
 { adTr: "NVIDIA RTX 3070 (Laptop 100W)", adEn: "NVIDIA RTX 3070 (Laptop 100W)", p: 110 },
 { adTr: "NVIDIA RTX 3070 (Laptop 80W)", adEn: "NVIDIA RTX 3070 (Laptop 80W)", p: 95 },
 { adTr: "NVIDIA RTX 3060 Tİ (Masaüstü)", adEn: "NVIDIA RTX 3060 TI (Desktop)", p: 125 },
-{ adTr: "NVIDIA RTX 3060 (Masaüstü)", adEn: "NVIDIA RTX 3060 (Desktop)", p: 95 },
+{ adTr: "NVIDIA RTX 3060 (12 GB Masaüstü)", adEn: "NVIDIA RTX 3060 (12 GB Desktop)", p: 95 },
+{ adTr: "NVIDIA RTX 3060 (8 GB Masaüstü)", adEn: "NVIDIA RTX 3060 (8 GB Desktop)", p: 95 },
 { adTr: "NVIDIA RTX 3060 (Laptop 115W)", adEn: "NVIDIA RTX 3060 (Laptop 115W)", p: 85 },
 { adTr: "NVIDIA RTX 3060 (Laptop 80W)", adEn: "NVIDIA RTX 3060 (Laptop 80W)", p: 75 },
 { adTr: "NVIDIA RTX 3060 (Laptop 95W)", adEn: "NVIDIA RTX 3060 (Laptop 95W)", p: 80 },
 { adTr: "NVIDIA RTX 3060 (Laptop 60W)", adEn: "NVIDIA RTX 3060 (Laptop 60W)", p: 65 },
 { adTr: "NVIDIA RTX 3050 (Masaüstü)", adEn: "NVIDIA RTX 3050 (Desktop)", p: 65 },
+{ adTr: "NVIDIA RTX 3050 (6 GB Masaüstü)", adEn: "NVIDIA RTX 3050 (6 GB Desktop)", p: 65 },
 { adTr: "NVIDIA RTX 3050 Tİ (Laptop 80W)", adEn: "NVIDIA RTX 3050 TI (Laptop 80W)", p: 75 },
 { adTr: "NVIDIA RTX 3050 Tİ (Laptop 60W)", adEn: "NVIDIA RTX 3050 TI (Laptop 60W)", p: 65 },
 { adTr: "NVIDIA RTX 3050 (Laptop 80W)", adEn: "NVIDIA RTX 3050 (Laptop 80W)", p: 55 },
 { adTr: "NVIDIA RTX 3050 (Laptop 60W)", adEn: "NVIDIA RTX 3050 (Laptop 60W)", p: 45 },
-{ adTr: "RTX 2080 Tİ (Masaüstü)", adEn: "RTX 2080 TI (Desktop)", p: 145 },
-{ adTr: "RTX 2080 SUPER (Masaüstü)", adEn: "RTX 2080 SUPER (Desktop)", p: 135 },
-{ adTr: "RTX 2080 SUPER (Laptop)", adEn: "RTX 2080 SUPER (Laptop)", p: 100 },
-{ adTr: "RTX 2080 (Masaüstü)", adEn: "RTX 2080 (Desktop)", p: 45 },
-{ adTr: "RTX 2080 (Laptop)", adEn: "RTX 2080 (Laptop)", p: 35 },
-{ adTr: "RTX 2070 SUPER (Masaüstü)", adEn: "RTX 2070 SUPER (Desktop)", p: 107 },
-{ adTr: "RTX 2070 SUPER (Laptop)", adEn: "RTX 2070 SUPER (Laptop)", p: 97 },
-{ adTr: "RTX 2070 (Masaüstü)", adEn: "RTX 2070 (Desktop)", p: 65 },
-{ adTr: "RTX 2070 (Laptop)", adEn: "RTX 2070 (Laptop)", p: 55 },
-{ adTr: "RTX 2060 SUPER (Masaüstü)", adEn: "RTX 2060 SUPER (Desktop)", p: 97 },
-{ adTr: "RTX 2060 SUPER (Laptop)", adEn: "RTX 2060 SUPER (Laptop)", p: 87 },
-{ adTr: "RTX 2060 (Masaüstü)", adEn: "RTX 2060 (Desktop)", p: 75 },
-{ adTr: "RTX 2060 (Laptop)", adEn: "RTX 2060 (Laptop)", p: 64 },
-{ adTr: "RTX 2050 (Masaüstü)", adEn: "RTX 2050 (Desktop)", p: 75 },
+{ adTr: "RTX 2080 Tİ (Masaüstü)", adEn: "RTX 2080 TI (Desktop)", p: 190 },
+{ adTr: "RTX 2080 SUPER (Masaüstü)", adEn: "RTX 2080 SUPER (Desktop)", p: 175 },
+{ adTr: "RTX 2080 SUPER (Laptop)", adEn: "RTX 2080 SUPER (Laptop)", p: 125 },
+{ adTr: "RTX 2080 (Masaüstü)", adEn: "RTX 2080 (Desktop)", p: 165 },
+{ adTr: "RTX 2080 (Laptop)", adEn: "RTX 2080 (Laptop)", p: 115 },
+{ adTr: "RTX 2070 SUPER (Masaüstü)", adEn: "RTX 2070 SUPER (Desktop)", p: 150 },
+{ adTr: "RTX 2070 SUPER (Laptop)", adEn: "RTX 2070 SUPER (Laptop)", p: 125 },
+{ adTr: "RTX 2070 (Masaüstü)", adEn: "RTX 2070 (Desktop)", p: 130 },
+{ adTr: "RTX 2070 (Laptop)", adEn: "RTX 2070 (Laptop)", p: 110 },
+{ adTr: "RTX 2060 SUPER (Masaüstü)", adEn: "RTX 2060 SUPER (Desktop)", p: 125 },
+{ adTr: "RTX 2060 SUPER (Laptop)", adEn: "RTX 2060 SUPER (Laptop)", p: 100 },
+{ adTr: "RTX 2060 (Masaüstü)", adEn: "RTX 2060 (Desktop)", p: 110 },
+{ adTr: "RTX 2060 (Laptop)", adEn: "RTX 2060 (Laptop)", p: 90 },
+{ adTr: "RTX 2050 (Laptop)", adEn: "RTX 2050 (Laptop)", p: 52 },
 { adTr: "GTX 1660 Tİ (Masaüstü)", adEn: "GTX 1660 TI (Desktop)", p: 85 },
 { adTr: "GTX 1660 Tİ (Laptop)", adEn: "GTX 1660 TI (Laptop)", p: 70 },
 { adTr: "GTX 1660 SUPER (Masaüstü)", adEn: "GTX 1660 SUPER (Desktop)", p: 80 },
@@ -997,6 +1059,7 @@ ekranKartlari: [
 { adTr: "GTX 1070 Tİ (Masaüstü)", adEn: "GTX 1070 TI (Desktop)", p: 103 },
 { adTr: "GTX 1070 (Masaüstü)", adEn: "GTX 1070 (Desktop)", p: 90 },
 { adTr: "GTX 1060 (Masaüstü)", adEn: "GTX 1060 (Desktop)", p: 59 },
+{ adTr: "GTX 1060 (3 GB Masaüstü)", adEn: "GTX 1060 (3 GB Desktop)", p: 59 },
 { adTr: "GTX 1050 Tİ (Masaüstü)", adEn: "GTX 1050 TI (Desktop)", p: 45 },
 { adTr: "GTX 1050 (Masaüstü)", adEn: "GTX 1050 (Desktop)", p: 40 },
 { adTr: "GTX 730 (Masaüstü)", adEn: "GTX 730 (Desktop)", p: 15 },
@@ -1006,30 +1069,42 @@ ekranKartlari: [
 { adTr: "GTX 1060 (Laptop)", adEn: "GTX 1060 (Laptop)", p: 45 },
 { adTr: "GTX 1050 Tİ (Laptop)", adEn: "GTX 1050 TI (Laptop)", p: 35 },
 { adTr: "GTX 1050 (Laptop)", adEn: "GTX 1050 (Laptop)", p: 30 },
-{ adTr: "RX 9070 XT (Masaüstü)", adEn: "RX 9070 XT (Desktop)", p: 210 },
-{ adTr: "RX 9070 (Masaüstü)", adEn: "RX 9070 (Desktop)", p: 200 },
-{ adTr: "RX 9060 XT (Masaüstü)", adEn: "RX 9060 XT (Desktop)", p: 200 },
-{ adTr: "RX 9060 (Masaüstü)", adEn: "RX 9060 (Desktop)", p: 190 },
-{ adTr: "RX 7900 XTX (Masaüstü)", adEn: "RX 7900 XTX (Desktop)", p: 190 },
-{ adTr: "RX 7900 XT (Masaüstü)", adEn: "RX 7900 XT (Desktop)", p: 180 },
-{ adTr: "RX 7800 XT (Masaüstü)", adEn: "RX 7800 XT (Desktop)", p: 175 },
-{ adTr: "RX 7700 XT (Masaüstü)", adEn: "RX 7700 XT (Desktop)", p: 165 },
-{ adTr: "RX 7600 XT (Masaüstü)", adEn: "RX 7600 XT (Desktop)", p: 115 },
+{ adTr: "AMD Radeon RX 9070 XT (Masaüstü)", adEn: "AMD Radeon RX 9070 XT (Desktop)", p: 315 },
+{ adTr: "AMD Radeon RX 9070 (Masaüstü)", adEn: "AMD Radeon RX 9070 (Desktop)", p: 285 },
+{ adTr: "AMD Radeon RX 9070 GRE (Masaüstü)", adEn: "AMD Radeon RX 9070 GRE (Desktop)", p: 260 },
+{ adTr: "AMD Radeon RX 9060 XT (16 GB Masaüstü)", adEn: "AMD Radeon RX 9060 XT (16 GB Desktop)", p: 200 },
+{ adTr: "AMD Radeon RX 9060 XT (8 GB Masaüstü)", adEn: "AMD Radeon RX 9060 XT (8 GB Desktop)", p: 195 },
+{ adTr: "AMD Radeon RX 9060 XT LP (Masaüstü)", adEn: "AMD Radeon RX 9060 XT LP (Desktop)", p: 190 },
+{ adTr: "AMD Radeon RX 9060 (8 GB Masaüstü)", adEn: "AMD Radeon RX 9060 (8 GB Desktop)", p: 180 },
+{ adTr: "AMD Radeon RX 9050 (Masaüstü)", adEn: "AMD Radeon RX 9050 (Desktop)", p: 125 },
+{ adTr: "AMD Radeon RX 9050 (4 GB Masaüstü)", adEn: "AMD Radeon RX 9050 (4 GB Desktop)", p: 110 },
+{ adTr: "Intel Arc B580 (Masaüstü)", adEn: "Intel Arc B580 (Desktop)", p: 145 },
+{ adTr: "Intel Arc B570 (Masaüstü)", adEn: "Intel Arc B570 (Desktop)", p: 125 },
+{ adTr: "Intel Arc A770 (8 GB Masaüstü)", adEn: "Intel Arc A770 (8 GB Desktop)", p: 115 },
+{ adTr: "Intel Arc A770 (16 GB Masaüstü)", adEn: "Intel Arc A770 (16 GB Desktop)", p: 115 },
+{ adTr: "RX 7900 XTX (Masaüstü)", adEn: "RX 7900 XTX (Desktop)", p: 320 },
+{ adTr: "RX 7900 XT (Masaüstü)", adEn: "RX 7900 XT (Desktop)", p: 290 },
+{ adTr: "RX 7800 XT (Masaüstü)", adEn: "RX 7800 XT (Desktop)", p: 235 },
+{ adTr: "RX 7700 XT (Masaüstü)", adEn: "RX 7700 XT (Desktop)", p: 205 },
+{ adTr: "RX 7600 XT (Masaüstü)", adEn: "RX 7600 XT (Desktop)", p: 165 },
 { adTr: "RX 6950 XT (Masaüstü)", adEn: "RX 6950 XT (Desktop)", p: 175 },
 { adTr: "RX 6900 XT (Masaüstü)", adEn: "RX 6900 XT (Desktop)", p: 170 },
 { adTr: "RX 6800 XT (Masaüstü)", adEn: "RX 6800 XT (Desktop)", p: 160 },
 { adTr: "RX 6800 (Masaüstü)", adEn: "RX 6800 (Desktop)", p: 120 },
-{ adTr: "RX 6700 XT (Masaüstü)", adEn: "RX 6700 XT (Desktop)", p: 125 },
+{ adTr: "RX 6700 XT (Masaüstü)", adEn: "RX 6700 XT (Desktop)", p: 145 },
 { adTr: "RX 6700 (Masaüstü)", adEn: "RX 6700 (Desktop)", p: 110 },
 { adTr: "RX 6600 XT (Masaüstü)", adEn: "RX 6600 XT (Desktop)", p: 95 },
 { adTr: "RX 6600 (Masaüstü)", adEn: "RX 6600 (Desktop)", p: 80 },
 { adTr: "RX 6500 XT (Masaüstü)", adEn: "RX 6500 XT (Desktop)", p: 70 },
+{ adTr: "RX 6500 XT (8 GB Masaüstü)", adEn: "RX 6500 XT (8 GB Desktop)", p: 70 },
 { adTr: "RX 6500 (Masaüstü)", adEn: "RX 6500 (Desktop)", p: 65 },
 { adTr: "RX 5700 XT (Masaüstü)", adEn: "RX 5700 XT (Desktop)", p: 115 },
 { adTr: "RX 5700 (Masaüstü)", adEn: "RX 5700 (Desktop)", p: 105 },
 { adTr: "RX 5600 XT (Masaüstü)", adEn: "RX 5600 XT (Desktop)", p: 65 },
 { adTr: "RX 5500 XT (Masaüstü)", adEn: "RX 5500 XT (Desktop)", p: 55 },
+{ adTr: "RX 5500 XT (4 GB Masaüstü)", adEn: "RX 5500 XT (4 GB Desktop)", p: 55 },
 { adTr: "RX 580 (Masaüstü)", adEn: "RX 580 (Desktop)", p: 43 },
+{ adTr: "RX 580 (4 GB Masaüstü)", adEn: "RX 580 (4 GB Desktop)", p: 43 },
 { adTr: "RX 7900 (Laptop)", adEn: "RX 7900 (Laptop)", p: 140 },
 { adTr: "RX 7800 (Laptop)", adEn: "RX 7800 (Laptop)", p: 135 },
 { adTr: "RX 7700 (Laptop)", adEn: "RX 7700 (Laptop)", p: 130 },
@@ -1044,6 +1119,57 @@ ekranKartlari: [
 { adTr: "RX 5500M (Laptop)", adEn: "RX 5500M (Laptop)", p: 50 }
 ],
 islemciler: [
+{ adTr: "AMD Ryzen 9 9950X3D2 (Masaüstü)", adEn: "AMD Ryzen 9 9950X3D2 (Desktop)", p: 170 },
+{ adTr: "AMD Ryzen 9 9950X3D (Masaüstü)", adEn: "AMD Ryzen 9 9950X3D (Desktop)", p: 164 },
+{ adTr: "AMD Ryzen 9 9950X (Masaüstü)", adEn: "AMD Ryzen 9 9950X (Desktop)", p: 160 },
+{ adTr: "AMD Ryzen 9 9900X3D (Masaüstü)", adEn: "AMD Ryzen 9 9900X3D (Desktop)", p: 157 },
+{ adTr: "AMD Ryzen 9 9900X (Masaüstü)", adEn: "AMD Ryzen 9 9900X (Desktop)", p: 153 },
+{ adTr: "AMD Ryzen 7 9850X3D (Masaüstü)", adEn: "AMD Ryzen 7 9850X3D (Desktop)", p: 172 },
+{ adTr: "AMD Ryzen 7 9800X3D (Masaüstü)", adEn: "AMD Ryzen 7 9800X3D (Desktop)", p: 166 },
+{ adTr: "AMD Ryzen 7 9700X (Masaüstü)", adEn: "AMD Ryzen 7 9700X (Desktop)", p: 143 },
+{ adTr: "AMD Ryzen 7 9700F (Masaüstü)", adEn: "AMD Ryzen 7 9700F (Desktop)", p: 140 },
+{ adTr: "AMD Ryzen 5 9600X (Masaüstü)", adEn: "AMD Ryzen 5 9600X (Desktop)", p: 136 },
+{ adTr: "AMD Ryzen 5 9600 (Masaüstü)", adEn: "AMD Ryzen 5 9600 (Desktop)", p: 130 },
+{ adTr: "AMD Ryzen 5 9500F (Masaüstü)", adEn: "AMD Ryzen 5 9500F (Desktop)", p: 127 },
+{ adTr: "AMD Ryzen 7 7800X3D (Masaüstü)", adEn: "AMD Ryzen 7 7800X3D (Desktop)", p: 151 },
+{ adTr: "AMD Ryzen 5 7500F (Masaüstü)", adEn: "AMD Ryzen 5 7500F (Desktop)", p: 120 },
+{ adTr: "AMD Ryzen AI 9 HX 475 (Laptop)", adEn: "AMD Ryzen AI 9 HX 475 (Laptop)", p: 145 },
+{ adTr: "AMD Ryzen AI 9 HX 470 (Laptop)", adEn: "AMD Ryzen AI 9 HX 470 (Laptop)", p: 143 },
+{ adTr: "AMD Ryzen AI 9 465 (Laptop)", adEn: "AMD Ryzen AI 9 465 (Laptop)", p: 140 },
+{ adTr: "AMD Ryzen AI 7 450 (Laptop)", adEn: "AMD Ryzen AI 7 450 (Laptop)", p: 130 },
+{ adTr: "AMD Ryzen AI 5 445 (Laptop)", adEn: "AMD Ryzen AI 5 445 (Laptop)", p: 118 },
+{ adTr: "AMD Ryzen AI 5 435 (Laptop)", adEn: "AMD Ryzen AI 5 435 (Laptop)", p: 112 },
+{ adTr: "AMD Ryzen 5 439 (Laptop)", adEn: "AMD Ryzen 5 439 (Laptop)", p: 108 },
+{ adTr: "Intel Core Ultra X9 388H (Laptop)", adEn: "Intel Core Ultra X9 388H (Laptop)", p: 160 },
+{ adTr: "Intel Core Ultra 9 386H (Laptop)", adEn: "Intel Core Ultra 9 386H (Laptop)", p: 148 },
+{ adTr: "Intel Core Ultra X7 368H (Laptop)", adEn: "Intel Core Ultra X7 368H (Laptop)", p: 153 },
+{ adTr: "Intel Core Ultra X7 358H (Laptop)", adEn: "Intel Core Ultra X7 358H (Laptop)", p: 150 },
+{ adTr: "Intel Core Ultra 7 366H (Laptop)", adEn: "Intel Core Ultra 7 366H (Laptop)", p: 145 },
+{ adTr: "Intel Core Ultra 7 356H (Laptop)", adEn: "Intel Core Ultra 7 356H (Laptop)", p: 142 },
+{ adTr: "Intel Core Ultra 5 338H (Laptop)", adEn: "Intel Core Ultra 5 338H (Laptop)", p: 138 },
+{ adTr: "Intel Core Ultra 5 336H (Laptop)", adEn: "Intel Core Ultra 5 336H (Laptop)", p: 135 },
+{ adTr: "Intel Core Ultra 7 270K Plus (Masaüstü)", adEn: "Intel Core Ultra 7 270K Plus (Desktop)", p: 160 },
+{ adTr: "Intel Core Ultra 7 270KF Plus (Masaüstü)", adEn: "Intel Core Ultra 7 270KF Plus (Desktop)", p: 160 },
+{ adTr: "Intel Core Ultra 9 285K (Masaüstü)", adEn: "Intel Core Ultra 9 285K (Desktop)", p: 153 },
+{ adTr: "Intel Core Ultra 9 285KF (Masaüstü)", adEn: "Intel Core Ultra 9 285KF (Desktop)", p: 153 },
+{ adTr: "Intel Core Ultra 9 285 (Masaüstü)", adEn: "Intel Core Ultra 9 285 (Desktop)", p: 148 },
+{ adTr: "Intel Core Ultra 9 285F (Masaüstü)", adEn: "Intel Core Ultra 9 285F (Desktop)", p: 148 },
+{ adTr: "Intel Core Ultra 7 265K (Masaüstü)", adEn: "Intel Core Ultra 7 265K (Desktop)", p: 145 },
+{ adTr: "Intel Core Ultra 7 265KF (Masaüstü)", adEn: "Intel Core Ultra 7 265KF (Desktop)", p: 145 },
+{ adTr: "Intel Core Ultra 7 265 (Masaüstü)", adEn: "Intel Core Ultra 7 265 (Desktop)", p: 140 },
+{ adTr: "Intel Core Ultra 7 265F (Masaüstü)", adEn: "Intel Core Ultra 7 265F (Desktop)", p: 140 },
+{ adTr: "Intel Core Ultra 5 250K Plus (Masaüstü)", adEn: "Intel Core Ultra 5 250K Plus (Desktop)", p: 148 },
+{ adTr: "Intel Core Ultra 5 250KF Plus (Masaüstü)", adEn: "Intel Core Ultra 5 250KF Plus (Desktop)", p: 148 },
+{ adTr: "Intel Core Ultra 5 245K (Masaüstü)", adEn: "Intel Core Ultra 5 245K (Desktop)", p: 134 },
+{ adTr: "Intel Core Ultra 5 245KF (Masaüstü)", adEn: "Intel Core Ultra 5 245KF (Desktop)", p: 134 },
+{ adTr: "Intel Core Ultra 5 245 (Masaüstü)", adEn: "Intel Core Ultra 5 245 (Desktop)", p: 130 },
+{ adTr: "Intel Core Ultra 5 225 (Masaüstü)", adEn: "Intel Core Ultra 5 225 (Desktop)", p: 122 },
+{ adTr: "Intel Core Ultra 5 225F (Masaüstü)", adEn: "Intel Core Ultra 5 225F (Desktop)", p: 120 },
+{ adTr: "Intel Core Ultra 9 285HX (Laptop)", adEn: "Intel Core Ultra 9 285HX (Laptop)", p: 145 },
+{ adTr: "Intel Core Ultra 9 275HX (Laptop)", adEn: "Intel Core Ultra 9 275HX (Laptop)", p: 150 },
+{ adTr: "Intel Core Ultra 7 255HX (Laptop)", adEn: "Intel Core Ultra 7 255HX (Laptop)", p: 140 },
+{ adTr: "AMD Ryzen AI 9 HX 370 (Laptop)", adEn: "AMD Ryzen AI 9 HX 370 (Laptop)", p: 140 },
+{ adTr: "AMD Ryzen 9 9955HX3D (Laptop)", adEn: "AMD Ryzen 9 9955HX3D (Laptop)", p: 158 },
 { adTr: "i3-6300H (Laptop)", adEn: "i3-6300H (Laptop)", p: 12 },
 { adTr: "i3-7300H (Laptop)", adEn: "i3-7300H (Laptop)", p: 20 },
 { adTr: "i3-8300H (Laptop)", adEn: "i3-8300H (Laptop)", p: 26 },
@@ -1206,24 +1332,27 @@ islemciler: [
 { adTr: "Ryzen 9 5900 (Masaüstü)", adEn: "Ryzen 9 5900 (Desktop)", p: 124 },
 { adTr: "Ryzen 9 5900X (Masaüstü)", adEn: "Ryzen 9 5900X (Desktop)", p: 129 },
 { adTr: "Ryzen 9 7945HX (Laptop)", adEn: "Ryzen 9 7945HX (Laptop)", p: 150 },
-{ adTr: "Ryzen 9 9955HX3D (Laptop)", adEn: "Ryzen 9 9955HX3D (Laptop)", p: 156 },
 { adTr: "Ryzen 9 7950 (Masaüstü)", adEn: "Ryzen 9 7950 (Desktop)", p: 149 },
 { adTr: "Ryzen 9 7950X (Masaüstü)", adEn: "Ryzen 9 7950X (Desktop)", p: 152 },
 { adTr: "Ryzen 9 9955HX (Laptop)", adEn: "Ryzen 9 9955HX (Laptop)", p: 153 },
 { adTr: "Ryzen 9 7945HX3D (Laptop)", adEn: "Ryzen 9 7945HX3D (Laptop)", p: 154 }
 ],
 ramler: [
-{ adTr: "2 GB RAM", adEn: "2 GB RAM", c: 0.25 },
-{ adTr: "4 GB RAM", adEn: "4 GB RAM", c: 0.55 },
-{ adTr: "6 GB RAM", adEn: "6 GB RAM", c: 0.58 },
-{ adTr: "8 GB RAM", adEn: "8 GB RAM", c: 0.65 },
-{ adTr: "12 GB RAM", adEn: "12 GB RAM", c: 0.70 },
-{ adTr: "16 GB RAM", adEn: "16 GB RAM", c: 0.95 },
+{ adTr: "1 GB RAM", adEn: "1 GB RAM", c: 0.25 },
+{ adTr: "2 GB RAM", adEn: "2 GB RAM", c: 0.55 },
+{ adTr: "3 GB RAM", adEn: "3 GB RAM", c: 0.48 },
+{ adTr: "4 GB RAM", adEn: "4 GB RAM", c: 0.62 },
+{ adTr: "6 GB RAM", adEn: "6 GB RAM", c: 0.72 },
+{ adTr: "8 GB RAM", adEn: "8 GB RAM", c: 0.82 },
+{ adTr: "12 GB RAM", adEn: "12 GB RAM", c: 0.92 },
+{ adTr: "16 GB RAM", adEn: "16 GB RAM", c: 0.98 },
 { adTr: "24 GB RAM", adEn: "24 GB RAM", c: 1.0 },
-{ adTr: "32 GB RAM", adEn: "32 GB RAM", c: 1.1 },
-{ adTr: "48 GB RAM", adEn: "48 GB RAM", c: 1.2 },
-{ adTr: "64 GB RAM", adEn: "64 GB RAM", c: 1.6 },
-{ adTr: "128 GB RAM", adEn: "128 GB RAM", c: 1.9 },
+{ adTr: "32 GB RAM", adEn: "32 GB RAM", c: 1.02 },
+{ adTr: "48 GB RAM", adEn: "48 GB RAM", c: 1.02 },
+{ adTr: "64 GB RAM", adEn: "64 GB RAM", c: 1.02 },
+{ adTr: "96 GB RAM", adEn: "96 GB RAM", c: 1.02 },
+{ adTr: "128 GB RAM", adEn: "128 GB RAM", c: 1.0 },
+{ adTr: "256 GB RAM", adEn: "256 GB RAM", c: 1.0 },
 ],
 cozunurlukler : [
   { adTr: "800x600 (SVGA)", adEn: "800x600 (SVGA)", p: 40 },
@@ -1233,13 +1362,13 @@ cozunurlukler : [
   { adTr: "1366x768 (HD+)", adEn: "1366x768 (HD+)", p: 28 },
   { adTr: "1440x900 (WXGA+)", adEn: "1440x900 (WXGA+)", p: 25 },
   { adTr: "1600x900 (HD+ Geniş)", adEn: "1600x900 (HD+ Wide)", p: 23 },
-  { adTr: "1600x1200 (UXGA)", adEn: "1600x1200 (UXGA)", p: 20 },
+  { adTr: "1600x1200 (UXGA)", adEn: "1600x1200 (UXGA)", p: 16 },
   { adTr: "1680x1050 (WSXGA+)", adEn: "1680x1050 (WSXGA+)", p: 18 },
   { adTr: "1920x1080 (Full HD)", adEn: "1920x1080 (Full HD)", p: 15 },
   { adTr: "1920x1200 (WUXGA)", adEn: "1920x1200 (WUXGA)", p: 13 },
   { adTr: "2048x1080 (Full HD+)", adEn: "2048x1080 (Full HD+)", p: 12 },
   { adTr: "2560x1080 (UltraWide FHD)", adEn: "2560x1080 (UltraWide FHD)", p: 10 },
-  { adTr: "2560x1440 (2K QHD)", adEn: "2560x1440 (2K QHD)", p: 8 },
+  { adTr: "2560x1440 (QHD / 1440p)", adEn: "2560x1440 (QHD / 1440p)", p: 8 },
   { adTr: "3440x1440 (UltraWide QHD)", adEn: "3440x1440 (UltraWide QHD)", p: 7 },
   { adTr: "3840x1600 (UltraWide 4K)", adEn: "3840x1600 (UltraWide 4K)", p: 6 },
   { adTr: "3840x2160 (4K UHD)", adEn: "3840x2160 (4K UHD)", p: 5 },
@@ -1248,22 +1377,60 @@ cozunurlukler : [
   { adTr: "7680x4320 (8K UHD)", adEn: "7680x4320 (8K UHD)", p: 1 }
 ],
 oyunlar: [
-{ adTr: "Valorant (Düşük)", adEn: "Valorant (Low)", z: 2.2, d: 0.10 },
-{ adTr: "Valorant (Orta)", adEn: "Valorant (Medium)", z: 1.76, d: 0.10 },
-{ adTr: "Valorant (Yüksek)", adEn: "Valorant (High)", z: 1.6, d: 0.10 },
-{ adTr: "CS2 (Düşük)", adEn: "CS2 (Low)", z: 2.1, d: 0.12 },
-{ adTr: "CS2 (Orta)", adEn: "CS2 (Medium)", z: 1.68, d: 0.12 }, 
-{ adTr: "CS2 (Yüksek)", adEn: "CS2 (High)", z: 1.3, d: 0.12 },
+{ adTr: "Valorant (Düşük)", adEn: "Valorant (Low)", z: 2.1, d: 0.10 },
+{ adTr: "Valorant (Orta)", adEn: "Valorant (Medium)", z: 1.9, d: 0.10 },
+{ adTr: "Valorant (Yüksek)", adEn: "Valorant (High)", z: 1.85, d: 0.10 },
+{ adTr: "Counter-Strike 2 (Düşük / Rekabetçi)", adEn: "Counter-Strike 2 (Low / Competitive)", z: 1.55, d: 0.13 },
+{ adTr: "Counter-Strike 2 (Orta)", adEn: "Counter-Strike 2 (Medium)", z: 1.1, d: 0.13 },
+{ adTr: "Counter-Strike 2 (Yüksek)", adEn: "Counter-Strike 2 (High)", z: 0.95, d: 0.14 },
+{ adTr: "Battlefield 6 (Düşük)", adEn: "Battlefield 6 (Low)", z: 0.95, d: 0.18 },
+{ adTr: "Battlefield 6 (Orta)", adEn: "Battlefield 6 (Medium)", z: 0.78, d: 0.18 },
+{ adTr: "Battlefield 6 (Yüksek)", adEn: "Battlefield 6 (High)", z: 0.62, d: 0.19 },
+{ adTr: "Battlefield 6 (Ultra)", adEn: "Battlefield 6 (Ultra)", z: 0.48, d: 0.20 },
+{ adTr: "Marvel Rivals (Düşük)", adEn: "Marvel Rivals (Low)", z: 1.05, d: 0.18 },
+{ adTr: "Marvel Rivals (Orta)", adEn: "Marvel Rivals (Medium)", z: 0.86, d: 0.18 },
+{ adTr: "Marvel Rivals (Yüksek)", adEn: "Marvel Rivals (High)", z: 0.68, d: 0.19 },
+{ adTr: "Marvel Rivals (Ultra)", adEn: "Marvel Rivals (Ultra)", z: 0.52, d: 0.20 },
+{ adTr: "Call of Duty: Black Ops 7 (Düşük)", adEn: "Call of Duty: Black Ops 7 (Low)", z: 0.9, d: 0.18 },
+{ adTr: "Call of Duty: Black Ops 7 (Orta)", adEn: "Call of Duty: Black Ops 7 (Medium)", z: 0.75, d: 0.19 },
+{ adTr: "Call of Duty: Black Ops 7 (Yüksek)", adEn: "Call of Duty: Black Ops 7 (High)", z: 0.60, d: 0.20 },
+{ adTr: "Call of Duty: Black Ops 7 (Ultra)", adEn: "Call of Duty: Black Ops 7 (Ultra)", z: 0.46, d: 0.22 },
+{ adTr: "Arc Raiders (Düşük)", adEn: "Arc Raiders (Low)", z: 0.95, d: 0.18 },
+{ adTr: "Arc Raiders (Orta)", adEn: "Arc Raiders (Medium)", z: 0.78, d: 0.18 },
+{ adTr: "Arc Raiders (Yüksek)", adEn: "Arc Raiders (High)", z: 0.62, d: 0.19 },
+{ adTr: "Arc Raiders (Ultra)", adEn: "Arc Raiders (Ultra)", z: 0.48, d: 0.20 },
+{ adTr: "Black Myth: Wukong (Düşük)", adEn: "Black Myth: Wukong (Low)", z: 0.78, d: 0.20 },
+{ adTr: "Black Myth: Wukong (Orta)", adEn: "Black Myth: Wukong (Medium)", z: 0.62, d: 0.21 },
+{ adTr: "Black Myth: Wukong (Yüksek)", adEn: "Black Myth: Wukong (High)", z: 0.48, d: 0.22 },
+{ adTr: "Black Myth: Wukong (Ultra)", adEn: "Black Myth: Wukong (Ultra)", z: 0.36, d: 0.23 },
+{ adTr: "Kingdom Come: Deliverance II (Düşük)", adEn: "Kingdom Come: Deliverance II (Low)", z: 0.82, d: 0.19 },
+{ adTr: "Kingdom Come: Deliverance II (Orta)", adEn: "Kingdom Come: Deliverance II (Medium)", z: 0.66, d: 0.20 },
+{ adTr: "Kingdom Come: Deliverance II (Yüksek)", adEn: "Kingdom Come: Deliverance II (High)", z: 0.50, d: 0.21 },
+{ adTr: "Kingdom Come: Deliverance II (Ultra)", adEn: "Kingdom Come: Deliverance II (Ultra)", z: 0.38, d: 0.22 },
+{ adTr: "Monster Hunter Wilds (Düşük)", adEn: "Monster Hunter Wilds (Low)", z: 0.8, d: 0.20 },
+{ adTr: "Monster Hunter Wilds (Orta)", adEn: "Monster Hunter Wilds (Medium)", z: 0.65, d: 0.20 },
+{ adTr: "Monster Hunter Wilds (Yüksek)", adEn: "Monster Hunter Wilds (High)", z: 0.5, d: 0.22 },
+{ adTr: "Monster Hunter Wilds (Ultra)", adEn: "Monster Hunter Wilds (Ultra)", z: 0.38, d: 0.23 },
+{ adTr: "GTA V Enhanced (Düşük)", adEn: "GTA V Enhanced (Low)", z: 1.35, d: 0.16 },
+{ adTr: "GTA V Enhanced (Orta)", adEn: "GTA V Enhanced (Medium)", z: 1.12, d: 0.16 },
+{ adTr: "GTA V Enhanced (Yüksek)", adEn: "GTA V Enhanced (High)", z: 0.9, d: 0.17 },
+{ adTr: "GTA V Enhanced (Ultra)", adEn: "GTA V Enhanced (Ultra)", z: 0.7, d: 0.18 },
 { adTr: "CS:GO (Düşük)", adEn: "CS:GO (Low)", z: 2.8, d: 0.10 },
 { adTr: "CS:GO (Yüksek)", adEn: "CS:GO (High)", z: 1.9, d: 0.10 },
 { adTr: "Zula (Düşük)", adEn: "Zula (Low)", z: 3.1, d: 0.08 },
 { adTr: "Zula (Yüksek)", adEn: "Zula (High)", z: 2.5, d: 0.08 },
-{ adTr: "Fortnite (Düşük)", adEn: "Fortnite (Low)", z: 1.9, d: 0.15 },
-{ adTr: "Fortnite (Yüksek)", adEn: "Fortnite (High)", z: 1.1, d: 0.15 },
+{ adTr: "Fortnite (Performans / Düşük)", adEn: "Fortnite (Performance / Low)", z: 1.55, d: 0.16 },
+{ adTr: "Fortnite (Orta)", adEn: "Fortnite (Medium)", z: 0.82, d: 0.16 },
+{ adTr: "Fortnite (Yüksek)", adEn: "Fortnite (High)", z: 0.55, d: 0.17 },
+{ adTr: "Fortnite (Epik)", adEn: "Fortnite (Epic)", z: 0.4, d: 0.18 },
 { adTr: "PUBG (Düşük)", adEn: "PUBG (Low)", z: 1.2, d: 0.18 },
+{ adTr: "PUBG (Orta)", adEn: "PUBG (Medium)", z: 0.9, d: 0.18 },
 { adTr: "PUBG (Yüksek)", adEn: "PUBG (High)", z: 0.7, d: 0.18 },
+{ adTr: "PUBG (Ultra)", adEn: "PUBG (Ultra)", z: 0.55, d: 0.20 },
 { adTr: "Call of Duty: Warzone (Düşük)", adEn: "Call of Duty: Warzone (Low)", z: 0.9, d: 0.20 },
+{ adTr: "Call of Duty: Warzone (Orta)", adEn: "Call of Duty: Warzone (Medium)", z: 0.7, d: 0.20 },
 { adTr: "Call of Duty: Warzone (Yüksek)", adEn: "Call of Duty: Warzone (High)", z: 0.5, d: 0.20 },
+{ adTr: "Call of Duty: Warzone (Ultra)", adEn: "Call of Duty: Warzone (Ultra)", z: 0.36, d: 0.22 },
 { adTr: "Farming Simulator 17 (Düşük)", adEn: "Farming Simulator 17 (Low)", z: 1.9, d: 0.10 },
 { adTr: "Farming Simulator 17 (Yüksek)", adEn: "Farming Simulator 17 (High)", z: 1.3, d: 0.10 },
 { adTr: "Farming Simulator 19 (Düşük)", adEn: "Farming Simulator 19 (Low)", z: 1.7, d: 0.12 },
@@ -1365,9 +1532,10 @@ oyunlar: [
 { adTr: "The Witcher 3: Wild Hunt (Düşük)", adEn: "The Witcher 3: Wild Hunt (Low)", z: 1.40, d: 0.15 },
 { adTr: "The Witcher 3: Wild Hunt (Yüksek)", adEn: "The Witcher 3: Wild Hunt (High)", z: 0.90, d: 0.15 },
 { adTr: "The Witcher 3: Wild Hunt (Next-Gen Ultra)", adEn: "The Witcher 3: Wild Hunt (Next-Gen Ultra)", z: 0.50, d: 0.20 },
-{ adTr: "Cyberpunk 2077 (Düşük)", adEn: "Cyberpunk 2077 (Low)", z: 0.70, d: 0.25 },
-{ adTr: "Cyberpunk 2077 (Orta)", adEn: "Cyberpunk 2077 (Medium)", z: 0.56, d: 0.25 }, 
-{ adTr: "Cyberpunk 2077 (Ultra)", adEn: "Cyberpunk 2077 (Ultra)", z: 0.31, d: 0.25 }, 
+{ adTr: "Cyberpunk 2077 (Düşük)", adEn: "Cyberpunk 2077 (Low)", z: 0.68, d: 0.20 },
+{ adTr: "Cyberpunk 2077 (Orta)", adEn: "Cyberpunk 2077 (Medium)", z: 0.54, d: 0.21 },
+{ adTr: "Cyberpunk 2077 (Yüksek)", adEn: "Cyberpunk 2077 (High)", z: 0.42, d: 0.22 },
+{ adTr: "Cyberpunk 2077 (Ultra)", adEn: "Cyberpunk 2077 (Ultra)", z: 0.31, d: 0.22 },
 { adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Düşük)", adEn: "Uncharted: Legacy of Thieves Collection (Low)", z: 1.25, d: 0.16 },
 { adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Yüksek)", adEn: "Uncharted: Legacy of Thieves Collection (High)", z: 0.85, d: 0.16 },
 { adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Ultra)", adEn: "Uncharted: Legacy of Thieves Collection (Ultra)", z: 0.60, d: 0.18 },
@@ -1430,9 +1598,203 @@ oyunlar: [
 { adTr: "Mafia III (Düşük)", adEn: "Mafia III (Low)", z: 1.10, d: 0.18 },
 { adTr: "Mafia III (Orta)", adEn: "Mafia III (Medium)", z: 0.85, d: 0.20 },
 { adTr: "Mafia III (Yüksek)", adEn: "Mafia III (High)", z: 0.60, d: 0.22 },
-{ adTr: "Mafia III (Ultra)", adEn: "Mafia III (Ultra)", z: 0.40, d: 0.25 }
+{ adTr: "Mafia III (Ultra)", adEn: "Mafia III (Ultra)", z: 0.40, d: 0.25 },
+{ adTr: "Apex Legends (Orta)", adEn: "Apex Legends (Medium)", z: 0.95, d: 0.17 },
+{ adTr: "Overwatch 2 (Düşük)", adEn: "Overwatch 2 (Low)", z: 1.55, d: 0.14 },
+{ adTr: "Overwatch 2 (Orta)", adEn: "Overwatch 2 (Medium)", z: 1.25, d: 0.14 },
+{ adTr: "Overwatch 2 (Yüksek)", adEn: "Overwatch 2 (High)", z: 1, d: 0.14 },
+{ adTr: "Rainbow Six Siege X (Düşük)", adEn: "Rainbow Six Siege X (Low)", z: 1.45, d: 0.15 },
+{ adTr: "Rainbow Six Siege X (Orta)", adEn: "Rainbow Six Siege X (Medium)", z: 1.15, d: 0.15 },
+{ adTr: "Rainbow Six Siege X (Yüksek)", adEn: "Rainbow Six Siege X (High)", z: 0.92, d: 0.15 },
+{ adTr: "League of Legends (Düşük)", adEn: "League of Legends (Low)", z: 2, d: 0.1 },
+{ adTr: "League of Legends (Orta)", adEn: "League of Legends (Medium)", z: 1.65, d: 0.1 },
+{ adTr: "League of Legends (Yüksek)", adEn: "League of Legends (High)", z: 1.35, d: 0.1 },
+{ adTr: "Dota 2 (Düşük)", adEn: "Dota 2 (Low)", z: 1.7, d: 0.12 },
+{ adTr: "Dota 2 (Orta)", adEn: "Dota 2 (Medium)", z: 1.4, d: 0.12 },
+{ adTr: "Dota 2 (Yüksek)", adEn: "Dota 2 (High)", z: 1.1, d: 0.12 },
+{ adTr: "Minecraft Java (Düşük)", adEn: "Minecraft Java (Low)", z: 1.8, d: 0.2 },
+{ adTr: "Minecraft Java (Orta)", adEn: "Minecraft Java (Medium)", z: 1.35, d: 0.2 },
+{ adTr: "Minecraft Java (Yüksek)", adEn: "Minecraft Java (High)", z: 0.95, d: 0.2 },
+{ adTr: "Roblox (Düşük)", adEn: "Roblox (Low)", z: 1.7, d: 0.14 },
+{ adTr: "Roblox (Orta)", adEn: "Roblox (Medium)", z: 1.35, d: 0.14 },
+{ adTr: "Roblox (Yüksek)", adEn: "Roblox (High)", z: 1, d: 0.14 },
+{ adTr: "Genshin Impact (Düşük)", adEn: "Genshin Impact (Low)", z: 1.35, d: 0.15 },
+{ adTr: "Genshin Impact (Orta)", adEn: "Genshin Impact (Medium)", z: 1.05, d: 0.15 },
+{ adTr: "Genshin Impact (Yüksek)", adEn: "Genshin Impact (High)", z: 0.82, d: 0.15 },
+{ adTr: "Forza Horizon 5 (Düşük)", adEn: "Forza Horizon 5 (Low)", z: 1, d: 0.16 },
+{ adTr: "Forza Horizon 5 (Orta)", adEn: "Forza Horizon 5 (Medium)", z: 0.78, d: 0.16 },
+{ adTr: "Forza Horizon 5 (Yüksek)", adEn: "Forza Horizon 5 (High)", z: 0.6, d: 0.16 },
+{ adTr: "Red Dead Redemption 2 (Düşük)", adEn: "Red Dead Redemption 2 (Low)", z: 0.85, d: 0.18 },
+{ adTr: "Red Dead Redemption 2 (Orta)", adEn: "Red Dead Redemption 2 (Medium)", z: 0.68, d: 0.18 },
+{ adTr: "Red Dead Redemption 2 (Yüksek)", adEn: "Red Dead Redemption 2 (High)", z: 0.52, d: 0.18 },
+{ adTr: "Elden Ring (Düşük)", adEn: "Elden Ring (Low)", z: 0.95, d: 0.17 },
+{ adTr: "Elden Ring (Orta)", adEn: "Elden Ring (Medium)", z: 0.78, d: 0.17 },
+{ adTr: "Elden Ring (Yüksek)", adEn: "Elden Ring (High)", z: 0.62, d: 0.17 },
+{ adTr: "Hogwarts Legacy (Düşük)", adEn: "Hogwarts Legacy (Low)", z: 0.82, d: 0.19 },
+{ adTr: "Hogwarts Legacy (Orta)", adEn: "Hogwarts Legacy (Medium)", z: 0.64, d: 0.19 },
+{ adTr: "Hogwarts Legacy (Yüksek)", adEn: "Hogwarts Legacy (High)", z: 0.48, d: 0.19 },
+{ adTr: "Starfield (Düşük)", adEn: "Starfield (Low)", z: 0.75, d: 0.21 },
+{ adTr: "Starfield (Orta)", adEn: "Starfield (Medium)", z: 0.59, d: 0.21 },
+{ adTr: "Starfield (Yüksek)", adEn: "Starfield (High)", z: 0.44, d: 0.21 },
+{ adTr: "The Witcher 3 (Düşük)", adEn: "The Witcher 3 (Low)", z: 1, d: 0.17 },
+{ adTr: "The Witcher 3 (Orta)", adEn: "The Witcher 3 (Medium)", z: 0.8, d: 0.17 },
+{ adTr: "The Witcher 3 (Yüksek)", adEn: "The Witcher 3 (High)", z: 0.6, d: 0.17 },
+{ adTr: "Helldivers 2 (Düşük)", adEn: "Helldivers 2 (Low)", z: 0.88, d: 0.21 },
+{ adTr: "Helldivers 2 (Orta)", adEn: "Helldivers 2 (Medium)", z: 0.68, d: 0.21 },
+{ adTr: "Helldivers 2 (Yüksek)", adEn: "Helldivers 2 (High)", z: 0.5, d: 0.21 },
+{ adTr: "The Finals (Düşük)", adEn: "The Finals (Low)", z: 1, d: 0.19 },
+{ adTr: "The Finals (Orta)", adEn: "The Finals (Medium)", z: 0.78, d: 0.19 },
+{ adTr: "The Finals (Yüksek)", adEn: "The Finals (High)", z: 0.58, d: 0.19 },
+{ adTr: "Destiny 2 (Düşük)", adEn: "Destiny 2 (Low)", z: 1.15, d: 0.16 },
+{ adTr: "Destiny 2 (Orta)", adEn: "Destiny 2 (Medium)", z: 0.92, d: 0.16 },
+{ adTr: "Destiny 2 (Yüksek)", adEn: "Destiny 2 (High)", z: 0.7, d: 0.16 },
+{ adTr: "Rocket League (Düşük)", adEn: "Rocket League (Low)", z: 1.8, d: 0.11 },
+{ adTr: "Rocket League (Orta)", adEn: "Rocket League (Medium)", z: 1.45, d: 0.11 },
+{ adTr: "Rocket League (Yüksek)", adEn: "Rocket League (High)", z: 1.15, d: 0.11 },
+{ adTr: "Palworld (Düşük)", adEn: "Palworld (Low)", z: 0.95, d: 0.19 },
+{ adTr: "Palworld (Orta)", adEn: "Palworld (Medium)", z: 0.73, d: 0.19 },
+{ adTr: "Palworld (Yüksek)", adEn: "Palworld (High)", z: 0.54, d: 0.19 },
+{ adTr: "S.T.A.L.K.E.R. 2 (Düşük)", adEn: "S.T.A.L.K.E.R. 2 (Low)", z: 0.72, d: 0.22 },
+{ adTr: "S.T.A.L.K.E.R. 2 (Orta)", adEn: "S.T.A.L.K.E.R. 2 (Medium)", z: 0.55, d: 0.22 },
+{ adTr: "S.T.A.L.K.E.R. 2 (Yüksek)", adEn: "S.T.A.L.K.E.R. 2 (High)", z: 0.4, d: 0.22 },
+{ adTr: "Dune Awakening (Düşük)", adEn: "Dune Awakening (Low)", z: 0.85, d: 0.21 },
+{ adTr: "Dune Awakening (Orta)", adEn: "Dune Awakening (Medium)", z: 0.65, d: 0.21 },
+{ adTr: "Dune Awakening (Yüksek)", adEn: "Dune Awakening (High)", z: 0.48, d: 0.21 },
+{ adTr: "Subnautica 2 (Düşük)", adEn: "Subnautica 2 (Low)", z: 0.85, d: 0.21 },
+{ adTr: "Subnautica 2 (Orta)", adEn: "Subnautica 2 (Medium)", z: 0.66, d: 0.21 },
+{ adTr: "Subnautica 2 (Yüksek)", adEn: "Subnautica 2 (High)", z: 0.48, d: 0.21 },
+{ adTr: "Hollow Knight Silksong (Düşük)", adEn: "Hollow Knight Silksong (Low)", z: 1.5, d: 0.12 },
+{ adTr: "Hollow Knight Silksong (Orta)", adEn: "Hollow Knight Silksong (Medium)", z: 1.2, d: 0.12 },
+{ adTr: "Hollow Knight Silksong (Yüksek)", adEn: "Hollow Knight Silksong (High)", z: 0.95, d: 0.12 },
+{ adTr: "Schedule I (Düşük)", adEn: "Schedule I (Low)", z: 1.3, d: 0.16 },
+{ adTr: "Schedule I (Orta)", adEn: "Schedule I (Medium)", z: 1.05, d: 0.16 },
+{ adTr: "Schedule I (Yüksek)", adEn: "Schedule I (High)", z: 0.8, d: 0.16 },
+{ adTr: "Wuthering Waves (Düşük)", adEn: "Wuthering Waves (Low)", z: 1, d: 0.18 },
+{ adTr: "Wuthering Waves (Orta)", adEn: "Wuthering Waves (Medium)", z: 0.78, d: 0.18 },
+{ adTr: "Wuthering Waves (Yüksek)", adEn: "Wuthering Waves (High)", z: 0.58, d: 0.18 },
+{ adTr: "Zenless Zone Zero (Düşük)", adEn: "Zenless Zone Zero (Low)", z: 1.15, d: 0.16 },
+{ adTr: "Zenless Zone Zero (Orta)", adEn: "Zenless Zone Zero (Medium)", z: 0.9, d: 0.16 },
+{ adTr: "Zenless Zone Zero (Yüksek)", adEn: "Zenless Zone Zero (High)", z: 0.68, d: 0.16 },
+{ adTr: "War Thunder (Düşük)", adEn: "War Thunder (Low)", z: 1.45, d: 0.15 },
+{ adTr: "War Thunder (Orta)", adEn: "War Thunder (Medium)", z: 1.15, d: 0.15 },
+{ adTr: "War Thunder (Yüksek)", adEn: "War Thunder (High)", z: 0.9, d: 0.15 },
+{ adTr: "Diablo IV (Düşük)", adEn: "Diablo IV (Low)", z: 1.05, d: 0.17 },
+{ adTr: "Diablo IV (Orta)", adEn: "Diablo IV (Medium)", z: 0.82, d: 0.17 },
+{ adTr: "Diablo IV (Yüksek)", adEn: "Diablo IV (High)", z: 0.62, d: 0.17 },
+{ adTr: "Path of Exile 2 (Düşük)", adEn: "Path of Exile 2 (Low)", z: 0.95, d: 0.2 },
+{ adTr: "Path of Exile 2 (Orta)", adEn: "Path of Exile 2 (Medium)", z: 0.73, d: 0.2 },
+{ adTr: "Path of Exile 2 (Yüksek)", adEn: "Path of Exile 2 (High)", z: 0.54, d: 0.2 },
+{ adTr: "Once Human (Düşük)", adEn: "Once Human (Low)", z: 1.1, d: 0.18 },
+{ adTr: "Once Human (Orta)", adEn: "Once Human (Medium)", z: 0.86, d: 0.18 },
+{ adTr: "Once Human (Yüksek)", adEn: "Once Human (High)", z: 0.65, d: 0.18 },
+{ adTr: "Warhammer 40,000 Space Marine 2 (Düşük)", adEn: "Warhammer 40,000 Space Marine 2 (Low)", z: 0.82, d: 0.21 },
+{ adTr: "Warhammer 40,000 Space Marine 2 (Orta)", adEn: "Warhammer 40,000 Space Marine 2 (Medium)", z: 0.63, d: 0.21 },
+{ adTr: "Warhammer 40,000 Space Marine 2 (Yüksek)", adEn: "Warhammer 40,000 Space Marine 2 (High)", z: 0.46, d: 0.21 },
+{ adTr: "Silent Hill 2 Remake (Düşük)", adEn: "Silent Hill 2 Remake (Low)", z: 0.82, d: 0.21 },
+{ adTr: "Silent Hill 2 Remake (Orta)", adEn: "Silent Hill 2 Remake (Medium)", z: 0.63, d: 0.21 },
+{ adTr: "Silent Hill 2 Remake (Yüksek)", adEn: "Silent Hill 2 Remake (High)", z: 0.46, d: 0.21 },
+{ adTr: "The Last of Us Part I (Düşük)", adEn: "The Last of Us Part I (Low)", z: 0.78, d: 0.21 },
+{ adTr: "The Last of Us Part I (Orta)", adEn: "The Last of Us Part I (Medium)", z: 0.6, d: 0.21 },
+{ adTr: "The Last of Us Part I (Yüksek)", adEn: "The Last of Us Part I (High)", z: 0.44, d: 0.21 },
+{ adTr: "Assassins Creed Shadows (Düşük)", adEn: "Assassins Creed Shadows (Low)", z: 0.76, d: 0.21 },
+{ adTr: "Assassins Creed Shadows (Orta)", adEn: "Assassins Creed Shadows (Medium)", z: 0.58, d: 0.21 },
+{ adTr: "Assassins Creed Shadows (Yüksek)", adEn: "Assassins Creed Shadows (High)", z: 0.42, d: 0.21 },
+{ adTr: "Call of Duty Black Ops 6 (Düşük)", adEn: "Call of Duty Black Ops 6 (Low)", z: 0.95, d: 0.19 },
+{ adTr: "Call of Duty Black Ops 6 (Orta)", adEn: "Call of Duty Black Ops 6 (Medium)", z: 0.75, d: 0.19 },
+{ adTr: "Call of Duty Black Ops 6 (Yüksek)", adEn: "Call of Duty Black Ops 6 (High)", z: 0.56, d: 0.19 },
+{ adTr: "Grand Theft Auto VI (Düşük)", adEn: "Grand Theft Auto VI (Low)", z: 0.82, d: 0.20 },
+{ adTr: "Grand Theft Auto VI (Orta)", adEn: "Grand Theft Auto VI (Medium)", z: 0.64, d: 0.21 },
+{ adTr: "Grand Theft Auto VI (Yüksek)", adEn: "Grand Theft Auto VI (High)", z: 0.48, d: 0.22 },
+{ adTr: "Marathon (Düşük)", adEn: "Marathon (Low)", z: 1.0, d: 0.18 },
+{ adTr: "Marathon (Orta)", adEn: "Marathon (Medium)", z: 0.78, d: 0.19 },
+{ adTr: "Marathon (Yüksek)", adEn: "Marathon (High)", z: 0.58, d: 0.20 },
+{ adTr: "Slay the Spire 2 (Düşük)", adEn: "Slay the Spire 2 (Low)", z: 1.5, d: 0.12 },
+{ adTr: "Slay the Spire 2 (Orta)", adEn: "Slay the Spire 2 (Medium)", z: 1.2, d: 0.13 },
+{ adTr: "Slay the Spire 2 (Yüksek)", adEn: "Slay the Spire 2 (High)", z: 0.95, d: 0.14 },
 ],
 };
+
+function ekranKartiBellekBoyutu(x) {
+    const n = x.adTr.toUpperCase();
+    const laptop = n.includes("LAPTOP");
+    if (n.includes("RTX 5090")) return laptop ? 24 : 32;
+    if (n.includes("RTX 5080")) return 16;
+    if (n.includes("RTX 5070 Tİ")) return laptop ? 12 : 16;
+    if (n.includes("RTX 5070")) return laptop ? 8 : 12;
+    if (n.includes("RTX 5060 Tİ")) return n.includes("16 GB") ? 16 : 8;
+    if (n.includes("RTX 5060")) return 8;
+    if (n.includes("RTX 5050")) return 8;
+    if (n.includes("RTX 4090")) return laptop ? 16 : 24;
+    if (n.includes("RTX 4080")) return laptop ? 12 : 16;
+    if (n.includes("RTX 4070 Tİ SUPER")) return 16;
+    if (n.includes("RTX 4070 Tİ")) return laptop ? 8 : 12;
+    if (n.includes("RTX 4070")) return laptop ? 8 : 12;
+    if (n.includes("RTX 4060 Tİ")) return n.includes("16 GB") ? 16 : 8;
+    if (n.includes("RTX 4060")) return 8;
+    if (n.includes("RTX 4050")) return 6;
+    if (n.includes("RTX 3090")) return 24;
+    if (n.includes("RTX 3080 Tİ")) return laptop ? 16 : 12;
+    if (n.includes("RTX 3080")) return n.includes("12 GB") ? 12 : laptop ? 8 : 10;
+    if (n.includes("RTX 3070 Tİ") || n.includes("RTX 3070")) return 8;
+    if (n.includes("RTX 3060 Tİ")) return 8;
+    if (n.includes("RTX 3060")) return n.includes("8 GB") ? 8 : laptop ? 6 : 12;
+    if (n.includes("RTX 3050 Tİ")) return 4;
+    if (n.includes("RTX 3050")) return n.includes("6 GB") ? 6 : laptop ? 4 : 8;
+    if (n.includes("2080 Tİ")) return 11;
+    if (n.includes("2080 SUPER") || n.includes("RTX 2080 SUPER")) return 8;
+    if (n.includes("2080")) return 8;
+    if (n.includes("2070") || n.includes("2060 SUPER")) return 8;
+    if (n.includes("2060")) return 6;
+    if (n.includes("2050")) return 4;
+    if (n.includes("1660 Tİ") || n.includes("1660 SUPER")) return 6;
+    if (n.includes("1660")) return 6;
+    if (n.includes("1650 SUPER")) return 4;
+    if (n.includes("1650")) return 4;
+    if (n.includes("1080 Tİ")) return 11;
+    if (n.includes("1080")) return 8;
+    if (n.includes("1070 Tİ")) return 8;
+    if (n.includes("1070")) return 8;
+    if (n.includes("1060")) return 6;
+    if (n.includes("1050 Tİ")) return 4;
+    if (n.includes("1050")) return 2;
+    if (n.includes("GTX 730")) return 2;
+    if (n.includes("GTX 580")) return 1.5;
+    if (n.includes("RX 9070 XT") || n.includes("RX 9070 (")) return 16;
+    if (n.includes("RX 9070 GRE")) return 12;
+    if (n.includes("RX 9060 XT")) return n.includes("8 GB") ? 8 : 16;
+    if (n.includes("RX 9060 (")) return 8;
+    if (n.includes("RX 9050")) return n.includes("4 GB") ? 4 : 8;
+    if (n.includes("RX 7900 XTX")) return 24;
+    if (n.includes("RX 7900 XT")) return 20;
+    if (n.includes("RX 7800 XT")) return 16;
+    if (n.includes("RX 7700 XT")) return 12;
+    if (n.includes("RX 7600 XT")) return 16;
+    if (n.includes("RX 6950 XT") || n.includes("RX 6900 XT") || n.includes("RX 6800 XT") || n.includes("RX 6800 (")) return 16;
+    if (n.includes("RX 6700 XT")) return 12;
+    if (n.includes("RX 6700 (")) return 10;
+    if (n.includes("RX 6600 XT") || n.includes("RX 6600 (")) return 8;
+    if (n.includes("RX 6500 XT")) return n.includes("8 GB") ? 8 : 4;
+    if (n.includes("RX 6500 (")) return 4;
+    if (n.includes("RX 5700 XT") || n.includes("RX 5700 (")) return 8;
+    if (n.includes("RX 5600 XT")) return 6;
+    if (n.includes("RX 5500 XT")) return n.includes("4 GB") ? 4 : 8;
+    if (n.includes("RX 580")) return n.includes("4 GB") ? 4 : 8;
+    if (n.includes("RX 7900 (LAPTOP)")) return 16;
+    if (n.includes("RX 7800 (LAPTOP)")) return 12;
+    if (n.includes("RX 7700 (LAPTOP)")) return 12;
+    if (n.includes("RX 6950M")) return 12;
+    if (n.includes("RX 6900M") || n.includes("RX 6800M")) return 12;
+    if (n.includes("RX 6700M")) return 10;
+    if (n.includes("RX 6600M")) return 8;
+    if (n.includes("RX 6500M")) return 4;
+    if (n.includes("RX 5700M")) return 8;
+    if (n.includes("RX 5600M")) return 6;
+    if (n.includes("RX 5500M")) return 4;
+    if (n.includes("ARC B580")) return 12;
+    if (n.includes("ARC B570")) return 10;
+    if (n.includes("ARC A770")) return n.includes("16 GB") ? 16 : 8;
+    return null;
+}
 
 function doldur() {
     const g = document.getElementById("gpu"),
@@ -1440,6 +1802,9 @@ function doldur() {
     r = document.getElementById("ram"),
     e = document.getElementById("cozunurluk"),
     o = document.getElementById("oyun");
+
+    const previousIndexes = [g.selectedIndex, c.selectedIndex, r.selectedIndex, e.selectedIndex, o.selectedIndex];
+    const alreadyFilled = g.options.length > 0;
     
     g.innerHTML = "";
     c.innerHTML = "";
@@ -1447,26 +1812,40 @@ function doldur() {
     e.innerHTML = "";
     o.innerHTML = "";
     
-    veri.ekranKartlari.forEach(x => {
+    veri.ekranKartlari.forEach((x, index) => {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
-        g.innerHTML += `<option value="${x.p}">${isim}</option>`;
+        const vram = ekranKartiBellekBoyutu(x);
+        if (vram) isim += ` • ${vram} GB VRAM`;
+        g.innerHTML += `<option value="${index}">${isim}</option>`;
     });
-    veri.islemciler.forEach(x => {
+    veri.islemciler.forEach((x, index) => {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
-        c.innerHTML += `<option value="${x.p}">${isim}</option>`;
+        c.innerHTML += `<option value="${index}">${isim}</option>`;
     });
-    veri.ramler.forEach(x => {
+    veri.ramler.forEach((x, index) => {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
-        r.innerHTML += `<option value="${x.c}">${isim}</option>`;
+        r.innerHTML += `<option value="${index}">${isim}</option>`;
     });
-    veri.cozunurlukler.forEach(x => {
+    veri.cozunurlukler.forEach((x, index) => {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
-        e.innerHTML += `<option value="${x.p}">${isim}</option>`;
+        e.innerHTML += `<option value="${index}">${isim}</option>`;
     });
     veri.oyunlar.forEach((x, index) => {
         let isim = (aktifDil === "tr") ? x.adTr : x.adEn;
         o.innerHTML += `<option value="${index}">${isim}</option>`;
     });
+
+    if (alreadyFilled) {
+        [g, c, r, e, o].forEach((select, index) => {
+            select.selectedIndex = Math.max(0, Math.min(previousIndexes[index], select.options.length - 1));
+        });
+    } else {
+        g.selectedIndex = veri.ekranKartlari.findIndex(x => x.adTr === "NVIDIA RTX 4060 (Masaüstü)");
+        c.selectedIndex = veri.islemciler.findIndex(x => x.adTr === "AMD Ryzen 7 7800X3D (Masaüstü)");
+        r.selectedIndex = veri.ramler.findIndex(x => x.adTr === "16 GB RAM");
+        e.selectedIndex = veri.cozunurlukler.findIndex(x => x.adTr === "1920x1080 (Full HD)");
+        o.selectedIndex = veri.oyunlar.findIndex(x => x.adTr === "Valorant (Yüksek)");
+    }
     [g, c, r, e, o].forEach(refreshCustomSelect);
 }
 
@@ -1691,34 +2070,96 @@ function temaDegistir() {
     }
 }
 
+function ekranKartiOyunOrani(ekranKarti) {
+    const n = ekranKarti.adTr.toUpperCase();
+    const laptop = n.includes("LAPTOP");
+    if (laptop) return Math.max(0.12, ekranKarti.p / 150);
+    const bilinenOranlar = [
+        ["RTX 5090", 2.85], ["RTX 4090", 2.57], ["RTX 5080", 2.33],
+        ["RX 7900 XTX", 2.26], ["RTX 4080 SUPER", 2.22], ["RTX 4080", 2.20],
+        ["RTX 5070 Tİ", 2.17], ["RX 9070 XT", 2.19], ["RX 7900 XT", 2.03],
+        ["RTX 4070 Tİ SUPER", 1.98], ["RX 9070 GRE", 1.69], ["RX 9070 (", 1.97],
+        ["RTX 4070 Tİ", 1.89], ["RTX 5070", 1.85], ["RTX 3090", 1.72],
+        ["RX 6950 XT", 1.72], ["RTX 3080 Tİ", 1.67], ["RX 7800 XT", 1.66],
+        ["RX 6900 XT", 1.64], ["RTX 3080", 1.56], ["RX 6800 XT", 1.56],
+        ["RTX 4070 (", 1.56], ["RTX 5060 Tİ", n.includes("16 GB") ? 1.47 : 1.40],
+        ["RX 7700 XT", 1.44], ["RX 9060 XT", n.includes("8 GB") ? 1.30 : 1.37],
+        ["RTX 3070 Tİ", 1.32], ["RTX 4060 Tİ", n.includes("16 GB") ? 1.25 : 1.23],
+        ["RX 7600 XT", 1.43], ["RTX 3070 (", 1.22], ["RTX 5060 (", 1.24],
+        ["RX 6700 XT", 1.11], ["ARC B580", 1.00], ["RTX 3060 Tİ", 1.04],
+        ["RTX 4060 (", 1.00], ["RX 7600 (", 0.98], ["RTX 5050", 0.97],
+        ["ARC B570", 0.89], ["RTX 3060 (", 0.86], ["RX 6600 XT", 0.88],
+        ["RX 6600 (", 0.73], ["RTX 3050", 0.625]
+    ];
+    const match = bilinenOranlar.find(([model]) => n.includes(model));
+    return match ? match[1] : Math.max(0.12, ekranKarti.p / 150);
+}
+
+function islemciOyunOrani(islemci) {
+    const n = islemci.adTr.toUpperCase();
+    const bilinenOranlar = [
+        ["9850X3D", 1.00], ["9800X3D", 0.97], ["9950X3D2", 0.96], ["9950X3D", 0.957],
+        ["9900X3D", 0.869], ["7800X3D", 0.856], ["270K", 0.775],
+        ["9950X", 0.769], ["9900X", 0.739],
+        ["250K", 0.733], ["9600X", 0.726], ["285K", 0.718],
+        ["265K", 0.703], ["245K", 0.671], ["225F", 0.625], ["225 (", 0.625],
+        ["14900K", 0.782], ["14700K", 0.764], ["14600K", 0.728],
+        ["13900K", 0.768], ["13700K", 0.758], ["13600K", 0.709],
+        ["7700X", 0.706], ["7900X", 0.692], ["7600X", 0.673]
+    ];
+    const match = bilinenOranlar.find(([model]) => n.includes(model));
+    return match ? match[1] : Math.min(1, Math.max(0.3, islemci.p / 172));
+}
+
 function hesapla() {
-    let gp = parseFloat(document.getElementById("gpu").value);
-    let cp = parseFloat(document.getElementById("cpu").value);
-    let rm = parseFloat(document.getElementById("ram").value);
-    let cz = parseFloat(document.getElementById("cozunurluk").value);
-    let oyunIndex = document.getElementById("oyun").value;
-    
-    let oyunVerisi = veri.oyunlar[oyunIndex];
-    let oy = oyunVerisi.z;
-    let dalgalanma = oyunVerisi.d;
+    const gpu = veri.ekranKartlari[document.getElementById("gpu").selectedIndex];
+    const cpu = veri.islemciler[document.getElementById("cpu").selectedIndex];
+    const ram = veri.ramler[document.getElementById("ram").selectedIndex];
+    const resolution = veri.cozunurlukler[document.getElementById("cozunurluk").selectedIndex];
+    const oyunVerisi = veri.oyunlar[Number(document.getElementById("oyun").value)];
+    const gp = gpu.p;
+    const oy = oyunVerisi.z;
+    const cpuOrani = islemciOyunOrani(cpu);
+    const ramCarpani = Math.min(1.03, Math.max(0.55, ram.c));
+    const dalgalanma = Math.min(0.22, Math.max(0.08, oyunVerisi.d));
 
-    let czCarpani = Math.pow(cz / 15, 0.75); 
-    let temelFps = ((gp * 0.70) + (cp * 0.60)) * rm * oy * czCarpani;
+    const [genislik, yukseklik] = resolution.adTr.match(/\d+/g).map(Number);
+    const pikselOrani = (1920 * 1080) / (genislik * yukseklik);
+    const cozunurlukCarpani = Math.pow(pikselOrani, 0.84) * (pikselOrani <= 0.25 ? 0.92 : 1);
+    const oyunAdi = oyunVerisi.adTr.toLowerCase();
+    const rekabetciOyun = /valorant|counter-strike|cs:go|league of legends|dota 2|rainbow six|overwatch|rocket league/.test(oyunAdi);
+    const dusukAyar = /düşük|low|performans|rekabetçi/.test(oyunAdi);
+    const temelCpuEtkisi = (rekabetciOyun ? 0.52 : 0.22) + (dusukAyar ? 0.08 : 0);
+    const cozunurlukCpuEtkisi = temelCpuEtkisi * Math.pow(Math.min(1, pikselOrani), 0.55);
+    const cpuCarpani = 1 - cozunurlukCpuEtkisi + (cozunurlukCpuEtkisi * cpuOrani);
 
-    let alt = Math.floor(temelFps * (1 - dalgalanma));
-    let ust = Math.floor(temelFps * (1 + dalgalanma));
+    const vram = ekranKartiBellekBoyutu(gpu) || 8;
+    const kaliteSeviyesi = /ultra|epik/.test(oyunAdi) ? 3 : /yüksek|high/.test(oyunAdi) ? 2 : /orta|medium/.test(oyunAdi) ? 1 : 0;
+    const oyunVramIhtiyaci = (pikselOrani <= 0.25 ? 10 : pikselOrani < 0.55 ? 8 : 6) + (kaliteSeviyesi * 1.25) + (oy <= 0.65 ? 2 : 0);
+    const vramAcigi = Math.max(0, oyunVramIhtiyaci - vram);
+    const vramCarpani = Math.max(0.78, 1 - (vramAcigi * 0.025));
+
+    const gpuCarpani = ekranKartiOyunOrani(gpu);
+    const cpuTavani = 120 + (800 * cpuOrani);
+    const temelFps = Math.min(
+        250 * gpuCarpani * cpuCarpani * ramCarpani * oy * cozunurlukCarpani * vramCarpani,
+        cpuTavani
+    );
+
+    let alt = Math.max(1, Math.round(temelFps * (1 - dalgalanma)));
+    let ust = Math.max(alt, Math.round(temelFps * (1 + dalgalanma)));
 
     let fpsGosterge = document.getElementById("fps");
     let etiket = document.getElementById("txt-fps-etiket");
 
     if (ust < 30) {
         fpsGosterge.innerText = metinler[aktifDil].kaldirmaz;
-        fpsGosterge.style.color = "#ff4444";
+        fpsGosterge.style.color = document.body.classList.contains("light-mode") ? "#2476d2" : "#ff4444";
         fpsGosterge.style.fontSize = "30px";
         etiket.innerText = metinler[aktifDil].yetersizEtiket;
     } else {
         fpsGosterge.innerText = alt + " - " + ust;
-        fpsGosterge.style.color = "#3fb950";
+        fpsGosterge.style.color = document.body.classList.contains("light-mode") ? "#2476d2" : "#3fb950";
         fpsGosterge.style.fontSize = "40px";
         etiket.innerText = metinler[aktifDil].fpsEtiket;
     }
@@ -1764,7 +2205,10 @@ function toggleFaq(event, button) {
     }
 }
 
-window.onload = doldur;
+window.onload = () => {
+    doldur();
+    hesapla();
+};
 </script>
 </body>
 </html>
