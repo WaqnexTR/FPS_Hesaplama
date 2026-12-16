@@ -450,6 +450,16 @@
         .result-caption { margin-bottom:8px; color:#7e94a7; font-size:9px; font-weight:800; letter-spacing:.18em; }
         #fps { color:var(--accent); font-size:clamp(42px,5vw,56px); }
         #txt-fps-etiket { margin:4px 0 0; color:#a5b5c6; font-size:13px; }
+        .fps-scale { margin:0 8px 19px; position:relative; z-index:1; }
+        .fps-scale[hidden] { display:none; }
+        .fps-scale-title { margin-bottom:23px; color:#91a2b5; font-size:9px; font-weight:850; letter-spacing:.14em; }
+        .fps-scale-track { height:8px; position:relative; border:1px solid rgba(148,163,184,.2); border-radius:999px; background:linear-gradient(90deg,#f87171 0%,#f5a542 23%,#e7cf55 42%,#55e6c1 68%,#68a8ff 100%); }
+        .fps-scale-range { height:16px; min-width:7px; position:absolute; top:50%; left:var(--fps-start,0%); width:var(--fps-width,1%); border:2px solid #fff; border-radius:999px; background:#16365c; box-shadow:0 0 0 2px rgba(104,168,255,.35),0 0 14px rgba(104,168,255,.65); transform:translateY(-50%); transition:left .45s ease,width .45s ease; }
+        .fps-scale-labels { height:14px; position:relative; margin-top:9px; color:#91a2b5; font-size:9px; font-weight:700; }
+        .fps-scale-labels span { position:absolute; transform:translateX(-50%); }
+        .fps-scale-labels span:first-child { transform:none; }
+        body.light-mode .fps-scale-title,body.light-mode .fps-scale-labels { color:#5c6e82; }
+        body.light-mode .fps-scale-range { border-color:#fff; background:#2476d2; box-shadow:0 0 0 2px rgba(36,118,210,.22),0 0 12px rgba(36,118,210,.4); }
         .result-foot { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid rgba(148,163,184,.12); color:#8fa0b3; font-size:11px; }
         .result-disclaimer { margin:8px 0 0; color:#7f8fa1; font-size:10px; line-height:1.55; }
         .live-dot { width:6px; height:6px; }
@@ -660,6 +670,11 @@
                         <span class="result-caption" data-tr="ORTALAMA PERFORMANS" data-en="AVERAGE PERFORMANCE">ORTALAMA PERFORMANS</span>
                         <span id="fps">0 - 0</span>
                         <p id="txt-fps-etiket">Tahmini FPS Aralığı</p>
+                    </div>
+                    <div class="fps-scale" id="fps-scale" hidden role="img" aria-label="FPS tahmin aralığının ölçek üzerindeki konumu" data-tr-aria-label="FPS tahmin aralığının ölçek üzerindeki konumu" data-en-aria-label="Estimated FPS range on the scale">
+                        <div class="fps-scale-title" data-tr="FPS SEVİYE ÖLÇEĞİ" data-en="FPS PERFORMANCE SCALE">FPS SEVİYE ÖLÇEĞİ</div>
+                        <div class="fps-scale-track" aria-hidden="true"><span class="fps-scale-range"></span></div>
+                        <div class="fps-scale-labels" aria-hidden="true"><span style="left:12.5%">30</span><span style="left:25%">60</span><span style="left:50%">120</span><span style="left:60%">144+</span></div>
                     </div>
                     <div class="result-foot"><span class="live-dot"></span><span data-tr="Donanımına göre anlık tahmin" data-en="Instant estimate based on your hardware">Donanımına göre anlık tahmin</span></div>
                     <p class="result-disclaimer" data-tr="FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir." data-en="FPS values are estimates; game versions, drivers, and system conditions can change the result.">FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir.</p>
@@ -2159,6 +2174,15 @@ function hesapla() {
 
     let alt = Math.max(1, Math.round(temelFps * (1 - dalgalanma)));
     let ust = Math.max(alt, Math.round(temelFps * (1 + dalgalanma)));
+
+    const fpsOlcek = document.getElementById("fps-scale");
+    const olcekAlt = Math.max(0, Math.min(100, (alt / 240) * 100));
+    const olcekUst = Math.max(0, Math.min(100, (ust / 240) * 100));
+    const olcekBaslangic = Math.min(olcekAlt, 99);
+    const olcekGenislik = Math.max(1, Math.min(100 - olcekBaslangic, olcekUst - olcekAlt));
+    fpsOlcek.style.setProperty("--fps-start", olcekBaslangic + "%");
+    fpsOlcek.style.setProperty("--fps-width", olcekGenislik + "%");
+    fpsOlcek.hidden = false;
 
     let fpsGosterge = document.getElementById("fps");
     let etiket = document.getElementById("txt-fps-etiket");
