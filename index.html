@@ -503,6 +503,8 @@
         .dlss-feature-state { display:inline-flex; margin-top:8px; padding:4px 7px; border-radius:999px; color:#aab8c8; background:rgba(148,163,184,.1); font-size:8px; font-weight:800; }
         .dlss-feature-state.available { color:#75e2bd; background:rgba(85,230,193,.1); }
         .dlss-compare-inline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:11px; padding:12px 14px; border:1px solid rgba(104,168,255,.17); border-radius:12px; background:rgba(5,11,18,.36); }
+        .dlss-compare-inline[hidden] { display:none!important; }
+        .dlss-sr-mode { width:auto!important; min-width:105px; min-height:32px!important; margin:0!important; padding:5px 25px 5px 9px!important; font-size:10px!important; }
         .dlss-inline-caption { color:#91a2b5; font-size:9px; font-weight:800; letter-spacing:.08em; }
         .dlss-inline-values { display:flex; align-items:baseline; gap:9px; white-space:nowrap; }
         .dlss-inline-values strong { color:#eaf3ff; font-size:15px; }
@@ -735,7 +737,7 @@
                             <button type="button" class="dlss-feature" data-feature="fg" aria-pressed="false" onclick="dlssOzellikSec('fg')"><span class="dlss-feature-top"><span class="dlss-feature-name">Frame Generation</span><span class="dlss-feature-icon">＋</span></span><span class="dlss-feature-desc" data-tr="Yapay zekâyla ara kareler oluşturarak akıcılığı artırır." data-en="AI-generated frames can increase displayed smoothness.">Yapay zekâyla ara kareler oluşturarak akıcılığı artırır.</span><span class="dlss-feature-state" id="dlss-state-fg">—</span></button>
                             <button type="button" class="dlss-feature" data-feature="mfg" aria-pressed="false" onclick="dlssOzellikSec('mfg')"><span class="dlss-feature-top"><span class="dlss-feature-name">Multi Frame Generation</span><span class="dlss-feature-icon">✦</span></span><span class="dlss-feature-desc" data-tr="Desteklenen RTX 50 serisinde birden fazla kare üretir." data-en="Generates multiple frames on supported RTX 50 Series GPUs.">Desteklenen RTX 50 serisinde birden fazla kare üretir.</span><span class="dlss-feature-state" id="dlss-state-mfg">—</span></button>
                         </div>
-                        <div class="dlss-compare-inline" id="dlss-showcase-result" hidden><span class="dlss-inline-caption" id="dlss-inline-caption" data-tr="SUPER RESOLUTION · KAPALI → AÇIK" data-en="SUPER RESOLUTION · OFF → ON">SUPER RESOLUTION · KAPALI → AÇIK</span><span class="dlss-inline-values"><strong id="dlss-showcase-off">—</strong><span class="arrow">→</span><strong id="dlss-showcase-on">—</strong><span class="gain" id="dlss-showcase-gain"></span></span></div>
+                        <div class="dlss-compare-inline" id="dlss-showcase-result" hidden><select id="dlss-sr-mode" class="dlss-sr-mode" aria-label="DLSS modu" data-tr-aria-label="DLSS modu" data-en-aria-label="DLSS mode" onchange="if (sonDlssTahmini) dlssShowcaseGuncelle(sonDlssTahmini)"><option value="quality" data-tr="Kalite" data-en="Quality">Kalite</option><option value="balanced" data-tr="Dengeli" data-en="Balanced">Dengeli</option><option value="performance" data-tr="Performans" data-en="Performance">Performans</option></select><span class="dlss-inline-caption" id="dlss-inline-caption">SUPER RESOLUTION · KAPALI → AÇIK</span><span class="dlss-inline-values"><strong id="dlss-showcase-off">—</strong><span class="arrow">→</span><strong id="dlss-showcase-on">—</strong><span class="gain" id="dlss-showcase-gain"></span></span></div>
                         <div class="dlss-showcase-status" id="dlss-showcase-status" data-tr="Tahminleri görmek için önce performans testi yap." data-en="Run the performance estimate first to see a comparison.">Tahminleri görmek için önce performans testi yap.</div>
                         <p class="dlss-showcase-note" data-tr="Değerler yaklaşık tahmindir. Frame Generation ekrandaki kare sayısını artırabilir; gerçek oyun motorunun ürettiği FPS ile aynı ölçüm değildir. Özellik desteği oyun sürümüne ve ekran kartına göre değişir." data-en="Values are estimates. Frame Generation may increase displayed frames; this is not the same as FPS rendered by the game engine. Support varies by game version and GPU.">Değerler yaklaşık tahmindir. Frame Generation ekrandaki kare sayısını artırabilir; gerçek oyun motorunun ürettiği FPS ile aynı ölçüm değildir. Özellik desteği oyun sürümüne ve ekran kartına göre değişir.</p>
                     </section>
@@ -2267,6 +2269,8 @@ function dlssShowcaseGuncelle({ oyunAdi, gpuAdi, alt, ust, pikselOrani }) {
     });
     const durum = document.getElementById("dlss-showcase-status");
     const sonuc = document.getElementById("dlss-showcase-result");
+    const srModeSelect = document.getElementById("dlss-sr-mode");
+    srModeSelect.hidden = seciliDlssOzelligi !== "sr";
     if (!destek[seciliDlssOzelligi]) {
         sonuc.hidden = true;
         if (!oyunDestegi[seciliDlssOzelligi]) {
@@ -2295,8 +2299,15 @@ function dlssShowcaseGuncelle({ oyunAdi, gpuAdi, alt, ust, pikselOrani }) {
     let carpan = 1;
     let etiket = "";
     if (seciliDlssOzelligi === "sr") {
-        carpan = pikselOrani > 0.75 ? 1.15 : pikselOrani > 0.4 ? 1.32 : 1.48;
-        etiket = "SUPER RESOLUTION · KAPALI → AÇIK";
+        const mod = srModeSelect.value || "quality";
+        const cozumKademesi = pikselOrani > 0.75 ? 0 : pikselOrani > 0.4 ? 1 : 2;
+        const dlssCarpanlari = {
+            quality: [1.12, 1.25, 1.38],
+            balanced: [1.18, 1.36, 1.52],
+            performance: [1.24, 1.46, 1.65]
+        };
+        carpan = dlssCarpanlari[mod][cozumKademesi];
+        etiket = "SUPER RESOLUTION · " + (mod === "quality" ? (aktifDil === "tr" ? "KALİTE" : "QUALITY") : mod === "balanced" ? (aktifDil === "tr" ? "DENGELİ" : "BALANCED") : (aktifDil === "tr" ? "PERFORMANS" : "PERFORMANCE")) + " · KAPALI → AÇIK";
     } else if (seciliDlssOzelligi === "fg") {
         carpan = 1.65;
         etiket = "FRAME GENERATION · KAPALI → AÇIK";
