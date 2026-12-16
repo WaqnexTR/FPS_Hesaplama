@@ -460,6 +460,32 @@
         .fps-scale-labels span:first-child { transform:none; }
         body.light-mode .fps-scale-title,body.light-mode .fps-scale-labels { color:#5c6e82; }
         body.light-mode .fps-scale-range { border-color:#fff; background:#2476d2; box-shadow:0 0 0 2px rgba(36,118,210,.22),0 0 12px rgba(36,118,210,.4); }
+        .dlss-compare { margin:0 0 17px; padding:13px; border:1px solid rgba(104,168,255,.2); border-radius:12px; background:linear-gradient(145deg,rgba(104,168,255,.08),rgba(85,230,193,.035)); }
+        .dlss-compare[hidden] { display:none; }
+        .dlss-compare [hidden] { display:none!important; }
+        .dlss-compare-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:11px; }
+        .dlss-compare-title { color:#dceaff; font-size:9px; font-weight:850; letter-spacing:.1em; }
+        .dlss-compare-subtitle { margin-top:3px; color:#8fa3b8; font-size:9px; }
+        .dlss-mode-select { width:auto!important; min-width:102px; min-height:34px!important; margin:0!important; padding:6px 25px 6px 9px!important; font-size:10px!important; }
+        .dlss-compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .dlss-unavailable { padding:10px; border:1px dashed rgba(148,163,184,.22); border-radius:9px; color:#a8b8c9; font-size:10px; line-height:1.5; }
+        .dlss-result { min-width:0; padding:10px; border:1px solid rgba(148,163,184,.15); border-radius:9px; background:rgba(7,13,21,.48); }
+        .dlss-result.is-on { border-color:rgba(104,168,255,.32); background:linear-gradient(145deg,rgba(36,118,210,.14),rgba(7,13,21,.5)); }
+        .dlss-result-label { display:block; margin-bottom:6px; color:#91a2b5; font-size:8px; font-weight:800; letter-spacing:.08em; }
+        .dlss-result strong { color:#eaf3ff; font-size:18px; letter-spacing:-.03em; white-space:nowrap; }
+        .dlss-result.is-on strong { color:#83b7ff; }
+        .dlss-delta { display:block; margin-top:3px; color:#75e2bd; font-size:9px; font-weight:750; }
+        .dlss-note { margin:9px 0 0; color:#8193a6; font-size:9px; line-height:1.45; }
+        body.light-mode .dlss-compare { border-color:#d3e4f6; background:linear-gradient(145deg,#f3f8ff,#f7fbff); }
+        body.light-mode .dlss-compare-title { color:#1c3552; }
+        body.light-mode .dlss-compare-subtitle,body.light-mode .dlss-note { color:#5d7187; }
+        body.light-mode .dlss-unavailable { color:#52677d; border-color:#cbdced; }
+        body.light-mode .dlss-result { border-color:#dce7f2; background:#fff; }
+        body.light-mode .dlss-result.is-on { border-color:#a8cbee; background:linear-gradient(145deg,#edf5ff,#fff); }
+        body.light-mode .dlss-result-label { color:#637991; }
+        body.light-mode .dlss-result strong { color:#1c3552; }
+        body.light-mode .dlss-result.is-on strong { color:#2476d2; }
+        body.light-mode .dlss-delta { color:#168064; }
         .result-foot { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid rgba(148,163,184,.12); color:#8fa0b3; font-size:11px; }
         .result-disclaimer { margin:8px 0 0; color:#7f8fa1; font-size:10px; line-height:1.55; }
         .live-dot { width:6px; height:6px; }
@@ -675,6 +701,22 @@
                         <div class="fps-scale-title" data-tr="FPS SEVİYE ÖLÇEĞİ" data-en="FPS PERFORMANCE SCALE">FPS SEVİYE ÖLÇEĞİ</div>
                         <div class="fps-scale-track" aria-hidden="true"><span class="fps-scale-range"></span></div>
                         <div class="fps-scale-labels" aria-hidden="true"><span style="left:12.5%">30</span><span style="left:25%">60</span><span style="left:50%">120</span><span style="left:60%">144+</span></div>
+                    </div>
+                    <div class="dlss-compare" id="dlss-compare" role="region" aria-label="DLSS FPS comparison" data-tr-aria-label="DLSS FPS karşılaştırması" data-en-aria-label="DLSS FPS comparison">
+                        <div class="dlss-compare-head">
+                            <div><div class="dlss-compare-title" data-tr="DLSS KARŞILAŞTIRMASI" data-en="DLSS COMPARISON">DLSS KARŞILAŞTIRMASI</div><div class="dlss-compare-subtitle" data-tr="Süper Çözünürlük · Tahmini" data-en="Super Resolution · Estimate">Süper Çözünürlük · Tahmini</div></div>
+                            <select id="dlss-mode" class="dlss-mode-select" onchange="hesapla()" aria-label="DLSS modu" data-tr-aria-label="DLSS modu" data-en-aria-label="DLSS mode" hidden>
+                                <option value="quality" data-tr="Kalite" data-en="Quality">Kalite</option>
+                                <option value="balanced" data-tr="Dengeli" data-en="Balanced">Dengeli</option>
+                                <option value="performance" data-tr="Performans" data-en="Performance">Performans</option>
+                            </select>
+                        </div>
+                        <div class="dlss-unavailable" id="dlss-status" data-tr="Kapalı/açık tahmini için DLSS destekleyen bir oyun ve NVIDIA RTX ekran kartı seçip hesapla." data-en="Select a DLSS-supported game and an NVIDIA RTX graphics card, then calculate to compare on and off estimates.">Kapalı/açık tahmini için DLSS destekleyen bir oyun ve NVIDIA RTX ekran kartı seçip hesapla.</div>
+                        <div class="dlss-compare-grid" id="dlss-compare-grid" hidden>
+                            <div class="dlss-result"><span class="dlss-result-label" data-tr="DLSS KAPALI" data-en="DLSS OFF">DLSS KAPALI</span><strong id="dlss-off">—</strong></div>
+                            <div class="dlss-result is-on"><span class="dlss-result-label" data-tr="DLSS AÇIK" data-en="DLSS ON">DLSS AÇIK</span><strong id="dlss-on">—</strong><span class="dlss-delta" id="dlss-delta"></span></div>
+                        </div>
+                        <p class="dlss-note" data-tr="Frame Generation dahil değildir. Gerçek kazanç oyun sahnesine ve işlemci sınırına göre değişir." data-en="Frame Generation is not included. Actual gains vary by game scene and CPU limits.">Frame Generation dahil değildir. Gerçek kazanç oyun sahnesine ve işlemci sınırına göre değişir.</p>
                     </div>
                     <div class="result-foot"><span class="live-dot"></span><span data-tr="Donanımına göre anlık tahmin" data-en="Instant estimate based on your hardware">Donanımına göre anlık tahmin</span></div>
                     <p class="result-disclaimer" data-tr="FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir." data-en="FPS values are estimates; game versions, drivers, and system conditions can change the result.">FPS değerleri yaklaşık tahmindir; oyun sürümü, sürücüler ve sistem koşulları sonucu değiştirebilir.</p>
@@ -1437,10 +1479,6 @@ oyunlar: [
 { adTr: "Monster Hunter Wilds (Orta)", adEn: "Monster Hunter Wilds (Medium)", z: 0.65, d: 0.20 },
 { adTr: "Monster Hunter Wilds (Yüksek)", adEn: "Monster Hunter Wilds (High)", z: 0.5, d: 0.22 },
 { adTr: "Monster Hunter Wilds (Ultra)", adEn: "Monster Hunter Wilds (Ultra)", z: 0.38, d: 0.23 },
-{ adTr: "GTA V Enhanced (Düşük)", adEn: "GTA V Enhanced (Low)", z: 1.35, d: 0.16 },
-{ adTr: "GTA V Enhanced (Orta)", adEn: "GTA V Enhanced (Medium)", z: 1.12, d: 0.16 },
-{ adTr: "GTA V Enhanced (Yüksek)", adEn: "GTA V Enhanced (High)", z: 0.9, d: 0.17 },
-{ adTr: "GTA V Enhanced (Ultra)", adEn: "GTA V Enhanced (Ultra)", z: 0.7, d: 0.18 },
 { adTr: "CS:GO (Düşük)", adEn: "CS:GO (Low)", z: 2.8, d: 0.10 },
 { adTr: "CS:GO (Yüksek)", adEn: "CS:GO (High)", z: 1.9, d: 0.10 },
 { adTr: "Zula (Düşük)", adEn: "Zula (Low)", z: 3.1, d: 0.08 },
@@ -1465,17 +1503,26 @@ oyunlar: [
 { adTr: "Farming Simulator 22 (Yüksek)", adEn: "Farming Simulator 22 (High)", z: 0.9, d: 0.12 },
 { adTr: "Farming Simulator 25 (Düşük)", adEn: "Farming Simulator 25 (Low)", z: 1.1, d: 0.15 },
 { adTr: "Farming Simulator 25 (Yüksek)", adEn: "Farming Simulator 25 (High)", z: 0.7, d: 0.15 },
-{ adTr: "Battlefield 3 (Düşük)", adEn: "Battlefield 3 (Low)", z: 1.8, d: 0.12 },
-{ adTr: "Battlefield 3 (Yüksek)", adEn: "Battlefield 3 (High)", z: 1.3, d: 0.12 },
-{ adTr: "Battlefield 4 (Düşük)", adEn: "Battlefield 4 (Low)", z: 1.7, d: 0.12 },
-{ adTr: "Battlefield 4 (Yüksek)", adEn: "Battlefield 4 (High)", z: 1.2, d: 0.12 },
-{ adTr: "Battlefield 1 (Düşük)", adEn: "Battlefield 1 (Low)", z: 1.2, d: 0.15 },
+{ adTr: "Battlefield 1 (Düşük)", adEn: "Battlefield 1 (Low)", z: 1.2, d: 0.14 },
+{ adTr: "Battlefield 1 (Orta)", adEn: "Battlefield 1 (Medium)", z: 1.0, d: 0.15 },
 { adTr: "Battlefield 1 (Yüksek)", adEn: "Battlefield 1 (High)", z: 0.8, d: 0.15 },
-{ adTr: "Battlefield V (Düşük)", adEn: "Battlefield V (Low)", z: 1.0, d: 0.18 },
-{ adTr: "Battlefield V (Yüksek)", adEn: "Battlefield V (High)", z: 0.6, d: 0.18 },
+{ adTr: "Battlefield 1 (Ultra)", adEn: "Battlefield 1 (Ultra)", z: 0.6, d: 0.16 },
 { adTr: "Battlefield 2042 (Düşük)", adEn: "Battlefield 2042 (Low)", z: 0.70, d: 0.22 },
 { adTr: "Battlefield 2042 (Orta)", adEn: "Battlefield 2042 (Medium)", z: 0.56, d: 0.22 },
 { adTr: "Battlefield 2042 (Yüksek)", adEn: "Battlefield 2042 (High)", z: 0.42, d: 0.22 },
+{ adTr: "Battlefield 2042 (Ultra)", adEn: "Battlefield 2042 (Ultra)", z: 0.32, d: 0.22 },
+{ adTr: "Battlefield 3 (Düşük)", adEn: "Battlefield 3 (Low)", z: 1.8, d: 0.12 },
+{ adTr: "Battlefield 3 (Orta)", adEn: "Battlefield 3 (Medium)", z: 1.6, d: 0.12 },
+{ adTr: "Battlefield 3 (Yüksek)", adEn: "Battlefield 3 (High)", z: 1.3, d: 0.12 },
+{ adTr: "Battlefield 3 (Ultra)", adEn: "Battlefield 3 (Ultra)", z: 1.0, d: 0.12 },
+{ adTr: "Battlefield 4 (Düşük)", adEn: "Battlefield 4 (Low)", z: 1.7, d: 0.12 },
+{ adTr: "Battlefield 4 (Orta)", adEn: "Battlefield 4 (Medium)", z: 1.5, d: 0.12 },
+{ adTr: "Battlefield 4 (Yüksek)", adEn: "Battlefield 4 (High)", z: 1.2, d: 0.12 },
+{ adTr: "Battlefield 4 (Ultra)", adEn: "Battlefield 4 (Ultra)", z: 0.9, d: 0.12 },
+{ adTr: "Battlefield V (Düşük)", adEn: "Battlefield V (Low)", z: 1.0, d: 0.18 },
+{ adTr: "Battlefield V (Orta)", adEn: "Battlefield V (Medium)", z: 0.8, d: 0.18 },
+{ adTr: "Battlefield V (Yüksek)", adEn: "Battlefield V (High)", z: 0.6, d: 0.18 },
+{ adTr: "Battlefield V (Ultra)", adEn: "Battlefield V (Ultra)", z: 0.4, d: 0.18 },
 { adTr: "FC 23 (Düşük)", adEn: "FC 23 (Low)", z: 1.5, d: 0.12 },
 { adTr: "FC 23 (Yüksek)", adEn: "FC 23 (High)", z: 1.1, d: 0.12 },
 { adTr: "FC 24 (Düşük)", adEn: "FC 24 (Low)", z: 1.3, d: 0.12 },
@@ -1503,17 +1550,18 @@ oyunlar: [
 { adTr: "Forza Horizon 6 (Düşük)", adEn: "Forza Horizon 6 (Low)", z: 1.10, d: 0.16 },
 { adTr: "Forza Horizon 6 (Yüksek)", adEn: "Forza Horizon 6 (High)", z: 0.65, d: 0.16 },
 { adTr: "Forza Horizon 6 (Ultra)", adEn: "Forza Horizon 6 (Ultra)", z: 0.42, d: 0.18 },
-{ adTr: "ETS 2 (Düşük)", adEn: "ETS 2 (Low)", z: 1.7, d: 0.15 },
-{ adTr: "ETS 2 (Orta)", adEn: "ETS 2 (Medium)", z: 1.36, d: 0.15 },
-{ adTr: "ETS 2 (Yüksek)", adEn: "ETS 2 (High)", z: 1.1, d: 0.15 },
+{ adTr: "Euro Truck Simulator 2 (Düşük)", adEn: "Euro Truck Simulator 2 (Low)", z: 1.7, d: 0.15 },
+{ adTr: "Euro Truck Simulator 2 (Orta)", adEn: "Euro Truck Simulator 2 (Medium)", z: 1.36, d: 0.15 },
+{ adTr: "Euro Truck Simulator 2 (Yüksek)", adEn: "Euro Truck Simulator 2 (High)", z: 1.1, d: 0.15 },
 { adTr: "Grand Theft Auto: San Andreas - Definitive Edition (Düşük)", adEn: "Grand Theft Auto: San Andreas - Definitive Edition (Low)", z: 1.60, d: 0.15 },
 { adTr: "Grand Theft Auto: San Andreas - Definitive Edition (Yüksek)", adEn: "Grand Theft Auto: San Andreas - Definitive Edition (High)", z: 1.05, d: 0.18 },
 { adTr: "Grand Theft Auto IV (Düşük)", adEn: "Grand Theft Auto IV (Low)", z: 1.40, d: 0.28 },
 { adTr: "Grand Theft Auto IV (Yüksek)", adEn: "Grand Theft Auto IV (High)", z: 1.20, d: 0.32 },
 { adTr: "Grand Theft Auto IV (Ultra)", adEn: "Grand Theft Auto IV (Ultra)", z: 0.95, d: 0.38 },
-{ adTr: "Grand Theft Auto V (Düşük)", adEn: "Grand Theft Auto V (Low)", z: 1.2, d: 0.18 },
-{ adTr: "Grand Theft Auto V (Yüksek)", adEn: "Grand Theft Auto V (High)", z: 0.7, d: 0.18 },
-{ adTr: "Grand Theft Auto V (Ultra)", adEn: "Grand Theft Auto V (Ultra)", z: 0.5, d: 0.18 },
+{ adTr: "GTA V Enhanced (Düşük)", adEn: "GTA V Enhanced (Low)", z: 1.35, d: 0.16 },
+{ adTr: "GTA V Enhanced (Orta)", adEn: "GTA V Enhanced (Medium)", z: 1.12, d: 0.16 },
+{ adTr: "GTA V Enhanced (Yüksek)", adEn: "GTA V Enhanced (High)", z: 0.9, d: 0.17 },
+{ adTr: "GTA V Enhanced (Ultra)", adEn: "GTA V Enhanced (Ultra)", z: 0.7, d: 0.18 },
 { adTr: "FiveM", adEn: "FiveM", z: 0.39, d: 0.28 },
 { adTr: "Red Dead Redemption 2 (Düşük)", adEn: "Red Dead Redemption 2 (Low)", z: 0.90, d: 0.22 },
 { adTr: "Red Dead Redemption 2 (Orta)", adEn: "Red Dead Redemption 2 (Medium)", z: 0.72, d: 0.22 }, 
@@ -1549,10 +1597,12 @@ oyunlar: [
 { adTr: "Rainbow Six Siege (Yüksek)", adEn: "Rainbow Six Siege (High)", z: 1.3, d: 0.12 },
 { adTr: "Overwatch 2 (Düşük)", adEn: "Overwatch 2 (Low)", z: 1.7, d: 0.12 },
 { adTr: "Overwatch 2 (Yüksek)", adEn: "Overwatch 2 (High)", z: 1.2, d: 0.12 },
-{ adTr: "The Last of Us Part I (Düşük)", adEn: "The Last of Us Part I (Low)", z: 0.8, d: 0.24 },
-{ adTr: "The Last of Us Part I (Yüksek)", adEn: "The Last of Us Part I (High)", z: 0.5, d: 0.24 },
+{ adTr: "The Last of Us Part I (Düşük)", adEn: "The Last of Us Part I (Low)", z: 0.39, d: 0.22 },
+{ adTr: "The Last of Us Part I (Orta)", adEn: "The Last of Us Part I (Medium)", z: 0.37, d: 0.23 },
+{ adTr: "The Last of Us Part I (Yüksek)", adEn: "The Last of Us Part I (High)", z: 0.35, d: 0.24 },
 { adTr: "The Last of Us Part I (Ultra)", adEn: "The Last of Us Part I (Ultra)", z: 0.34, d: 0.24 },
-{ adTr: "The Last of Us Part II (Düşük)", adEn: "The Last of Us Part II (Low)", z: 0.7, d: 0.26 },
+{ adTr: "The Last of Us Part II (Düşük)", adEn: "The Last of Us Part II (Low)", z: 0.7, d: 0.25 },
+{ adTr: "The Last of Us Part II (Orta)", adEn: "The Last of Us Part II (Medium)", z: 0.25, d: 0.25 },
 { adTr: "The Last of Us Part II (Yüksek)", adEn: "The Last of Us Part II (High)", z: 0.45, d: 0.26 },
 { adTr: "The Last of Us Part II (Ultra)", adEn: "The Last of Us Part II (Ultra)", z: 0.3, d: 0.26 },
 { adTr: "The Witcher 3: Wild Hunt (Düşük)", adEn: "The Witcher 3: Wild Hunt (Low)", z: 1.40, d: 0.15 },
@@ -1562,7 +1612,8 @@ oyunlar: [
 { adTr: "Cyberpunk 2077 (Orta)", adEn: "Cyberpunk 2077 (Medium)", z: 0.54, d: 0.21 },
 { adTr: "Cyberpunk 2077 (Yüksek)", adEn: "Cyberpunk 2077 (High)", z: 0.42, d: 0.22 },
 { adTr: "Cyberpunk 2077 (Ultra)", adEn: "Cyberpunk 2077 (Ultra)", z: 0.31, d: 0.22 },
-{ adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Düşük)", adEn: "Uncharted: Legacy of Thieves Collection (Low)", z: 1.25, d: 0.16 },
+{ adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Düşük)", adEn: "Uncharted: Legacy of Thieves Collection (Low)", z: 1.25, d: 0.15 },
+{ adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Orta)", adEn: "Uncharted: Legacy of Thieves Collection (Medium)", z: 1.05, d: 0.16 },
 { adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Yüksek)", adEn: "Uncharted: Legacy of Thieves Collection (High)", z: 0.85, d: 0.16 },
 { adTr: "Uncharted: Hırsızlar Mirası Koleksiyonu (Ultra)", adEn: "Uncharted: Legacy of Thieves Collection (Ultra)", z: 0.60, d: 0.18 },
 { adTr: "Dying Light 1 (Düşük)", adEn: "Dying Light 1 (Low)", z: 1.90, d: 0.10 },
@@ -1650,9 +1701,6 @@ oyunlar: [
 { adTr: "Forza Horizon 5 (Düşük)", adEn: "Forza Horizon 5 (Low)", z: 1, d: 0.16 },
 { adTr: "Forza Horizon 5 (Orta)", adEn: "Forza Horizon 5 (Medium)", z: 0.78, d: 0.16 },
 { adTr: "Forza Horizon 5 (Yüksek)", adEn: "Forza Horizon 5 (High)", z: 0.6, d: 0.16 },
-{ adTr: "Red Dead Redemption 2 (Düşük)", adEn: "Red Dead Redemption 2 (Low)", z: 0.85, d: 0.18 },
-{ adTr: "Red Dead Redemption 2 (Orta)", adEn: "Red Dead Redemption 2 (Medium)", z: 0.68, d: 0.18 },
-{ adTr: "Red Dead Redemption 2 (Yüksek)", adEn: "Red Dead Redemption 2 (High)", z: 0.52, d: 0.18 },
 { adTr: "Elden Ring (Düşük)", adEn: "Elden Ring (Low)", z: 0.95, d: 0.17 },
 { adTr: "Elden Ring (Orta)", adEn: "Elden Ring (Medium)", z: 0.78, d: 0.17 },
 { adTr: "Elden Ring (Yüksek)", adEn: "Elden Ring (High)", z: 0.62, d: 0.17 },
@@ -1719,18 +1767,12 @@ oyunlar: [
 { adTr: "Silent Hill 2 Remake (Düşük)", adEn: "Silent Hill 2 Remake (Low)", z: 0.82, d: 0.21 },
 { adTr: "Silent Hill 2 Remake (Orta)", adEn: "Silent Hill 2 Remake (Medium)", z: 0.63, d: 0.21 },
 { adTr: "Silent Hill 2 Remake (Yüksek)", adEn: "Silent Hill 2 Remake (High)", z: 0.46, d: 0.21 },
-{ adTr: "The Last of Us Part I (Düşük)", adEn: "The Last of Us Part I (Low)", z: 0.78, d: 0.21 },
-{ adTr: "The Last of Us Part I (Orta)", adEn: "The Last of Us Part I (Medium)", z: 0.6, d: 0.21 },
-{ adTr: "The Last of Us Part I (Yüksek)", adEn: "The Last of Us Part I (High)", z: 0.44, d: 0.21 },
 { adTr: "Assassins Creed Shadows (Düşük)", adEn: "Assassins Creed Shadows (Low)", z: 0.76, d: 0.21 },
 { adTr: "Assassins Creed Shadows (Orta)", adEn: "Assassins Creed Shadows (Medium)", z: 0.58, d: 0.21 },
 { adTr: "Assassins Creed Shadows (Yüksek)", adEn: "Assassins Creed Shadows (High)", z: 0.42, d: 0.21 },
 { adTr: "Call of Duty Black Ops 6 (Düşük)", adEn: "Call of Duty Black Ops 6 (Low)", z: 0.95, d: 0.19 },
 { adTr: "Call of Duty Black Ops 6 (Orta)", adEn: "Call of Duty Black Ops 6 (Medium)", z: 0.75, d: 0.19 },
 { adTr: "Call of Duty Black Ops 6 (Yüksek)", adEn: "Call of Duty Black Ops 6 (High)", z: 0.56, d: 0.19 },
-{ adTr: "Grand Theft Auto VI (Düşük)", adEn: "Grand Theft Auto VI (Low)", z: 0.82, d: 0.20 },
-{ adTr: "Grand Theft Auto VI (Orta)", adEn: "Grand Theft Auto VI (Medium)", z: 0.64, d: 0.21 },
-{ adTr: "Grand Theft Auto VI (Yüksek)", adEn: "Grand Theft Auto VI (High)", z: 0.48, d: 0.22 },
 { adTr: "Marathon (Düşük)", adEn: "Marathon (Low)", z: 1.0, d: 0.18 },
 { adTr: "Marathon (Orta)", adEn: "Marathon (Medium)", z: 0.78, d: 0.19 },
 { adTr: "Marathon (Yüksek)", adEn: "Marathon (High)", z: 0.58, d: 0.20 },
@@ -2153,6 +2195,8 @@ function hesapla() {
     const pikselOrani = (1920 * 1080) / (genislik * yukseklik);
     const cozunurlukCarpani = Math.pow(pikselOrani, 0.84) * (pikselOrani <= 0.25 ? 0.92 : 1);
     const oyunAdi = oyunVerisi.adTr.toLowerCase();
+    const dlssDestekliOyun = /battlefield 6|marvel rivals|black ops 6|black ops 7|arc raiders|black myth: wukong|monster hunter wilds|fortnite|call of duty: warzone|hogwarts legacy|cyberpunk 2077|starfield|dying light 2/.test(oyunAdi);
+    const dlssDestekliEkranKarti = /nvidia rtx\s*(20|30|40|50)\d{2}/i.test(gpu.adTr);
     const rekabetciOyun = /valorant|counter-strike|cs:go|league of legends|dota 2|rainbow six|overwatch|rocket league/.test(oyunAdi);
     const dusukAyar = /düşük|low|performans|rekabetçi/.test(oyunAdi);
     const temelCpuEtkisi = (rekabetciOyun ? 0.52 : 0.22) + (dusukAyar ? 0.08 : 0);
@@ -2167,10 +2211,8 @@ function hesapla() {
 
     const gpuCarpani = ekranKartiOyunOrani(gpu);
     const cpuTavani = 120 + (800 * cpuOrani);
-    const temelFps = Math.min(
-        250 * gpuCarpani * cpuCarpani * ramCarpani * oy * cozunurlukCarpani * vramCarpani,
-        cpuTavani
-    );
+    const gpuSinirliFps = 250 * gpuCarpani * cpuCarpani * ramCarpani * oy * cozunurlukCarpani * vramCarpani;
+    const temelFps = Math.min(gpuSinirliFps, cpuTavani);
 
     let alt = Math.max(1, Math.round(temelFps * (1 - dalgalanma)));
     let ust = Math.max(alt, Math.round(temelFps * (1 + dalgalanma)));
@@ -2183,6 +2225,39 @@ function hesapla() {
     fpsOlcek.style.setProperty("--fps-start", olcekBaslangic + "%");
     fpsOlcek.style.setProperty("--fps-width", olcekGenislik + "%");
     fpsOlcek.hidden = false;
+
+    const dlssKarsilastirma = document.getElementById("dlss-compare");
+    const dlssModuSecimi = document.getElementById("dlss-mode");
+    const dlssKarsilastirmaGrid = document.getElementById("dlss-compare-grid");
+    const dlssDurum = document.getElementById("dlss-status");
+    const dlssAktif = dlssDestekliOyun && dlssDestekliEkranKarti;
+    dlssKarsilastirma.hidden = false;
+    dlssModuSecimi.hidden = !dlssAktif;
+    dlssKarsilastirmaGrid.hidden = !dlssAktif;
+    dlssDurum.hidden = dlssAktif;
+    if (!dlssDestekliOyun) {
+        dlssDurum.dataset.tr = "Seçili oyun için DLSS desteği görünmüyor. DLSS destekli bir oyun seçebilirsin.";
+        dlssDurum.dataset.en = "DLSS support was not found for this game. Choose a DLSS-supported title to compare.";
+    } else if (!dlssDestekliEkranKarti) {
+        dlssDurum.dataset.tr = "DLSS karşılaştırması için NVIDIA RTX serisi bir ekran kartı seç.";
+        dlssDurum.dataset.en = "Choose an NVIDIA RTX graphics card to use the DLSS comparison.";
+    }
+    if (dlssAktif) {
+        const mod = dlssModuSecimi.value || "quality";
+        const cozumTier = pikselOrani > 0.75 ? 0 : pikselOrani > 0.4 ? 1 : 2;
+        const dlssCarpanlari = {
+            quality: [1.12, 1.25, 1.38],
+            balanced: [1.18, 1.36, 1.52],
+            performance: [1.24, 1.46, 1.65]
+        };
+        const dlssTemelFps = Math.min(gpuSinirliFps * dlssCarpanlari[mod][cozumTier], cpuTavani);
+        const dlssAlt = Math.max(1, Math.round(dlssTemelFps * (1 - dalgalanma)));
+        const dlssUst = Math.max(dlssAlt, Math.round(dlssTemelFps * (1 + dalgalanma)));
+        document.getElementById("dlss-off").innerText = alt + " - " + ust;
+        document.getElementById("dlss-on").innerText = dlssAlt + " - " + dlssUst;
+        const artisim = Math.max(0, Math.round(((dlssTemelFps / Math.max(1, temelFps)) - 1) * 100));
+        document.getElementById("dlss-delta").innerText = "+" + artisim + "% " + (aktifDil === "tr" ? "tahmini" : "estimated");
+    }
 
     let fpsGosterge = document.getElementById("fps");
     let etiket = document.getElementById("txt-fps-etiket");
