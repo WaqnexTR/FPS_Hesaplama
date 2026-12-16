@@ -467,6 +467,18 @@
         .guide-grid .accordion-header span:first-child { flex:1; }
         .guide-grid .accordion-header span:last-child { flex:0 0 28px; display:grid; place-items:center; width:28px; height:28px; border:1px solid rgba(85,230,193,.22); border-radius:9px; color:var(--accent); background:rgba(85,230,193,.07); font-size:15px; transition:background .2s,border-color .2s,transform .2s; }
         .guide-column > .content-section.active .accordion-header span:last-child,.guide-column > .guide-highlight.active .accordion-header span:last-child { color:#07130f; border-color:#55e6c1; background:#55e6c1; }
+        .fps-table-labels { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+        .fps-range-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+        .fps-range-card { min-width:0; padding:12px 14px; border:1px solid var(--line); border-top:2px solid var(--fps-tier); border-radius:12px; background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,0)); }
+        .fps-range-card .fps-level-caption { display:block; margin-bottom:7px; color:var(--muted); font-size:8px; font-weight:850; letter-spacing:.14em; }
+        .fps-range-value { display:flex; align-items:baseline; gap:5px; }
+        .fps-range-value strong { color:var(--fps-tier); font-size:24px; line-height:1.05; letter-spacing:-.04em; }
+        .fps-range-value small { color:var(--muted); font-size:10px; font-weight:750; }
+        .fps-range-card p { margin:7px 0 0; color:var(--text); font-size:11px; font-weight:650; line-height:1.4; }
+        .fps-tier-entry { --fps-tier:#f3b64b; }
+        .fps-tier-standard { --fps-tier:#68a8ff; }
+        .fps-tier-smooth { --fps-tier:#55e6c1; }
+        .fps-tier-competitive { --fps-tier:#b49aff; }
         #fps-arttirma, #sik-sorulan-sorular { transition:border-color .2s,box-shadow .2s; }
         #fps-arttirma.active, #sik-sorulan-sorular.active { border-color:rgba(104,168,255,.42); box-shadow:0 18px 42px rgba(0,0,0,.18); }
         #fps-arttirma .accordion-body { padding-top:0; }
@@ -500,6 +512,8 @@
         .accuracy-item p { margin:3px 0 0; color:#8fa0b3; font-size:10px; line-height:1.5; }
         body.light-mode .guide-highlight { background:radial-gradient(ellipse at 100% 0,rgba(36,118,210,.09),transparent 48%),#fff; border-color:#d2e3f7; }
         body.light-mode .guide-grid .content-section { box-shadow:0 12px 30px rgba(44,91,145,.08); }
+        body.light-mode .fps-range-card { background:linear-gradient(145deg,#fff,#f4f8fe); }
+        body.light-mode .fps-range-card p { color:#344a62; }
         body.light-mode .guide-column > .content-section:hover,body.light-mode .guide-column > .guide-highlight:hover { border-color:#9bc2ee; box-shadow:0 18px 42px rgba(44,91,145,.14); }
         body.light-mode .guide-column > .content-section.active { background:linear-gradient(145deg,#fff,#f7fbff); }
         body.light-mode .guide-grid .accordion-header { color:#1c3552; }
@@ -514,7 +528,7 @@
         body.light-mode #sik-sorulan-sorular .faq-item.active .faq-question span:last-child { color:#fff; border-color:#2476d2; background:#2476d2; }
         body.light-mode #sik-sorulan-sorular .faq-answer { border-color:#e0e9f2; }
         body.light-mode .guide-highlight h3,body.light-mode .accuracy-item b { color:#172334; }
-        body.light-mode .guide-highlight .highlight-toggle { color:#1d62ab; }
+        body.light-mode .guide-highlight .highlight-toggle { color:#1c3552; }
         body.light-mode .guide-highlight::after { color:rgba(36,118,210,.045); }
         body.light-mode .accuracy-item::before { color:#2476d2; border-color:rgba(36,118,210,.22); background:rgba(36,118,210,.07); }
         body.light-mode .highlight-intro,body.light-mode .accuracy-item p { color:#596b7e; }
@@ -662,32 +676,29 @@
             </button>
             <div class="accordion-body">
                 <p id="txt-sec1-desc">FPS, İngilizce <strong>Frames Per Second</strong> kelimesinin kısaltmasıdır. Türkçesi saniyedeki kare sayısıdır. Oyunlarda ne kadar yüksek FPS alırsanız görüntü o kadar akıcı olur.</p>
-                <table class="fps-table">
-                    <thead>
-                        <tr>
-                            <th id="txt-th-fps">FPS Değeri</th>
-                            <th id="txt-th-exp">Oyun Deneyimi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>30 FPS</td>
-                            <td id="txt-t1">Oynanabilir</td>
-                        </tr>
-                        <tr>
-                            <td>60 FPS</td>
-                            <td id="txt-t2">Akıcı</td>
-                        </tr>
-                        <tr>
-                            <td>120 FPS</td>
-                            <td id="txt-t3">Çok Akıcı</td>
-                        </tr>
-                        <tr>
-                            <td>144+ FPS</td>
-                            <td id="txt-t4">Rekabetçi Oyuncular İçin İdeal</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="fps-table-labels"><span id="txt-th-fps">FPS Değeri</span><span id="txt-th-exp">Oyun Deneyimi</span></div>
+                <div class="fps-range-list" role="list" aria-label="FPS seviyeleri" data-tr-aria-label="FPS seviyeleri" data-en-aria-label="FPS levels">
+                    <article class="fps-range-card fps-tier-entry" role="listitem">
+                        <span class="fps-level-caption" data-tr="GİRİŞ SEVİYESİ" data-en="ENTRY LEVEL">GİRİŞ SEVİYESİ</span>
+                        <div class="fps-range-value"><strong>30</strong><small>FPS</small></div>
+                        <p id="txt-t1">Oynanabilir</p>
+                    </article>
+                    <article class="fps-range-card fps-tier-standard" role="listitem">
+                        <span class="fps-level-caption" data-tr="STANDART" data-en="STANDARD">STANDART</span>
+                        <div class="fps-range-value"><strong>60</strong><small>FPS</small></div>
+                        <p id="txt-t2">Akıcı</p>
+                    </article>
+                    <article class="fps-range-card fps-tier-smooth" role="listitem">
+                        <span class="fps-level-caption" data-tr="YÜKSEK AKICILIK" data-en="HIGH FLUIDITY">YÜKSEK AKICILIK</span>
+                        <div class="fps-range-value"><strong>120</strong><small>FPS</small></div>
+                        <p id="txt-t3">Çok Akıcı</p>
+                    </article>
+                    <article class="fps-range-card fps-tier-competitive" role="listitem">
+                        <span class="fps-level-caption" data-tr="REKABETÇİ" data-en="COMPETITIVE">REKABETÇİ</span>
+                        <div class="fps-range-value"><strong>144+</strong><small>FPS</small></div>
+                        <p id="txt-t4">Rekabetçi Oyuncular İçin İdeal</p>
+                    </article>
+                </div>
             </div>
         </div>
 
