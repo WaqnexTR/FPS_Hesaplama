@@ -441,7 +441,7 @@
         .calculator-card .hesapla-btn span { font-size:20px; }
         .privacy-note { margin-top:13px; color:#77899c; font-size:11px; }
         .privacy-note span { padding-right:5px; color:#7a9db4; }
-        .result-panel { min-width:0; display:flex; flex-direction:column; padding:24px; position:relative; overflow:hidden; border:1px solid #273b4b; border-radius:17px; background:radial-gradient(ellipse at 50% 38%,rgba(57,153,141,.15),transparent 60%),#0a111a; }
+        .result-panel { min-width:0; align-self:start; height:fit-content; display:flex; flex-direction:column; padding:24px; position:relative; overflow:hidden; border:1px solid #273b4b; border-radius:17px; background:radial-gradient(ellipse at 50% 38%,rgba(57,153,141,.15),transparent 60%),#0a111a; }
         .result-orbit { width:160px; height:80px; position:absolute; top:105px; left:50%; border:1px solid rgba(85,230,193,.13); border-radius:50%; transform:translateX(-50%) rotate(-22deg); }
         .result-orbit i { width:5px; height:5px; position:absolute; top:9px; right:16px; background:var(--accent); border-radius:50%; box-shadow:0 0 10px var(--accent); }
         .result-orbit i:nth-child(2) { top:auto; right:auto; bottom:8px; left:18px; background:#75aaff; box-shadow:0 0 10px #75aaff; }
@@ -486,6 +486,38 @@
         body.light-mode .dlss-result strong { color:#1c3552; }
         body.light-mode .dlss-result.is-on strong { color:#2476d2; }
         body.light-mode .dlss-delta { color:#168064; }
+        .dlss-showcase { margin-top:22px; padding:18px; border:1px solid rgba(104,168,255,.24); border-radius:16px; background:radial-gradient(ellipse at 5% 0%,rgba(36,118,210,.13),transparent 48%),linear-gradient(145deg,rgba(13,25,40,.9),rgba(9,16,26,.72)); box-shadow:inset 0 1px rgba(255,255,255,.035); }
+        .dlss-showcase-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
+        .dlss-showcase-title { margin:0; color:#eaf3ff; font-size:14px; font-weight:850; letter-spacing:.02em; }
+        .dlss-showcase-desc { margin:5px 0 0; color:#91a2b5; font-size:11px; line-height:1.5; }
+        .dlss-live { flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid rgba(85,230,193,.2); border-radius:999px; color:#75e2bd; background:rgba(85,230,193,.07); font-size:9px; font-weight:800; letter-spacing:.06em; }
+        .dlss-live::before { content:""; width:6px; height:6px; border-radius:50%; background:#55e6c1; box-shadow:0 0 10px #55e6c1; }
+        .dlss-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+        .dlss-feature { min-width:0; padding:12px; text-align:left; color:inherit; border:1px solid rgba(148,163,184,.15); border-radius:12px; background:rgba(7,13,21,.46); cursor:pointer; transition:border-color .2s,background .2s,transform .2s; }
+        .dlss-feature:hover { transform:translateY(-2px); border-color:rgba(104,168,255,.5); }
+        .dlss-feature[aria-pressed="true"] { border-color:rgba(104,168,255,.6); background:linear-gradient(145deg,rgba(36,118,210,.18),rgba(7,13,21,.55)); box-shadow:0 0 0 1px rgba(104,168,255,.12); }
+        .dlss-feature-top { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+        .dlss-feature-name { color:#eaf3ff; font-size:11px; font-weight:850; }
+        .dlss-feature-icon { color:#68a8ff; font-size:13px; font-weight:900; }
+        .dlss-feature-desc { display:block; min-height:31px; margin-top:6px; color:#91a2b5; font-size:9px; line-height:1.45; }
+        .dlss-feature-state { display:inline-flex; margin-top:8px; padding:4px 7px; border-radius:999px; color:#aab8c8; background:rgba(148,163,184,.1); font-size:8px; font-weight:800; }
+        .dlss-feature-state.available { color:#75e2bd; background:rgba(85,230,193,.1); }
+        .dlss-compare-inline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:11px; padding:12px 14px; border:1px solid rgba(104,168,255,.17); border-radius:12px; background:rgba(5,11,18,.36); }
+        .dlss-inline-caption { color:#91a2b5; font-size:9px; font-weight:800; letter-spacing:.08em; }
+        .dlss-inline-values { display:flex; align-items:baseline; gap:9px; white-space:nowrap; }
+        .dlss-inline-values strong { color:#eaf3ff; font-size:15px; }
+        .dlss-inline-values .arrow { color:#68a8ff; }
+        .dlss-inline-values .gain { color:#75e2bd; font-size:9px; font-weight:800; }
+        .dlss-showcase-note { margin:9px 0 0; color:#8193a6; font-size:9px; line-height:1.45; }
+        .dlss-showcase-status { margin-top:10px; padding:9px 11px; border:1px dashed rgba(148,163,184,.2); border-radius:10px; color:#a8b8c9; font-size:10px; line-height:1.45; }
+        .result-panel .dlss-compare { display:none; }
+        body.light-mode .dlss-showcase { border-color:#d3e4f6; background:radial-gradient(ellipse at 5% 0%,rgba(36,118,210,.09),transparent 48%),linear-gradient(145deg,#f6faff,#edf4fc); }
+        body.light-mode .dlss-showcase-title,body.light-mode .dlss-feature-name,body.light-mode .dlss-inline-values strong { color:#1c3552; }
+        body.light-mode .dlss-showcase-desc,body.light-mode .dlss-feature-desc,body.light-mode .dlss-showcase-note,body.light-mode .dlss-inline-caption { color:#5d7187; }
+        body.light-mode .dlss-feature { border-color:#dce7f2; background:rgba(255,255,255,.76); }
+        body.light-mode .dlss-feature[aria-pressed="true"] { border-color:#9bc3ec; background:linear-gradient(145deg,#eaf4ff,#fff); }
+        body.light-mode .dlss-compare-inline { border-color:#dce7f2; background:rgba(255,255,255,.7); }
+        body.light-mode .dlss-showcase-status { color:#52677d; border-color:#cbdced; }
         .result-foot { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid rgba(148,163,184,.12); color:#8fa0b3; font-size:11px; }
         .result-disclaimer { margin:8px 0 0; color:#7f8fa1; font-size:10px; line-height:1.55; }
         .live-dot { width:6px; height:6px; }
@@ -627,6 +659,11 @@
             .guide-grid .content-section { padding:15px 14px; }
             .guide-highlight { padding:19px 16px; }
             .hardware-factors,.fps-boost-list { grid-template-columns:1fr; gap:8px; }
+            .dlss-feature-grid { grid-template-columns:1fr; }
+            .dlss-feature-desc { min-height:0; }
+            .dlss-showcase { padding:14px; }
+            .dlss-showcase-head { flex-direction:column; }
+            .dlss-compare-inline { align-items:flex-start; flex-direction:column; }
             .accordion-header { font-size:14px; }
             .hardware-preview-card { min-height:94px; }
         }
@@ -688,6 +725,20 @@
                     </div>
                     <button type="button" class="hesapla-btn" id="txt-btn-hesapla" onclick="hesapla()">PERFORMANSI TEST ET <span>→</span></button>
                     <div class="privacy-note"><span>◈</span><span data-tr="Kurulum bilgilerin tarayıcında kalır." data-en="Your setup stays in your browser.">Kurulum bilgilerin tarayıcında kalır.</span></div>
+                    <section class="dlss-showcase" id="dlss-showcase" aria-label="DLSS teknolojileri" data-tr-aria-label="DLSS teknolojileri" data-en-aria-label="DLSS technologies">
+                        <div class="dlss-showcase-head">
+                            <div><h3 class="dlss-showcase-title" data-tr="DLSS TEKNOLOJİLERİ" data-en="DLSS TECHNOLOGIES">DLSS TEKNOLOJİLERİ</h3><p class="dlss-showcase-desc" data-tr="Seçtiğin oyun ve ekran kartına göre özellikleri karşılaştır." data-en="Compare features for your selected game and graphics card.">Seçtiğin oyun ve ekran kartına göre özellikleri karşılaştır.</p></div>
+                            <span class="dlss-live" data-tr="FPS TAHMİNİ" data-en="FPS ESTIMATE">FPS TAHMİNİ</span>
+                        </div>
+                        <div class="dlss-feature-grid" role="group" aria-label="DLSS feature selector" data-tr-aria-label="DLSS özellik seçimi" data-en-aria-label="DLSS feature selector">
+                            <button type="button" class="dlss-feature" data-feature="sr" aria-pressed="true" onclick="dlssOzellikSec('sr')"><span class="dlss-feature-top"><span class="dlss-feature-name">Super Resolution</span><span class="dlss-feature-icon">↗</span></span><span class="dlss-feature-desc" data-tr="Yapay zekâyla görüntüyü yükseltir, FPS artışına yardımcı olur." data-en="AI upscaling can improve image quality and frame rates.">Yapay zekâyla görüntüyü yükseltir, FPS artışına yardımcı olur.</span><span class="dlss-feature-state" id="dlss-state-sr">—</span></button>
+                            <button type="button" class="dlss-feature" data-feature="fg" aria-pressed="false" onclick="dlssOzellikSec('fg')"><span class="dlss-feature-top"><span class="dlss-feature-name">Frame Generation</span><span class="dlss-feature-icon">＋</span></span><span class="dlss-feature-desc" data-tr="Yapay zekâyla ara kareler oluşturarak akıcılığı artırır." data-en="AI-generated frames can increase displayed smoothness.">Yapay zekâyla ara kareler oluşturarak akıcılığı artırır.</span><span class="dlss-feature-state" id="dlss-state-fg">—</span></button>
+                            <button type="button" class="dlss-feature" data-feature="mfg" aria-pressed="false" onclick="dlssOzellikSec('mfg')"><span class="dlss-feature-top"><span class="dlss-feature-name">Multi Frame Generation</span><span class="dlss-feature-icon">✦</span></span><span class="dlss-feature-desc" data-tr="Desteklenen RTX 50 serisinde birden fazla kare üretir." data-en="Generates multiple frames on supported RTX 50 Series GPUs.">Desteklenen RTX 50 serisinde birden fazla kare üretir.</span><span class="dlss-feature-state" id="dlss-state-mfg">—</span></button>
+                        </div>
+                        <div class="dlss-compare-inline" id="dlss-showcase-result" hidden><span class="dlss-inline-caption" id="dlss-inline-caption" data-tr="SUPER RESOLUTION · KAPALI → AÇIK" data-en="SUPER RESOLUTION · OFF → ON">SUPER RESOLUTION · KAPALI → AÇIK</span><span class="dlss-inline-values"><strong id="dlss-showcase-off">—</strong><span class="arrow">→</span><strong id="dlss-showcase-on">—</strong><span class="gain" id="dlss-showcase-gain"></span></span></div>
+                        <div class="dlss-showcase-status" id="dlss-showcase-status" data-tr="Tahminleri görmek için önce performans testi yap." data-en="Run the performance estimate first to see a comparison.">Tahminleri görmek için önce performans testi yap.</div>
+                        <p class="dlss-showcase-note" data-tr="Değerler yaklaşık tahmindir. Frame Generation ekrandaki kare sayısını artırabilir; gerçek oyun motorunun ürettiği FPS ile aynı ölçüm değildir. Özellik desteği oyun sürümüne ve ekran kartına göre değişir." data-en="Values are estimates. Frame Generation may increase displayed frames; this is not the same as FPS rendered by the game engine. Support varies by game version and GPU.">Değerler yaklaşık tahmindir. Frame Generation ekrandaki kare sayısını artırabilir; gerçek oyun motorunun ürettiği FPS ile aynı ölçüm değildir. Özellik desteği oyun sürümüne ve ekran kartına göre değişir.</p>
+                    </section>
                 </div>
                 <aside class="result-panel">
                     <div class="section-kicker"><span data-tr="TAHMİNİ SONUÇ" data-en="ESTIMATED RESULT">TAHMİNİ SONUÇ</span></div>
@@ -1451,10 +1502,6 @@ oyunlar: [
 { adTr: "Counter-Strike 2 (Düşük / Rekabetçi)", adEn: "Counter-Strike 2 (Low / Competitive)", z: 1.55, d: 0.13 },
 { adTr: "Counter-Strike 2 (Orta)", adEn: "Counter-Strike 2 (Medium)", z: 1.1, d: 0.13 },
 { adTr: "Counter-Strike 2 (Yüksek)", adEn: "Counter-Strike 2 (High)", z: 0.95, d: 0.14 },
-{ adTr: "Battlefield 6 (Düşük)", adEn: "Battlefield 6 (Low)", z: 0.95, d: 0.18 },
-{ adTr: "Battlefield 6 (Orta)", adEn: "Battlefield 6 (Medium)", z: 0.78, d: 0.18 },
-{ adTr: "Battlefield 6 (Yüksek)", adEn: "Battlefield 6 (High)", z: 0.62, d: 0.19 },
-{ adTr: "Battlefield 6 (Ultra)", adEn: "Battlefield 6 (Ultra)", z: 0.48, d: 0.20 },
 { adTr: "Marvel Rivals (Düşük)", adEn: "Marvel Rivals (Low)", z: 1.05, d: 0.18 },
 { adTr: "Marvel Rivals (Orta)", adEn: "Marvel Rivals (Medium)", z: 0.86, d: 0.18 },
 { adTr: "Marvel Rivals (Yüksek)", adEn: "Marvel Rivals (High)", z: 0.68, d: 0.19 },
@@ -1523,6 +1570,10 @@ oyunlar: [
 { adTr: "Battlefield V (Orta)", adEn: "Battlefield V (Medium)", z: 0.8, d: 0.18 },
 { adTr: "Battlefield V (Yüksek)", adEn: "Battlefield V (High)", z: 0.6, d: 0.18 },
 { adTr: "Battlefield V (Ultra)", adEn: "Battlefield V (Ultra)", z: 0.4, d: 0.18 },
+{ adTr: "Battlefield 6 (Düşük)", adEn: "Battlefield 6 (Low)", z: 0.95, d: 0.18 },
+{ adTr: "Battlefield 6 (Orta)", adEn: "Battlefield 6 (Medium)", z: 0.78, d: 0.18 },
+{ adTr: "Battlefield 6 (Yüksek)", adEn: "Battlefield 6 (High)", z: 0.62, d: 0.19 },
+{ adTr: "Battlefield 6 (Ultra)", adEn: "Battlefield 6 (Ultra)", z: 0.48, d: 0.20 },
 { adTr: "FC 23 (Düşük)", adEn: "FC 23 (Low)", z: 1.5, d: 0.12 },
 { adTr: "FC 23 (Yüksek)", adEn: "FC 23 (High)", z: 1.1, d: 0.12 },
 { adTr: "FC 24 (Düşük)", adEn: "FC 24 (Low)", z: 1.3, d: 0.12 },
@@ -2126,6 +2177,7 @@ function dilDegistir() {
     } else {
         etiket.innerText = metinler[aktifDil].fpsEtiket;
     }
+    if (sonDlssTahmini) dlssShowcaseGuncelle(sonDlssTahmini);
 }
 
 function temaDegistir() {
@@ -2177,6 +2229,86 @@ function islemciOyunOrani(islemci) {
     ];
     const match = bilinenOranlar.find(([model]) => n.includes(model));
     return match ? match[1] : Math.min(1, Math.max(0.3, islemci.p / 172));
+}
+
+let seciliDlssOzelligi = "sr";
+let sonDlssTahmini = null;
+
+function dlssOzellikSec(ozellik) {
+    seciliDlssOzelligi = ozellik;
+    document.querySelectorAll(".dlss-feature").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.feature === ozellik ? "true" : "false");
+    });
+    if (sonDlssTahmini) dlssShowcaseGuncelle(sonDlssTahmini);
+}
+
+function dlssShowcaseGuncelle({ oyunAdi, gpuAdi, alt, ust, pikselOrani }) {
+    const ad = oyunAdi.toLocaleLowerCase("tr");
+    const gpu = gpuAdi.toLocaleLowerCase("tr");
+    // These title lists mirror NVIDIA's DLSS games table. SR, FG and MFG are separate game features.
+    const srOyun = /007 first light|arc raiders|assetto corsa competizione|assassin.*mirage|assassin.*shadows|battlefield 6|battlefield v|battlefield 2042|black ops 6|black ops 7|warzone|black myth: wukong|cyberpunk 2077|diablo iv|dune awakening|dying light 2|fortnite|forza horizon [56]|grand theft auto: san andreas - .*definitive edition|gta v enhanced|god of war ragnar.k|helldivers 2|hogwarts legacy|kingdom come: deliverance ii|marvel rivals|monster hunter wilds|minecraft bedrock rtx|once human|overwatch 2|palworld|path of exile 2|pubg|rainbow six siege(?! x)|red dead redemption 2|resident evil requiem|silent hill 2|s\.t\.a\.l\.k\.e\.r\. 2|starfield|spider-man|subnautica 2|the finals|the last of us part (i|ii|1|2)|the outlast trials|the witcher 3|war thunder|space marine 2|watch dogs legion|wuthering waves|zenless zone zero/.test(ad);
+    const fgOyun = /007 first light|arc raiders|battlefield 6|black ops 6|black ops 7|warzone|black myth: wukong|cyberpunk 2077|diablo iv|dune awakening|dying light 2|forza horizon [56]|gta v enhanced|god of war ragnar.k|hogwarts legacy|marathon|marvel rivals|monster hunter wilds|assassin.*shadows|once human|palworld|resident evil requiem|silent hill 2|s\.t\.a\.l\.k\.e\.r\. 2|starfield|spider-man|subnautica 2|the finals|the last of us part ii|the witcher 3|war thunder|space marine 2|wuthering waves|zenless zone zero/.test(ad);
+    const mfgOyun = /007 first light|arc raiders|black myth: wukong|black ops 7|cyberpunk 2077|diablo iv|dune awakening|dying light 2|forza horizon 6|gta v enhanced|god of war ragnar.k|hogwarts legacy|assassin.*shadows|marvel rivals|monster hunter wilds|once human|palworld|resident evil requiem|silent hill 2|s\.t\.a\.l\.k\.e\.r\. 2|subnautica 2|the finals|the last of us part ii|war thunder|warhammer 40,000 space marine 2|wuthering waves/.test(ad);
+    const nvidiaRtx = /nvidia rtx\s*(20|30|40|50)\d{2}/i.test(gpuAdi);
+    const rtx50 = /nvidia rtx\s*50\d{2}/i.test(gpuAdi);
+    const rtx40Plus = /nvidia rtx\s*(40|50)\d{2}/i.test(gpuAdi);
+    const oyunDestegi = { sr: srOyun, fg: fgOyun, mfg: mfgOyun };
+    const gpuDestegi = { sr: nvidiaRtx, fg: rtx40Plus, mfg: rtx50 };
+    const destek = { sr: srOyun && nvidiaRtx, fg: fgOyun && rtx40Plus, mfg: mfgOyun && rtx50 };
+    const stateText = {
+        sr: !srOyun ? ["OYUNDA YOK", "NOT IN GAME"] : nvidiaRtx ? ["OYUNDA VAR", "SUPPORTED"] : ["RTX GEREKLİ", "RTX REQUIRED"],
+        fg: !fgOyun ? ["OYUNDA YOK", "NOT IN GAME"] : rtx40Plus ? ["RTX 40+ DESTEKLİ", "RTX 40+ SUPPORTED"] : ["RTX 40 GEREKLİ", "RTX 40 REQUIRED"],
+        mfg: !mfgOyun ? ["OYUNDA YOK", "NOT IN GAME"] : rtx50 ? ["RTX 50 DESTEKLİ", "RTX 50 SUPPORTED"] : ["RTX 50 GEREKLİ", "RTX 50 REQUIRED"]
+    };
+    Object.keys(destek).forEach(key => {
+        const badge = document.getElementById("dlss-state-" + key);
+        badge.textContent = stateText[key][aktifDil === "tr" ? 0 : 1];
+        badge.classList.toggle("available", destek[key]);
+    });
+    const durum = document.getElementById("dlss-showcase-status");
+    const sonuc = document.getElementById("dlss-showcase-result");
+    if (!destek[seciliDlssOzelligi]) {
+        sonuc.hidden = true;
+        if (!oyunDestegi[seciliDlssOzelligi]) {
+            durum.dataset.tr = "NVIDIA destek tablosunda seçili oyun için bu DLSS özelliği listelenmiyor.";
+            durum.dataset.en = "NVIDIA's support list does not show this DLSS feature for the selected game.";
+        } else if (!gpuDestegi[seciliDlssOzelligi] && seciliDlssOzelligi === "sr") {
+            durum.dataset.tr = "Super Resolution için DLSS destekleyen NVIDIA RTX ekran kartı seç.";
+            durum.dataset.en = "Choose an NVIDIA RTX GPU to use Super Resolution.";
+        } else if (seciliDlssOzelligi === "mfg" && !gpuDestegi.mfg) {
+            durum.dataset.tr = "Multi Frame Generation için desteklenen DLSS oyunuyla birlikte RTX 50 serisi ekran kartı gerekir.";
+            durum.dataset.en = "Multi Frame Generation requires an RTX 50 Series GPU and a supported DLSS game.";
+        } else if (seciliDlssOzelligi === "fg" && !gpuDestegi.fg) {
+            durum.dataset.tr = "DLSS Frame Generation için desteklenen NVIDIA RTX 40 veya 50 serisi ekran kartı gerekir.";
+            durum.dataset.en = "DLSS Frame Generation requires a supported NVIDIA RTX 40 or 50 Series GPU.";
+        } else {
+            durum.dataset.tr = "Seçili oyunda bu DLSS özelliği desteklenmiyor veya gerekli ekran kartı nesli seçili değil.";
+            durum.dataset.en = "This DLSS feature is not supported by the selected game or GPU generation.";
+        }
+        durum.hidden = false;
+        durum.textContent = durum.dataset[aktifDil];
+        return;
+    }
+    durum.hidden = true;
+    sonuc.hidden = false;
+    const temel = (alt + ust) / 2;
+    let carpan = 1;
+    let etiket = "";
+    if (seciliDlssOzelligi === "sr") {
+        carpan = pikselOrani > 0.75 ? 1.15 : pikselOrani > 0.4 ? 1.32 : 1.48;
+        etiket = "SUPER RESOLUTION · KAPALI → AÇIK";
+    } else if (seciliDlssOzelligi === "fg") {
+        carpan = 1.65;
+        etiket = "FRAME GENERATION · KAPALI → AÇIK";
+    } else {
+        carpan = 2.25;
+        etiket = "MULTI FRAME GENERATION · KAPALI → AÇIK";
+    }
+    const factorLabel = aktifDil === "tr" ? etiket : etiket.replace("KAPALI", "OFF").replace("AÇIK", "ON");
+    document.getElementById("dlss-inline-caption").textContent = factorLabel;
+    document.getElementById("dlss-showcase-off").textContent = alt + "–" + ust;
+    document.getElementById("dlss-showcase-on").textContent = Math.max(1, Math.round(alt * carpan)) + "–" + Math.max(1, Math.round(ust * carpan));
+    document.getElementById("dlss-showcase-gain").textContent = "+" + Math.round((carpan - 1) * 100) + "% " + (aktifDil === "tr" ? "tahmini" : "est.");
 }
 
 function hesapla() {
@@ -2258,6 +2390,9 @@ function hesapla() {
         const artisim = Math.max(0, Math.round(((dlssTemelFps / Math.max(1, temelFps)) - 1) * 100));
         document.getElementById("dlss-delta").innerText = "+" + artisim + "% " + (aktifDil === "tr" ? "tahmini" : "estimated");
     }
+
+    sonDlssTahmini = { oyunAdi, gpuAdi: gpu.adTr, alt, ust, pikselOrani };
+    dlssShowcaseGuncelle(sonDlssTahmini);
 
     let fpsGosterge = document.getElementById("fps");
     let etiket = document.getElementById("txt-fps-etiket");
